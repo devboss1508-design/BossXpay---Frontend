@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Settings - BossXpay</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+/* CSS will be added next */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#0c1424;
+color:#fff;
+transition:.3s;
+}
+
+.container{
+max-width:430px;
+margin:auto;
+padding:18px;
+padding-bottom:90px;
+}
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:24px;
+}
+
+.back-btn,
+.avatar{
+width:48px;
+height:48px;
+background:#182235;
+border:1px solid #253149;
+border-radius:14px;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+transition:.3s;
+}
+
+.back-btn:hover,
+.avatar:hover{
+transform:translateY(-2px);
+}
+
+.title{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:22px;
+font-weight:bold;
+}
+
+.title i{
+color:#2563eb;
+}
+
+.section-card{
+background:#182235;
+border:1px solid #253149;
+border-radius:18px;
+padding:20px;
+margin-bottom:20px;
+}
+
+.section-title{
+font-size:17px;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+.setting-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:16px 0;
+border-bottom:1px solid #2b3750;
+}
+
+.setting-item:last-child{
+border-bottom:none;
+}
+
+.setting-item h3{
+font-size:15px;
+margin-bottom:4px;
+}
+
+.setting-item p{
+font-size:13px;
+color:#94a3b8;
+line-height:1.5;
+}
+
+.switch{
+position:relative;
+display:inline-block;
+width:58px;
+height:34px;
+flex-shrink:0;
+}
+
+.switch input{
+display:none;
+}
+
+.slider{
+position:absolute;
+top:0;
+left:0;
+right:0;
+bottom:0;
+cursor:pointer;
+background:#4b5563;
+border-radius:50px;
+transition:.3s;
+}
+
+.slider:before{
+content:"";
+position:absolute;
+width:26px;
+height:26px;
+left:4px;
+top:4px;
+background:#fff;
+border-radius:50%;
+box-shadow:0 2px 10px rgba(0,0,0,.25);
+transition:.3s;
+}
+
+input:checked + .slider{
+background:#2563eb;
+}
+
+input:checked + .slider:before{
+transform:translateX(24px);
+}
+
+.menu-btn{
+width:100%;
+padding:16px;
+margin-bottom:12px;
+border:none;
+border-radius:14px;
+background:#111827;
+border:1px solid #2b3750;
+color:#fff;
+font-size:15px;
+display:flex;
+align-items:center;
+gap:12px;
+cursor:pointer;
+transition:.3s;
+}
+
+.menu-btn:last-child{
+margin-bottom:0;
+}
+
+.menu-btn:hover{
+background:#1f2937;
+transform:translateY(-2px);
+}
+
+.menu-btn i{
+color:#2563eb;
+width:20px;
+text-align:center;
+}
+
+.info-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:14px 0;
+border-bottom:1px solid #2b3750;
+}
+
+.info-row:last-child{
+border-bottom:none;
+}
+
+.info-row span{
+color:#94a3b8;
+}
+
+.save-btn{
+width:100%;
+padding:17px;
+border:none;
+border-radius:15px;
+background:#2563eb;
+color:#fff;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.save-btn:hover{
+background:#1d4ed8;
+transform:translateY(-2px);
+}
+
+.loading{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.65);
+display:none;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+z-index:999;
+}
+
+.loader{
+width:60px;
+height:60px;
+border:5px solid rgba(255,255,255,.2);
+border-top:5px solid #2563eb;
+border-radius:50%;
+animation:spin 1s linear infinite;
+margin-bottom:20px;
+}
+
+@keyframes spin{
+
+100%{
+transform:rotate(360deg);
+}
+
+}
+
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:none;
+align-items:center;
+justify-content:center;
+background:rgba(0,0,0,.65);
+z-index:1000;
+}
+
+.popup-card{
+background:#182235;
+width:90%;
+max-width:340px;
+border-radius:20px;
+padding:30px;
+text-align:center;
+}
+
+.popup-card i{
+font-size:60px;
+color:#22c55e;
+margin-bottom:18px;
+}
+
+.popup-card h2{
+margin-bottom:10px;
+}
+
+.popup-card p{
+color:#94a3b8;
+margin-bottom:22px;
+line-height:1.6;
+}
+
+.popup-card button{
+width:100%;
+padding:16px;
+border:none;
+border-radius:14px;
+background:linear-gradient(135deg,#2563eb,#1d4ed8);
+color:#fff;
+font-size:15px;
+font-weight:700;
+cursor:pointer;
+transition:.25s;
+box-shadow:0 8px 20px rgba(37,99,235,.35);
+}
+
+.popup-card button:hover{
+transform:translateY(-2px);
+box-shadow:0 12px 24px rgba(37,99,235,.45);
+}
+
+.popup-card button:active{
+transform:scale(.98);
+}
+
+.input-box{
+margin-top:15px;
+}
+
+.input-box label{
+display:block;
+font-size:14px;
+margin-bottom:8px;
+color:#94a3b8;
+}
+
+.input-box input{
+width:100%;
+padding:14px;
+border-radius:12px;
+border:1px solid #2b3750;
+background:#111827;
+color:#fff;
+font-size:15px;
+outline:none;
+transition:.3s;
+}
+
+.input-box input::placeholder{
+color:#6b7280;
+opacity:1;
+}
+
+.input-box input:focus{
+border-color:#2563eb;
+box-shadow:0 0 0 3px rgba(37,99,235,.15);
+}
+
+.input-box input[readonly]{
+cursor:pointer;
+}
+
+body.light .input-box input{
+background:#fff;
+border-color:#dbe2ea;
+color:#111827;
+}
+
+/* LIGHT MODE */
+
+body.light{
+background:#f5f7fb;
+color:#111827;
+}
+
+body.light .input-box input::placeholder{
+color:#94a3b8;
+}
+
+body.light .section-card,
+body.light .popup-card,
+body.light .back-btn,
+body.light .avatar{
+background:#fff;
+border-color:#dbe2ea;
+color:#111827;
+}
+
+body.light .setting-item{
+border-color:#e5e7eb;
+}
+
+body.light .setting-item p,
+body.light .info-row span{
+color:#64748b;
+}
+
+body.light .menu-btn{
+background:#f8fafc;
+border-color:#dbe2ea;
+color:#111827;
+}
+
+body.light .menu-btn:hover{
+background:#eef2ff;
+}
+
+body.light .info-row{
+border-color:#e5e7eb;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+
+    <div class="top">
+
+        <div class="back-btn" id="backBtn">
+            <i class="fas fa-arrow-left"></i>
+        </div>
+
+        <div class="title">
+            <i class="fas fa-gear"></i>
+            <span>Settings</span>
+        </div>
+
+        <div class="avatar" id="avatar">
+            BX
+        </div>
+
+    </div>
+
+    <!-- Appearance -->
+
+    <div class="section-card">
+
+        <div class="section-title">
+            Appearance
+        </div>
+
+        <div class="setting-item">
+
+            <div>
+
+                <h3>Dark Mode</h3>
+
+                <p>Switch between light and dark theme.</p>
+
+            </div>
+
+            <label class="switch">
+
+                <input type="checkbox" id="themeSwitch">
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+    </div>
+
+    <!-- Notifications -->
+
+    <div class="section-card">
+
+        <div class="section-title">
+            Notifications
+        </div>
+
+        <div class="setting-item">
+
+            <div>
+
+                <h3>Email Notifications</h3>
+
+                <p>Receive payment updates by email.</p>
+
+            </div>
+
+            <label class="switch">
+
+                <input type="checkbox" id="emailNotifications">
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+        <div class="setting-item">
+
+    <div>
+
+        <h3>WhatsApp Notifications</h3>
+
+        <p>Receive payment updates and transaction alerts via WhatsApp.</p>
+
+    </div>
+
+    <label class="switch">
+
+        <input type="checkbox" id="whatsappNotifications">
+
+        <span class="slider"></span>
+
+    </label>
+
+</div>
+
+        </div>
+
+    </div>
+    
+    <div class="section-card">
+
+    <div class="section-title">
+        WhatsApp Notifications
+    </div>
+
+    <div class="input-box">
+
+        <label>WhatsApp Number</label>
+
+        <input
+            type="tel"
+            id="whatsappNumber"
+            placeholder="07XXXXXXXX or 2547XXXXXXXX"
+        >
+
+        <small style="display:block;margin-top:8px;color:#94a3b8;font-size:12px;">
+            This number will receive payment notifications.
+        </small>
+
+    </div>
+
+</div>
+    
+    <!-- Auto Service Top-up -->
+
+<div class="section-card">
+
+    <div class="section-title">
+        Auto Service Top-up
+    </div>
+
+    <div class="setting-item">
+
+        <div>
+
+            <h3>Enable Auto Top-up</h3>
+
+            <p>
+                Automatically transfer funds from your BossXpay Wallet to your Service Balance whenever it reaches your configured threshold. This feature is available exclusively for BossXpay Wallet users.
+            </p>
+
+        </div>
+
+        <label class="switch">
+
+            <input type="checkbox" id="autoTopupEnabled">
+
+            <span class="slider"></span>
+
+        </label>
+
+    </div>
+
+    <div class="input-box">
+
+        <label>Threshold Amount (KSh)</label>
+
+        <input
+type="number"
+id="autoTopupThreshold"
+placeholder="Enter threshold amount"
+min="20"
+max="1000"
+>
+
+<small style="display:block;margin-top:8px;color:#94a3b8;font-size:12px;">
+Minimum: KSh 20 • Maximum: KSh 1,000
+</small>
+
+    </div>
+
+    <div class="input-box">
+
+        <label>Top-up Amount (KSh)</label>
+
+        <input
+type="number"
+id="autoTopupAmount"
+placeholder="Enter top-up amount"
+min="20"
+max="1000"
+>
+
+<small style="display:block;margin-top:8px;color:#94a3b8;font-size:12px;">
+Minimum: KSh 20 • Maximum: KSh 1,000
+</small>
+
+    </div>
+
+</div>
+
+    <!-- Security -->
+
+    <div class="section-card">
+
+        <div class="section-title">
+            Security
+        </div>
+
+        <button class="menu-btn" id="changePassword">
+
+            <i class="fas fa-lock"></i>
+
+            Change Password
+
+        </button>
+
+        <button class="menu-btn" id="logout">
+
+            <i class="fas fa-right-from-bracket"></i>
+
+            Logout
+
+        </button>
+
+    </div>
+
+    <!-- About -->
+
+    <div class="section-card">
+
+        <div class="section-title">
+            About BossXpay 
+        </div>
+
+        <div class="info-row">
+
+            <span>Version</span>
+
+            <strong>2.0.0</strong>
+
+        </div>
+
+        <div class="info-row">
+
+            <span>Environment</span>
+
+            <strong>Production</strong>
+
+        </div>
+
+        <div class="info-row">
+
+            <span>Support</span>
+
+            <strong>support@BossXpay.co.ke</strong>
+
+        </div>
+
+    </div>
+
+    <!-- Save -->
+
+    <button class="save-btn" id="saveSettings">
+
+        <i class="fas fa-floppy-disk"></i>
+
+        Save Settings
+
+    </button>
+
+</div>
+
+<!-- Loading -->
+
+<div class="loading" id="loading">
+
+    <div class="loader"></div>
+
+    <p>Saving settings...</p>
+
+</div>
+
+<!-- Success Popup -->
+
+<div class="popup" id="successPopup">
+
+    <div class="popup-card">
+
+        <i class="fas fa-circle-check"></i>
+
+        <h2>Settings Saved</h2>
+
+        <p>
+
+            Your preferences have been updated successfully.
+
+        </p>
+
+        <button id="closePopup">
+
+            Continue
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- Warning Popup -->
+
+<div class="popup" id="warningPopup">
+
+    <div class="popup-card">
+
+        <i class="fas fa-triangle-exclamation"
+           style="color:#f59e0b;"></i>
+
+        <h2 id="warningTitle">
+            BossXpay Notice
+        </h2>
+
+        <p id="warningMessage"></p>
+
+        <button id="closeWarningPopup">
+        
+           Configure Now
+           
+        </button>
+
+    </div>
+
+</div>
+<script type="module">
+
+import { auth, db } from "./firebase.js";
+
+import {
+onAuthStateChanged,
+signOut,
+sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
+
+import {
+doc,
+setDoc,
+updateDoc,
+onSnapshot
+}
+from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+
+let currentUser=null;
+let userEmail="";
+
+function toggleAutoTopupFields(){
+
+const enabled =
+document.getElementById("autoTopupEnabled").checked;
+
+const threshold =
+document.getElementById("autoTopupThreshold");
+
+const amount =
+document.getElementById("autoTopupAmount");
+
+threshold.style.opacity = enabled ? "1" : ".75";
+amount.style.opacity = enabled ? "1" : ".75";
+
+threshold.placeholder = "Enter threshold amount";
+amount.placeholder = "Enter top-up amount";
+
+}
+
+function showWarning(title,message,buttonText="OK"){
+
+document.getElementById("warningTitle").innerHTML=title;
+
+document.getElementById("warningMessage").innerHTML=message;
+
+const btn=document.getElementById("closeWarningPopup");
+
+btn.innerHTML=buttonText;
+
+btn.onclick=()=>{
+
+document.getElementById("warningPopup").style.display="none";
+
+};
+
+document.getElementById("warningPopup").style.display="flex";
+
+}
+
+// Theme
+if(localStorage.getItem("theme")==="light"){
+document.body.classList.add("light");
+document.getElementById("themeSwitch").checked=true;
+}
+
+// Authentication
+onAuthStateChanged(auth,async(user)=>{
+
+if(!user){
+location.href="login.html";
+return;
+}
+
+currentUser=user;
+userEmail=user.email;
+
+onSnapshot(doc(db,"users",user.uid),(snap)=>{
+
+if(!snap.exists()){
+location.href="login.html";
+return;
+}
+
+const data=snap.data();
+
+const initials=(data.fullName || "A")
+.split(" ")
+.map(name => name.charAt(0))
+.join("")
+.substring(0,2)
+.toUpperCase();
+
+document.getElementById("avatar").innerHTML=initials;
+
+document.getElementById("whatsappNotifications").checked =
+data.whatsappEnabled || false;
+
+document.getElementById("whatsappNumber").value =
+data.whatsappNumber || "";
+
+});
+
+// Load saved settings
+onSnapshot(doc(db,"settings",user.uid),(settingsSnap)=>{
+
+    if(!settingsSnap.exists()) return;
+
+    const settings=settingsSnap.data();
+
+    document.getElementById("emailNotifications").checked =
+    settings.emailNotifications || false;
+
+    document.getElementById("autoTopupEnabled").checked =
+    settings.autoTopupEnabled || false;
+
+    document.getElementById("autoTopupThreshold").value =
+    settings.autoTopupThreshold || "";
+
+    document.getElementById("autoTopupAmount").value =
+    settings.autoTopupAmount || "";
+
+    toggleAutoTopupFields();
+
+});
+
+}); // <-- MOVE THIS HERE
+
+// Back
+document.getElementById("backBtn").onclick=()=>history.back();
+
+// Theme Switch
+document.getElementById("themeSwitch").addEventListener("change",function(){
+
+if(this.checked){
+
+document.body.classList.remove("light");
+localStorage.setItem("theme","dark");
+
+}else{
+
+document.body.classList.add("light");
+localStorage.setItem("theme","light");
+
+}
+
+});
+
+document.getElementById("autoTopupEnabled").addEventListener("change",function(){
+
+if(!this.checked){
+
+toggleAutoTopupFields();
+
+return;
+
+}
+
+const threshold=
+Number(document.getElementById("autoTopupThreshold").value);
+
+const amount=
+Number(document.getElementById("autoTopupAmount").value);
+
+/*
+Replace this later with the real value from Firestore.
+*/
+const usingAutopayWallet=true;
+
+if(!threshold){
+
+this.checked=false;
+
+toggleAutoTopupFields();
+
+showWarning(
+"Threshold Required",
+"Please enter a Threshold Amount before enabling Auto Service Top-up.",
+"Configure Now"
+);
+
+return;
+
+}
+
+if(threshold<20 || threshold>1000){
+
+this.checked=false;
+
+toggleAutoTopupFields();
+
+showWarning(
+"Invalid Threshold",
+"Threshold Amount must be between <b>KSh 20</b> and <b>KSh 1,000</b>.",
+"Configure Now"
+);
+
+return;
+
+}
+
+if(!amount){
+
+this.checked=false;
+
+toggleAutoTopupFields();
+
+showWarning(
+"Top-up Amount Required",
+"Please enter a Top-up Amount before enabling Auto Service Top-up.",
+"Configure Now"
+);
+
+return;
+
+}
+
+if(amount<20 || amount>1000){
+
+this.checked=false;
+
+toggleAutoTopupFields();
+
+showWarning(
+"Invalid Top-up Amount",
+"Top-up Amount must be between <b>KSh 20</b> and <b>KSh 1,000</b>.",
+"Configure Now"
+);
+
+return;
+
+}
+
+if(!usingAutopayWallet){
+
+this.checked=false;
+
+toggleAutoTopupFields();
+
+showWarning(
+"BossXpay Wallet Required",
+"This feature is available only for merchants using an <b>BossXpay Wallet</b>.",
+"Configure Now"
+);
+
+return;
+
+}
+
+toggleAutoTopupFields();
+
+});
+
+// Save Settings
+document.getElementById("saveSettings").onclick=async()=>{
+
+if(!currentUser) return;
+
+document.getElementById("loading").style.display="flex";
+
+try{
+
+const whatsappEnabled =
+document.getElementById("whatsappNotifications").checked;
+
+const whatsappNumber =
+document.getElementById("whatsappNumber").value.trim();
+
+if(whatsappEnabled && whatsappNumber===""){
+
+    document.getElementById("loading").style.display="none";
+
+    showWarning(
+        "WhatsApp Number Required",
+        "Please enter your WhatsApp number before enabling WhatsApp notifications.",
+        "Configure Now"
+    );
+
+    return;
+}
+
+await setDoc(doc(db,"settings",currentUser.uid),{
+
+emailNotifications:
+document.getElementById("emailNotifications").checked,
+
+whatsappNotifications:
+document.getElementById("whatsappNotifications").checked,
+
+whatsappNumber:
+document.getElementById("whatsappNumber").value.trim(),
+
+autoTopupEnabled:
+document.getElementById("autoTopupEnabled").checked,
+
+autoTopupThreshold:
+Number(document.getElementById("autoTopupThreshold").value || 0),
+
+autoTopupAmount:
+Number(document.getElementById("autoTopupAmount").value || 0),
+
+updatedAt:new Date()
+
+});
+
+await updateDoc(doc(db,"users",currentUser.uid),{
+
+    whatsappEnabled:
+    document.getElementById("whatsappNotifications").checked,
+
+    whatsappNumber:
+    document.getElementById("whatsappNumber").value.trim()
+
+});
+
+document.getElementById("loading").style.display="none";
+
+document.getElementById("successPopup").style.display="flex";
+
+}catch(error){
+
+document.getElementById("loading").style.display="none";
+
+showWarning(
+"Settings Not Saved",
+error.message,
+"Close"
+);
+
+}
+
+};   // <-- ADD THIS LINE
+
+// Close Popup
+document.getElementById("closePopup").onclick=()=>{
+
+document.getElementById("successPopup").style.display="none";
+
+};
+
+// Logout
+document.getElementById("logout").onclick=()=>{
+
+showWarning(
+"Logout",
+"Are you sure you want to logout from your BossXpay account?"
+);
+
+document.getElementById("closeWarningPopup").innerHTML="Logout";
+
+document.getElementById("closeWarningPopup").onclick=async()=>{
+
+document.getElementById("warningPopup").style.display="none";
+
+await signOut(auth);
+
+location.href="login.html";
+
+};
+
+};
+
+// Password Reset
+document.getElementById("changePassword").onclick = async()=>{
+
+if(!userEmail){
+showWarning(
+"Email Required",
+"We couldn't find your email address. Please sign in again and try.",
+"Close"
+);
+return;
+}
+
+try{
+
+await sendPasswordResetEmail(auth,userEmail);
+
+document.getElementById("warningTitle").innerHTML="Password Reset";
+
+document.getElementById("warningMessage").innerHTML=
+"A password reset link has been sent to your registered email address.";
+
+document.getElementById("closeWarningPopup").innerHTML="Continue";
+
+document.getElementById("warningPopup").style.display="flex";
+
+}catch(error){
+
+showWarning(
+"Password Reset Failed",
+error.message,
+"Close"
+);
+
+}
+
+};
+
+toggleAutoTopupFields();
+
+</script>
+</body>
+    </html>
