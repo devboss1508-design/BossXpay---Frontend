@@ -1,95 +1,3221 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#061326">
-<title>Dashboard | BossXpay</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<style>
-:root{--bg:#041124;--bg2:#071a32;--panel:#081b36;--panel2:#0b2344;--text:#eef6ff;--muted:#a9bfd9;--border:#23466f;--blue:#078cff;--blue2:#0755ff;--green:#00d86b;--shadow:0 12px 35px rgba(0,70,180,.12);--radius:24px}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text)}body{background:radial-gradient(ellipse at 20% -20%,#103b72 0,transparent 38%),linear-gradient(180deg,#031023,#041326 70%,#06152b);font-size:15px}button,a{font:inherit}button{cursor:pointer;color:inherit}a{color:inherit;text-decoration:none}.app{min-height:100vh;overflow-x:hidden}.topbar{height:auto;min-height:108px;display:flex;align-items:center;gap:16px;padding:20px 22px;max-width:1500px;margin:auto}.menu-btn,.icon-btn{border:1px solid #183b68;background:linear-gradient(145deg,#0c2345,#07162e);border-radius:19px;width:74px;height:74px;display:grid;place-items:center;font-size:27px;box-shadow:var(--shadow)}.brand{display:flex;align-items:center;gap:8px;flex:1;min-width:0}.brand-mark{font-size:50px;color:#078dff;filter:drop-shadow(0 0 10px #007bff66);line-height:1}.brand-name{font-weight:800;font-size:clamp(25px,5vw,40px);letter-spacing:-1.4px;white-space:nowrap}.brand-name .x{color:#168bff}.brand-sub{font-size:15px;color:#b6c7dc;margin-top:2px}.top-actions{display:flex;align-items:center;gap:12px}.icon-btn{width:72px;height:72px;position:relative}.notification-dot{position:absolute;top:10px;right:10px;width:13px;height:13px;background:#f52d46;border-radius:50%;box-shadow:0 0 12px #ff294a}.avatar{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#058cff,#0645d8);font-size:28px;font-weight:600;box-shadow:0 0 20px #0879ff55}.main{max-width:1500px;margin:auto;padding:0 18px 30px}.welcome{border:1px solid #17529a;border-radius:29px;padding:25px 31px;min-height:132px;margin:10px 0 24px;position:relative;overflow:hidden;background:linear-gradient(110deg,#0a2144 0%,#092c65 60%,#061c40 100%);box-shadow:0 12px 30px #001b4560}.welcome:after{content:"";position:absolute;right:-60px;bottom:-85px;width:250px;height:200px;background:radial-gradient(ellipse at 50% 0,#00a4ff66,transparent 60%);transform:rotate(-25deg);border-radius:50%}.welcome h1{margin:0 0 8px;font-size:clamp(24px,4.5vw,37px);font-weight:800;letter-spacing:-.7px}.welcome h1 span{color:#32b9ff}.welcome p{margin:0;color:#c0d4ed;font-size:20px}.balances{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:24px}.balance-card{min-height:258px;border-radius:27px;padding:20px 24px;position:relative;overflow:hidden;background:linear-gradient(145deg,#0a2145,#06142c);border:2px solid #118fff;box-shadow:inset 0 0 22px #007cff22,0 0 16px #008cff22}.balance-card.wallet{border-color:#00b95b;background:linear-gradient(145deg,#063b2b,#06192a);box-shadow:inset 0 0 22px #00d96b22,0 0 16px #00b95b22}.balance-card:before{content:"";position:absolute;right:-65px;top:-70px;width:210px;height:160px;border-radius:50%;background:radial-gradient(circle,#008cff30,transparent 70%)}.balance-card.wallet:before{background:radial-gradient(circle,#00dc6b25,transparent 70%)}.balance-icon{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:#063d85;color:#55caff;font-size:30px;margin-bottom:10px}.wallet .balance-icon{background:#075a35;color:#b2ffce}.balance-label{font-size:20px;color:#c2d4e9;margin:5px 0}.balance-value{font-size:clamp(25px,4.5vw,38px);font-weight:800;letter-spacing:-.7px;margin:2px 0 20px;white-space:nowrap}.topup{border:0;border-radius:30px;padding:14px 18px;background:linear-gradient(135deg,#079bff,#0649e9);width:88%;max-width:290px;font-size:20px;font-weight:700;box-shadow:0 5px 18px #006dff55;display:flex;align-items:center;justify-content:center;gap:12px;margin:auto}.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:25px}.action-btn{min-height:90px;border-radius:23px;border:1px solid #2b6cce;background:linear-gradient(120deg,#047cff,#1238ff);font-size:clamp(16px,2.8vw,23px);font-weight:700;display:flex;align-items:center;justify-content:center;gap:13px;padding:12px;box-shadow:0 8px 22px #006dff30}.action-btn.withdraw{background:linear-gradient(145deg,#0a1d3b,#07152b);border:2px solid #4474b9}.action-btn i{font-size:30px}.section-heading{display:flex;align-items:center;gap:13px;font-size:clamp(23px,4vw,31px);font-weight:800;margin:0 0 15px}.section-heading i{color:#0ca3ff;font-size:32px}.activity-panel{border:1px solid #31598a;border-radius:26px;overflow:hidden;background:linear-gradient(145deg,#071a35,#06142a);display:grid;grid-template-columns:1fr 1fr;box-shadow:var(--shadow);margin-bottom:24px}.activity-item{min-height:104px;padding:17px 22px;display:flex;align-items:center;gap:16px;border-bottom:1px solid #214269}.activity-item:nth-child(odd){border-right:1px solid #214269}.activity-item:nth-last-child(-n+2){border-bottom:0}.metric-icon{width:74px;height:74px;flex:0 0 74px;border-radius:23px;display:grid;place-items:center;font-size:33px}.metric-icon.blue{background:#063e78;color:#24c8ff}.metric-icon.purple{background:#34165f;color:#cc70ff}.metric-icon.amber{background:#473219;color:#ffca72}.metric-icon.green{background:#064a29;color:#6dff91}.metric-label{color:#b8cce4;font-size:18px;margin-bottom:6px}.metric-value{font-size:clamp(25px,4vw,34px);font-weight:800;line-height:1.1;white-space:nowrap}.metric-value.green-text{color:#b7ffc7}.chart-card{border:1px solid #31598a;border-radius:27px;padding:22px 22px 18px;background:linear-gradient(145deg,#0a2142,#06152c);box-shadow:var(--shadow);margin-bottom:22px}.chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.chart-title{display:flex;align-items:center;gap:12px;font-size:clamp(22px,4vw,29px);font-weight:800}.chart-title i{color:#17b5ff;font-size:32px}.chart-select{border:1px solid #2b5d98;background:#071b35;color:var(--text);padding:12px 14px;border-radius:17px;font-size:16px;white-space:nowrap}.chart-wrap{height:300px;position:relative}.whatsapp{position:fixed;right:25px;bottom:24px;width:80px;height:80px;border-radius:50%;display:grid;place-items:center;background:#00cf55;color:white;font-size:43px;box-shadow:0 8px 25px #00b84c50;z-index:20;border:0}.sidebar{position:fixed;top:0;left:0;height:100vh;width:290px;padding:24px 16px;background:#06152b;border-right:1px solid #1d3d65;z-index:50;transform:translateX(-105%);transition:.25s;overflow:auto}.sidebar.open{transform:translateX(0)}.sidebar-top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 20px}.close-sidebar{border:0;background:transparent;font-size:24px}.nav-list{display:grid;gap:5px}.nav-list a{padding:14px 13px;border-radius:13px;color:#c2d3e8;display:flex;gap:14px;align-items:center}.nav-list a:hover,.nav-list a.active{background:linear-gradient(100deg,#0758c9,#083579);color:white}.nav-list i{width:22px;text-align:center}.sidebar-overlay{position:fixed;inset:0;background:#0008;z-index:40;display:none}.sidebar-overlay.show{display:block}.notice-panel{position:fixed;top:105px;right:18px;width:min(390px,calc(100vw - 30px));max-height:65vh;overflow:auto;background:#081b36;border:1px solid #2b5686;border-radius:20px;padding:16px;z-index:60;display:none;box-shadow:0 18px 45px #0008}.notice-panel.show{display:block}.notice-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.notice-head button{background:transparent;border:0;color:#a8c2df}.notice-item{padding:12px;border-bottom:1px solid #183959;font-size:14px;color:#d6e5f6}.notice-item:last-child{border:0}.empty-notice{padding:18px;text-align:center;color:var(--muted)}.modal-overlay{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:20px;z-index:100}.modal-overlay.show{display:flex}.modal{max-width:440px;width:100%;padding:24px;border-radius:20px;background:#081b36;border:1px solid #2b5a8d;box-shadow:0 20px 60px #0008}.modal h3{margin-top:0}.modal button{border:0;background:#076fff;border-radius:12px;padding:12px 20px;font-weight:700}.loading{opacity:.7}.light{--bg:#eef4fc;--bg2:#e6effb;--panel:#fff;--panel2:#fff;--text:#13253b;--muted:#61768e;--border:#c3d6ed;background:#eef4fc;color:var(--text)}.light body{background:#eef4fc}.light .welcome{background:linear-gradient(110deg,#e3f1ff,#c6e2ff,#d9eaff);color:#16304d}.light .welcome p{color:#3d5876}.light .balance-card{background:linear-gradient(145deg,#fff,#e5f3ff)}.light .balance-card.wallet{background:linear-gradient(145deg,#effff6,#d9f8e8)}.light .balance-label,.light .metric-label{color:#48617e}.light .activity-panel,.light .chart-card{background:#fff}.light .chart-select{background:#f3f8ff;color:#18334e}.light .action-btn.withdraw{background:#fff;color:#16304d}.light .sidebar{background:#fff;color:#18334e}.light .nav-list a{color:#36516e}.light .notice-panel,.light .modal{background:#fff;color:#18334e}.light .notice-item{color:#34516e}
-@media(min-width:850px){.main{padding:0 28px 40px}.balances{gap:24px}.balance-card{min-height:280px}.activity-item{min-height:125px}.chart-wrap{height:360px}}
-@media(max-width:500px){.topbar{padding:17px 16px;gap:12px;min-height:100px}.menu-btn,.icon-btn{width:58px;height:58px;border-radius:16px;font-size:22px}.brand-mark{font-size:39px}.brand-name{font-size:27px}.brand-sub{font-size:12px}.top-actions{gap:8px}.avatar{width:56px;height:56px;font-size:23px}.main{padding:0 16px 24px}.welcome{padding:23px 25px;min-height:132px;border-radius:27px}.welcome h1{font-size:26px}.welcome p{font-size:17px}.balances{gap:13px}.balance-card{padding:16px 15px;min-height:258px;border-radius:25px}.balance-icon{width:57px;height:57px;font-size:25px}.balance-label{font-size:17px}.balance-value{font-size:clamp(23px,6vw,30px);margin-bottom:18px}.topup{width:100%;font-size:17px;padding:13px 8px;gap:8px}.quick-actions{gap:13px}.action-btn{min-height:88px;border-radius:22px;font-size:16px;gap:9px}.action-btn i{font-size:26px}.section-heading{font-size:24px;margin-bottom:14px}.activity-panel{border-radius:25px}.activity-item{min-height:105px;padding:14px 13px;gap:11px}.metric-icon{width:61px;height:61px;flex-basis:61px;border-radius:20px;font-size:27px}.metric-label{font-size:16px}.metric-value{font-size:27px}.chart-card{padding:18px 16px 14px;border-radius:26px}.chart-head{margin-bottom:16px}.chart-title{font-size:22px;gap:9px}.chart-title i{font-size:27px}.chart-select{padding:11px 12px;font-size:14px}.chart-wrap{height:245px}.whatsapp{width:76px;height:76px;right:22px;bottom:22px;font-size:40px}}
-@media(max-width:370px){.brand-name{font-size:23px}.brand-sub{font-size:11px}.topbar{gap:8px}.menu-btn,.icon-btn{width:51px;height:51px}.top-actions{gap:6px}.avatar{width:48px;height:48px}.balance-card{padding:14px 11px}.balance-value{font-size:22px}.metric-icon{width:53px;height:53px;flex-basis:53px}.metric-value{font-size:23px}.metric-label{font-size:14px}}
-</style>
-</head>
-<body>
-<div class="app" id="app">
-<header class="topbar">
-<button class="menu-btn" id="menuBtn" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
-<div class="brand"><div class="brand-mark">ϟ</div><div><div class="brand-name">Boss<span class="x">Xpay</span></div><div class="brand-sub">Payment Gateway</div></div></div>
-<div class="top-actions">
-<button class="icon-btn" id="themeBtn" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
-<button class="icon-btn" id="notificationBtn" title="Notifications"><i class="fa-regular fa-bell"></i><span class="notification-dot" id="notificationDot"></span></button>
-<div class="avatar" id="avatar">J</div>
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">  
+<meta name="theme-color" content="#07111f">  
+<title>BossXpay Dashboard</title>  <link rel="stylesheet"  
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>  <style>  
+/* =========================================================  
+   BOSSPAY PREMIUM DASHBOARD  
+========================================================= */  
+  
+:root{  
+    --bg:#07111f;  
+    --bg-soft:#0a1728;  
+    --surface:#0c1b2e;  
+    --surface-2:#10223a;  
+    --surface-3:#142944;  
+    --border:rgba(148,180,220,.12);  
+  
+    --blue:#1687ff;  
+    --blue2:#38b6ff;  
+    --green:#00d68f;  
+    --red:#ff5b6e;  
+    --orange:#ffb547;  
+  
+    --text:#f4f8ff;  
+    --muted:#8fa6c1;  
+  
+    --shadow:0 12px 35px rgba(0,0,0,.22);  
+    --radius:20px;  
+}  
+  
+*{  
+    box-sizing:border-box;  
+    margin:0;  
+    padding:0;  
+}  
+  
+html{  
+    scroll-behavior:smooth;  
+}  
+  
+body{  
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;  
+    background:  
+        radial-gradient(circle at 10% 0%,rgba(22,135,255,.09),transparent 32%),  
+        radial-gradient(circle at 100% 15%,rgba(0,214,143,.035),transparent 30%),  
+        var(--bg);  
+    color:var(--text);  
+    min-height:100vh;  
+    overflow-x:hidden;  
+    transition:background .25s,color .25s;  
+}  
+  
+button,  
+a{  
+    font-family:inherit;  
+}  
+  
+button{  
+    cursor:pointer;  
+}  
+  
+a{  
+    text-decoration:none;  
+    color:inherit;  
+}  
+  
+img{  
+    max-width:100%;  
+}  
+  
+.hidden{  
+    display:none!important;  
+}  
+  
+/* =========================================================  
+   SIDEBAR  
+========================================================= */  
+  
+.sidebar{  
+    width:260px;  
+    height:100vh;  
+    position:fixed;  
+    top:0;  
+    left:0;  
+    z-index:1000;  
+    background:linear-gradient(180deg,#0b1a2e,#07111f);  
+    border-right:1px solid var(--border);  
+    display:flex;  
+    flex-direction:column;  
+    transition:transform .3s ease;  
+    overflow-y:auto;  
+}  
+  
+.side-header{  
+    height:80px;  
+    padding:0 24px;  
+    display:flex;  
+    align-items:center;  
+    justify-content:space-between;  
+    border-bottom:1px solid var(--border);  
+    font-size:22px;  
+    font-weight:800;  
+    letter-spacing:-.6px;  
+}  
+  
+.side-header .brand-icon{  
+    color:var(--blue2);  
+    margin-right:8px;  
+}  
+  
+.side-header span{  
+    color:var(--blue2);  
+}  
+  
+.side-header .close-sidebar{  
+    display:none;  
+    color:var(--muted);  
+    font-size:19px;  
+}  
+  
+.side-menu{  
+    padding:18px 13px;  
+    display:flex;  
+    flex-direction:column;  
+    gap:5px;  
+}  
+  
+.side-menu a{  
+    display:flex;  
+    align-items:center;  
+    gap:13px;  
+    padding:13px 14px;  
+    border-radius:13px;  
+    color:#9bb0ca;  
+    font-size:14px;  
+    font-weight:600;  
+    border:1px solid transparent;  
+    transition:.2s;  
+}  
+  
+.side-menu a i{  
+    width:20px;  
+    font-size:16px;  
+    text-align:center;  
+}  
+  
+.side-menu a:hover,  
+.side-menu a.active{  
+    color:#fff;  
+    background:linear-gradient(135deg,rgba(22,135,255,.19),rgba(22,135,255,.05));  
+    border-color:rgba(22,135,255,.18);  
+}  
+  
+.side-menu a.active i{  
+    color:var(--blue2);  
+}  
+  
+.sidebar-footer{  
+    margin-top:auto;  
+    padding:18px;  
+    border-top:1px solid var(--border);  
+}  
+  
+.sidebar-footer-card{  
+    padding:16px;  
+    border-radius:16px;  
+    background:linear-gradient(135deg,rgba(22,135,255,.12),rgba(0,214,143,.05));  
+    border:1px solid var(--border);  
+}  
+  
+.sidebar-footer-card strong{  
+    display:block;  
+    margin-bottom:6px;  
+    font-size:13px;  
+}  
+  
+.sidebar-footer-card p{  
+    font-size:12px;  
+    color:var(--muted);  
+    line-height:1.6;  
+}  
+  
+.overlay{  
+    display:none;  
+    position:fixed;  
+    inset:0;  
+    z-index:999;  
+    background:rgba(0,0,0,.65);  
+    backdrop-filter:blur(3px);  
+}  
+  
+.overlay.show{  
+    display:block;  
+}  
+  
+/* =========================================================  
+   MAIN  
+========================================================= */  
+  
+.container{  
+    margin-left:260px;  
+    padding:26px 30px 50px;  
+    max-width:1800px;  
+}  
+  
+.top{  
+    display:flex;  
+    align-items:center;  
+    justify-content:space-between;  
+    margin-bottom:26px;  
+    gap:20px;  
+}  
+  
+.left,  
+.right{  
+    display:flex;  
+    align-items:center;  
+    gap:14px;  
+}  
+  
+.logo{  
+    font-size:27px;  
+    font-weight:850;  
+    letter-spacing:-1px;  
+}  
+  
+.logo i{  
+    color:var(--blue2);  
+    margin-right:5px;  
+}  
+  
+.logo span{  
+    color:var(--blue2);  
+}  
+  
+.menu-btn{  
+    display:none;  
+}  
+  
+.icon{  
+    width:46px;  
+    height:46px;  
+    display:flex;  
+    align-items:center;  
+    justify-content:center;  
+    border-radius:15px;  
+    border:1px solid var(--border);  
+    background:var(--surface);  
+    color:var(--text);  
+    position:relative;  
+    cursor:pointer;  
+    transition:.2s;  
+}  
+  
+.icon:hover{  
+    border-color:rgba(22,135,255,.45);  
+    transform:translateY(-1px);  
+}  
+  
+.avatar{  
+    width:46px;  
+    height:46px;  
+    display:flex;  
+    align-items:center;  
+    justify-content:center;  
+    border-radius:15px;  
+    background:linear-gradient(135deg,#1687ff,#0056d6);  
+    font-weight:800;  
+    color:#fff;  
+    cursor:pointer;  
+    box-shadow:0 5px 20px rgba(22,135,255,.25);  
+}  
+  
+.notify{  
+    position:relative;  
+}  
+  
+.dot{  
+    position:absolute;  
+    top:-5px;  
+    right:-5px;  
+    min-width:19px;  
+    height:19px;  
+    display:flex;  
+    align-items:center;  
+    justify-content:center;  
+    background:var(--red);  
+    color:white;  
+    font-size:10px;  
+    font-weight:800;  
+    border-radius:50px;  
+    border:2px solid var(--bg);  
+}  
+  
+/* =========================================================  
+   CARDS  
+========================================================= */  
+  
+.card{  
+    background:linear-gradient(145deg,var(--surface),var(--bg-soft));  
+    border:1px solid var(--border);  
+    border-radius:var(--radius);  
+    box-shadow:var(--shadow);  
+    margin-bottom:20px;  
+}  
+  
+.small{  
+    font-size:12px;  
+    color:var(--muted);  
+}  
+  
+.greet{  
+    padding:26px;  
+    min-height:140px;  
+    position:relative;  
+    overflow:hidden;  
+    background:  
+        radial-gradient(circle at 90% 90%,rgba(22,135,255,.35),transparent 36%),  
+        linear-gradient(120deg,#0d2340,#0a172a 70%,#0c2350);  
+    border:1px solid rgba(22,135,255,.25);  
+}  
+  
+.greet:after{  
+    content:"";  
+    position:absolute;  
+    right:-70px;  
+    top:-70px;  
+    width:220px;  
+    height:220px;  
+    border-radius:50%;  
+    border:1px solid rgba(56,182,255,.12);  
+    box-shadow:  
+        0 0 0 25px rgba(56,182,255,.025),  
+        0 0 0 50px rgba(56,182,255,.02);  
+}  
+  
+.greet h2{  
+    font-size:27px;  
+    font-weight:800;  
+    letter-spacing:-.6px;  
+    margin-bottom:10px;  
+    position:relative;  
+    z-index:1;  
+}  
+  
+.greet p{  
+    position:relative;  
+    z-index:1;  
+    font-size:13px;  
+}  
+  
+/* =========================================================  
+   BALANCES  
+========================================================= */  
+  
+.balances{  
+    display:grid;  
+    grid-template-columns:1fr 1fr;  
+    gap:15px;  
+    background:transparent;  
+    border:none;  
+    box-shadow:none;  
+}  
+  
+.bal{  
+    padding:22px;  
+    border-radius:21px;  
+    background:linear-gradient(145deg,#0c2240,#08162a);  
+    border:1px solid rgba(22,135,255,.3);  
+    position:relative;  
+    overflow:hidden;  
+}  
+  
+.bal:first-child{  
+    border-color:rgba(56,182,255,.35);  
+}  
+  
+.bal:last-child{  
+    background:linear-gradient(145deg,#092b23,#081b27);  
+    border-color:rgba(0,214,143,.25);  
+}  
+  
+.balance-heading{  
+    display:flex;  
+    align-items:center;  
+    justify-content:space-between;  
+    gap:10px;  
+}  
+  
+.balance-heading .small{  
+    font-weight:700;  
+    letter-spacing:.7px;  
+}  
+  
+.balance-icon{  
+    width:36px;  
+    height:36px;  
+    display:flex;  
+    align-items:center;  
+    justify-content:center;  
+    border-radius:11px;  
+    background:rgba(22,135,255,.13);  
+    color:var(--blue2);  
+}  
+  
+.bal:last-child .balance-icon{  
+    background:rgba(0,214,143,.1);  
+    color:var(--green);  
+}  
+  
+.amount{  
+    font-size:clamp(20px,3vw,30px);  
+    font-weight:850;  
+    letter-spacing:-1px;  
+    margin:18px 0;  
+    word-break:break-word;  
+}  
+  
+.bal:first-child .amount{  
+    color:#eaf7ff;  
+}  
+  
+.bal:last-child .amount{  
+    color:#eafff5;  
+}  
+  
+.badge{  
+    display:flex;  
+    align-items:center;  
+    justify-content:center;  
+    width:100%;  
+    height:44px;  
+    border-radius:13px;  
+    background:linear-gradient(135deg,#1687ff,#0759e6);  
+    color:#fff;  
+    font-size:13px;  
+    font-weight:800;  
+    cursor:pointer;  
+    transition:.2s;  
+}  
+  
+.badge:hover{  
+    transform:translateY(-2px);  
+    box-shadow:0 8px 20px rgba(22,135,255,.22);  
+}  
+  
+.bal:last-child .badge{  
+    background:linear-gradient(135deg,#00b87a,#008b5b);  
+}  
+  
+/* =========================================================  
+   ACTIONS  
+========================================================= */  
+  
+.actions{  
+    display:grid;  
+    grid-template-columns:1fr 1fr;  
+    gap:14px;  
+    margin-bottom:25px;  
+}  
+  
+.btn{  
+    min-height:64px;  
+    padding:14px 18px;  
+    display:flex;  
+    align-items:center;  
+    justify-content:center;  
+    gap:10px;  
+    border-radius:17px;  
+    font-size:15px;  
+    font-weight:800;  
+    text-align:center;  
+    cursor:pointer;  
+    transition:.2s;  
+}  
+  
+.btn:hover{  
+    transform:translateY(-2px);  
+}  
+  
+.primary{  
+    background:linear-gradient(135deg,#1687ff,#2850f7);  
+    color:#fff;  
+    border:1px solid rgba(56,182,255,.3);  
+    box-shadow:0 7px 22px rgba(22,135,255,.16);  
+}  
+  
+.secondary{  
+    background:linear-gradient(145deg,#152b47,#0b1a2d);  
+    border:1px solid rgba(148,180,220,.15);  
+    color:#fff;  
+}  
+  
+/* =========================================================  
+   PROCESSING ACTIVITY  
+========================================================= */  
+  
+.section-label{  
+    font-size:12px;  
+    color:var(--muted);  
+    font-weight:800;  
+    letter-spacing:1px;  
+    margin:10px 0 12px;  
+}  
+  
+.grid{  
+    display:grid;  
+    grid-template-columns:repeat(4,1fr);  
+}  
+  
+.grid.card{  
+    padding:0;  
+    overflow:hidden;  
+}  
+  
+.cell{  
+    padding:21px;  
+    border-right:1px solid var(--border);  
+}  
+  
+.cell:last-child{  
+    border-right:none;  
+}  
+  
+.cell h2{  
+    margin-top:12px;  
+    font-size:28px;  
+    font-weight:850;  
+    letter-spacing:-.8px;  
+}  
+  
+.cell:nth-child(4) h2{  
+    color:var(--green);  
+}  
+  
+/* =========================================================  
+   REVENUE  
+========================================================= */  
+  
+.revenue-card{  
+    padding:22px;  
+}  
+  
+.revenue-heading{  
+    display:flex;  
+    align-items:center;  
+    justify-content:space-between;  
+    gap:15px;  
+}  
+  
+.revenue-heading b{  
+    font-size:16px;  
+    letter-spacing:.3px;  
+}  
+  
+.revenue-heading .small{  
+    padding:8px 12px;  
+    border-radius:10px;  
+    background:rgba(22,135,255,.08);  
+    border:1px solid rgba(22,135,255,.12);  
+}  
+  
+.chart{  
+    height:270px;  
+    margin-top:18px;  
+    position:relative;  
+}  
+  
+/* =========================================================  
+   ACTIVITY  
+========================================================= */  
+  
+.activity-card{  
+    padding:0;  
+    overflow:hidden;  
+}  
+  
+.activity-header{  
+    display:flex;  
+    align-items:center;  
+    justify-content:space-between;  
+    gap:10px;  
+    padding:21px;  
+    border-bottom:1px solid var(--border);  
+}  
+  
+.activity-header h3{  
+    font-size:15px;  
+    font-weight:800;  
+}  
+  
+.activity-header a{  
+    color:var(--blue2);  
+    font-size:12px;  
+    font-weight:700;  
+}  
+  
+.activity-columns{  
+    display:grid;  
+    grid-template-columns:minmax(0,1fr) 130px 100px;  
+    gap:10px;  
+    padding:13px 20px;  
+    border-bottom:1px solid var(--border);  
+    font-size:11px;  
+    font-weight:700;  
+    color:var(--muted);  
+}  
+  
+.activity-item{  
+    display:grid;  
+    grid-template-columns:minmax(0,1fr) 130px 100px;  
+    gap:10px;  
+    align-items:center;  
+    padding:16px 20px;  
+    border-bottom:1px solid rgba(148,180,220,.07);  
+    transition:.2s;  
+}  
+  
+.activity-item:last-child{  
+    border-bottom:none;  
+}  
+  
+.activity-item:hover{  
+    background:rgba(22,135,255,.04);  
+}  
+  
+.activity-left{  
+    min-width:0;  
+}  
+  
+.activity-title{  
+    font-size:12px;  
+    font-weight:800;  
+    color:#eaf4ff;  
+    overflow-wrap:anywhere;  
+}  
+  
+.activity-time{  
+    margin-top:5px;  
+    color:var(--muted);  
+    font-size:10px;  
+    line-height:1.5;  
+}  
+  
+.activity-amount{  
+    font-size:12px;  
+    font-weight:800;  
+    color:#fff;  
+    overflow-wrap:anywhere;  
+}  
+  
+.activity-right{  
+    display:flex;  
+    align-items:center;  
+    justify-content:flex-end;  
+    gap:5px;  
+    font-size:10px;  
+    font-weight:800;  
+}  
+  
+.activity-right.success{  
+    color:var(--green);  
+}  
+  
+.activity-right.pending{  
+    color:var(--orange);  
+}  
+  
+.activity-right.failed{  
+    color:var(--red);  
+}  
+  
+.new-transaction{  
+    animation:transactionAppear .5s ease;  
+}  
+  
+@keyframes transactionAppear{  
+    from{  
+        background:rgba(22,135,255,.12);  
+    }  
+    to{  
+        background:transparent;  
+    }  
+}  
+  
+/* =========================================================  
+   WHATSAPP  
+========================================================= */  
+  
+.float{  
+    position:fixed;  
+    right:24px;  
+    bottom:24px;  
+    z-index:100;  
+    width:58px;  
+    height:58px;  
+    border-radius:50%;  
+    background:linear-gradient(135deg,#00d875,#00a85b);  
+    display:flex;  
+    align-items:center;  
+    justify-content:center;  
+    cursor:pointer;  
+    box-shadow:0 8px 25px rgba(0,214,143,.28);  
+    border:2px solid rgba(255,255,255,.1);  
+    transition:.2s;  
+}  
+  
+.float:hover{  
+    transform:scale(1.06);  
+}  
+  
+.float img{  
+    width:34px;  
+    height:34px;  
+}  
+  
+/* =========================================================  
+   NOTIFICATIONS  
+========================================================= */  
+  
+.notification-panel{  
+    position:fixed;  
+    top:80px;  
+    right:25px;  
+    width:min(400px,calc(100vw - 30px));  
+    max-height:75vh;  
+    display:flex;  
+    flex-direction:column;  
+    background:var(--surface);  
+    border:1px solid var(--border);  
+    border-radius:20px;  
+    box-shadow:0 25px 60px rgba(0,0,0,.45);  
+    z-index:1200;  
+    opacity:0;  
+    visibility:hidden;  
+    transform:translateY(-10px);  
+    transition:.2s;  
+}  
+  
+.notification-panel.show{  
+    opacity:1;  
+    visibility:visible;  
+    transform:translateY(0);  
+}  
+  
+.notification-header{  
+    padding:18px;  
+    display:flex;  
+    justify-content:space-between;  
+    align-items:center;  
+    border-bottom:1px solid var(--border);  
+    font-size:15px;  
+    font-weight:800;  
+}  
+  
+.notification-header-actions{  
+    display:flex;  
+    align-items:center;  
+    gap:15px;  
+}  
+  
+.notification-header-actions i{  
+    cursor:pointer;  
+}  
+  
+.notification-body{  
+    overflow-y:auto;  
+}  
+  
+.notification-item{  
+    padding:16px;  
+    display:flex;  
+    align-items:flex-start;  
+    justify-content:space-between;  
+    gap:12px;  
+    border-bottom:1px solid var(--border);  
+    font-size:12px;  
+    line-height:1.6;  
+    cursor:pointer;  
+}  
+  
+.notification-item.unread{  
+    background:rgba(22,135,255,.07);  
+    border-left:3px solid var(--blue);  
+}  
+  
+.notification-item.read{  
+    opacity:.75;  
+}  
+  
+.notification-title{  
+    font-weight:800;  
+    margin-bottom:4px;  
+}  
+  
+.notification-time{  
+    margin-top:7px;  
+    font-size:10px;  
+    color:var(--muted);  
+}  
+  
+.deleteNotification{  
+    color:var(--red);  
+    cursor:pointer;  
+    padding:5px;  
+}  
+  
+/* =========================================================  
+   SYSTEM POPUP  
+========================================================= */  
+  
+.system-popup-overlay{  
+    position:fixed;  
+    inset:0;  
+    z-index:2000;  
+    background:rgba(0,0,0,.72);  
+    backdrop-filter:blur(5px);  
+    display:flex;  
+    align-items:center;  
+    justify-content:center;  
+    padding:20px;  
+    opacity:0;  
+    visibility:hidden;  
+    transition:.2s;  
+}  
+  
+.system-popup-overlay.show{  
+    opacity:1;  
+    visibility:visible;  
+}  
+  
+.system-popup{  
+    width:100%;  
+    max-width:420px;  
+    background:linear-gradient(145deg,#10223a,#081526);  
+    border:1px solid var(--border);  
+    border-radius:24px;  
+    padding:28px;  
+    text-align:center;  
+    box-shadow:0 25px 80px rgba(0,0,0,.5);  
+    transform:scale(.95);  
+    transition:.2s;  
+}  
+  
+.system-popup-overlay.show .system-popup{  
+    transform:scale(1);  
+}  
+  
+.system-popup-icon{  
+    width:65px;  
+    height:65px;  
+    display:flex;  
+    align-items:center;  
+    justify-content:center;  
+    border-radius:20px;  
+    margin:0 auto 18px;  
+    font-size:26px;  
+    color:var(--orange);  
+    background:rgba(255,181,71,.1);  
+}  
+  
+.system-popup h2{  
+    font-size:21px;  
+    margin-bottom:12px;  
+}  
+  
+.system-popup p{  
+    font-size:13px;  
+    line-height:1.7;  
+    color:var(--muted);  
+    margin-bottom:22px;  
+}  
+  
+.system-popup button{  
+    width:100%;  
+    height:48px;  
+    border:0;  
+    border-radius:14px;  
+    background:linear-gradient(135deg,#1687ff,#0759e6);  
+    color:#fff;  
+    font-size:14px;  
+    font-weight:800;  
+}  
+  
+/* =========================================================  
+   LIGHT MODE  
+========================================================= */  
+  
+body.light{  
+    --bg:#f2f6fc;  
+    --bg-soft:#f8fbff;  
+    --surface:#fff;  
+    --surface-2:#f3f7fd;  
+    --surface-3:#eaf2fc;  
+    --border:rgba(30,70,120,.12);  
+    --text:#17283f;  
+    --muted:#6d8099;  
+    --shadow:0 8px 25px rgba(30,70,120,.06);  
+  
+    background:#f2f6fc;  
+    color:var(--text);  
+}  
+  
+body.light .sidebar{  
+    background:#fff;  
+}  
+  
+body.light .side-header{  
+    color:#14243b;  
+}  
+  
+body.light .side-menu a{  
+    color:#62758c;  
+}  
+  
+body.light .side-menu a.active,  
+body.light .side-menu a:hover{  
+    color:#fff;  
+}  
+  
+body.light .greet{  
+    background:linear-gradient(135deg,#e3f1ff,#fff);  
+    border-color:#c8e0ff;  
+}  
+  
+body.light .greet h2{  
+    color:#14243b;  
+}  
+  
+body.light .bal{  
+    background:#fff;  
+}  
+  
+body.light .bal:last-child{  
+    background:#f0fff8;  
+}  
+  
+body.light .amount{  
+    color:#15273e!important;  
+}  
+  
+body.light .secondary{  
+    color:#15273e;  
+    background:#eaf2fc;  
+}  
+  
+body.light .cell h2{  
+    color:#15273e;  
+}  
+  
+body.light .activity-title,  
+body.light .activity-amount{  
+    color:#15273e;  
+}  
+  
+body.light .notification-panel{  
+    background:#fff;  
+}  
+  
+body.light .system-popup{  
+    background:#fff;  
+}  
+  
+body.light .icon{  
+    background:#fff;  
+    color:#15273e;  
+}  
+  
+body.light .avatar{  
+    color:#fff;  
+}  
+  
+body.light .dot{  
+    border-color:#f2f6fc;  
+}  
+  
+/* =========================================================  
+   RESPONSIVE  
+========================================================= */  
+  
+@media(max-width:1100px){  
+    .container{  
+        padding:22px;  
+    }  
+  
+    .cell{  
+        padding:17px;  
+    }  
+  
+    .cell h2{  
+        font-size:24px;  
+    }  
+}  
+  
+@media(max-width:850px){  
+    .sidebar{  
+        transform:translateX(-100%);  
+    }  
+  
+    .sidebar.show{  
+        transform:translateX(0);  
+    }  
+  
+    .side-header .close-sidebar{  
+        display:block;  
+    }  
+  
+    .container{  
+        margin-left:0;  
+        padding:20px 22px 40px;  
+    }  
+  
+    .menu-btn{  
+        display:flex;  
+    }  
+  
+    .grid{  
+        grid-template-columns:repeat(2,1fr);  
+    }  
+  
+    .cell:nth-child(2){  
+        border-right:none;  
+    }  
+  
+    .cell:nth-child(1),  
+    .cell:nth-child(2){  
+        border-bottom:1px solid var(--border);  
+    }  
+  
+    .cell:nth-child(3){  
+        border-bottom:none;  
+    }  
+  
+    .cell:nth-child(4){  
+        border:none;  
+    }  
+}  
+  
+@media(max-width:600px){  
+    .container{  
+        padding:14px 13px 35px;  
+    }  
+  
+    .top{  
+        margin-bottom:18px;  
+        gap:8px;  
+    }  
+  
+    .left,  
+    .right{  
+        gap:8px;  
+    }  
+  
+    .logo{  
+        font-size:22px;  
+    }  
+  
+    .icon,  
+    .avatar{  
+        width:43px;  
+        height:43px;  
+        min-width:43px;  
+        border-radius:14px;  
+    }  
+  
+    .greet{  
+        padding:21px;  
+        min-height:120px;  
+    }  
+  
+    .greet h2{  
+        font-size:22px;  
+    }  
+  
+    .balances{  
+        gap:10px;  
+    }  
+  
+    .bal{  
+        padding:16px 13px;  
+        border-radius:17px;  
+    }  
+  
+    .balance-heading .small{  
+        font-size:10px;  
+    }  
+  
+    .balance-icon{  
+        width:30px;  
+        height:30px;  
+        font-size:12px;  
+    }  
+  
+    .amount{  
+        font-size:19px;  
+        margin:15px 0;  
+    }  
+  
+    .badge{  
+        height:40px;  
+        font-size:12px;  
+        border-radius:12px;  
+    }  
+  
+    .actions{  
+        gap:10px;  
+    }  
+  
+    .btn{  
+        min-height:58px;  
+        padding:12px 8px;  
+        font-size:13px;  
+        border-radius:15px;  
+    }  
+  
+    .cell{  
+        padding:16px 13px;  
+    }  
+  
+    .cell h2{  
+        font-size:23px;  
+    }  
+  
+    .revenue-card{  
+        padding:16px;  
+    }  
+  
+    .revenue-heading b{  
+        font-size:14px;  
+    }  
+  
+    .revenue-heading .small{  
+        font-size:10px;  
+        padding:6px 8px;  
+    }  
+  
+    .chart{  
+        height:220px;  
+        margin-top:12px;  
+    }  
+  
+    .activity-header{  
+        padding:16px;  
+    }  
+  
+    .activity-header h3{  
+        font-size:13px;  
+    }  
+  
+    .activity-columns{  
+        grid-template-columns:minmax(0,1fr) 85px 70px;  
+        padding:11px 13px;  
+        font-size:9px;  
+    }  
+  
+    .activity-item{  
+        grid-template-columns:minmax(0,1fr) 85px 70px;  
+        gap:7px;  
+        padding:14px 13px;  
+    }  
+  
+    .activity-title{  
+        font-size:10px;  
+    }  
+  
+    .activity-time{  
+        font-size:9px;  
+    }  
+  
+    .activity-amount{  
+        font-size:10px;  
+    }  
+  
+    .activity-right{  
+        font-size:9px;  
+    }  
+  
+    .float{  
+        right:16px;  
+        bottom:16px;  
+        width:53px;  
+        height:53px;  
+    }  
+  
+    .notification-panel{  
+        top:65px;  
+        right:10px;  
+        width:calc(100vw - 20px);  
+        max-height:72vh;  
+    }  
+}  
+  
+@media(max-width:380px){  
+    .logo{  
+        font-size:19px;  
+    }  
+  
+    .right{  
+        gap:5px;  
+    }  
+  
+    .icon,  
+    .avatar{  
+        width:39px;  
+        height:39px;  
+        min-width:39px;  
+    }  
+  
+    .bal{  
+        padding:13px 10px;  
+    }  
+  
+    .amount{  
+        font-size:17px;  
+    }  
+  
+    .activity-columns{  
+        grid-template-columns:minmax(0,1fr) 75px 62px;  
+    }  
+  
+    .activity-item{  
+        grid-template-columns:minmax(0,1fr) 75px 62px;  
+    }  
+}  
+</style>  </head>  <body>  <div class="overlay" id="overlay"></div>  <!-- SYSTEM WARNING POPUP -->  <div id="systemPopup" class="system-popup-overlay">  
+    <div class="system-popup">  <div id="systemPopupIcon" class="system-popup-icon">  
+        <i class="fas fa-triangle-exclamation"></i>  
+    </div>  
+
+    <h2 id="systemPopupTitle">Access Restricted</h2>  
+
+    <p id="systemPopupMessage">  
+        This activity is currently unavailable.  
+    </p>  
+
+    <button id="systemPopupClose">  
+        <i class="fas fa-check"></i>  
+        OK  
+    </button>  
+
 </div>
-</header>
-<main class="main">
-<section class="welcome"><h1>Good Morning, <span id="merchantName">Merchant</span> 👋</h1><p id="todayDate">Loading date...</p></section>
-<section class="balances">
-<div class="balance-card service"><div class="balance-icon"><i class="fa-solid fa-layer-group"></i></div><div class="balance-label">Service Balance</div><div class="balance-value" id="serviceBalance">KES 0</div><button class="topup" onclick="location.href='service-topup.html'"><i class="fa-solid fa-wallet"></i> Top Up</button></div>
-<div class="balance-card wallet"><div class="balance-icon"><i class="fa-solid fa-wallet"></i></div><div class="balance-label">Wallet Balance</div><div class="balance-value" id="walletBalance">KES 0</div><button class="topup" onclick="location.href='wallet-topup.html'"><i class="fa-solid fa-wallet"></i> Top Up</button></div>
-</section>
-<section class="quick-actions"><button class="action-btn" onclick="location.href='global.html'"><i class="fa-solid fa-globe"></i> BossXpay Global</button><button class="action-btn withdraw" onclick="location.href='withdraw.html'"><i class="fa-solid fa-money-bill-transfer"></i> Withdraw</button></section>
-<section><h2 class="section-heading"><i class="fa-solid fa-chart-column"></i> Processing Activity</h2><div class="activity-panel">
-<div class="activity-item"><div class="metric-icon blue"><i class="fa-solid fa-link"></i></div><div><div class="metric-label">Active Links</div><div class="metric-value" id="activeLinks">0</div></div></div>
-<div class="activity-item"><div class="metric-icon purple"><i class="fa-solid fa-arrow-right-arrow-left"></i></div><div><div class="metric-label">Transactions</div><div class="metric-value" id="transactionCount">0</div></div></div>
-<div class="activity-item"><div class="metric-icon amber"><i class="fa-regular fa-credit-card"></i></div><div><div class="metric-label">Payment Accounts</div><div class="metric-value" id="paymentAccounts">0</div></div></div>
-<div class="activity-item"><div class="metric-icon green"><i class="fa-regular fa-circle-check"></i></div><div><div class="metric-label">Completed</div><div class="metric-value green-text" id="completedAmount">KES 0</div></div></div>
-</div></section>
-<section class="chart-card"><div class="chart-head"><div class="chart-title"><i class="fa-solid fa-chart-column"></i> Revenue Horizon</div><select class="chart-select" id="chartRange"><option value="12">12 Month Tracker</option><option value="6">6 Month Tracker</option><option value="3">3 Month Tracker</option></select></div><div class="chart-wrap"><canvas id="revenueChart"></canvas></div></section>
-</main>
-<button class="whatsapp" id="whatsappBtn" aria-label="WhatsApp support"><i class="fa-brands fa-whatsapp"></i></button>
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
-<aside class="sidebar" id="sidebar"><div class="sidebar-top"><div class="brand"><div class="brand-mark">ϟ</div><div><div class="brand-name">Boss<span class="x">Xpay</span></div><div class="brand-sub">Payment Gateway</div></div></div><button class="close-sidebar" id="closeSidebar"><i class="fa-solid fa-xmark"></i></button></div><nav class="nav-list">
-<a class="active" href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a><a href="transactions.html"><i class="fa-solid fa-arrow-right-arrow-left"></i> Transactions</a><a href="kyc.html"><i class="fa-solid fa-user-shield"></i> KYC Verification</a><a href="payment-accounts.html"><i class="fa-regular fa-credit-card"></i> Payment Accounts</a><a href="payment-links.html"><i class="fa-solid fa-link"></i> Payment Links</a><a href="api-keys.html"><i class="fa-solid fa-key"></i> API Keys</a><a href="whatsapp-billing.html"><i class="fa-brands fa-whatsapp"></i> WhatsApp Billing</a><a href="callback.html"><i class="fa-solid fa-webhook"></i> Callback Link</a><a href="api-logs.html"><i class="fa-solid fa-file-lines"></i> API Logs</a><a href="kenya-api-docs.html"><i class="fa-solid fa-book"></i> Kenya API Docs</a><a href="global-api-docs.html"><i class="fa-solid fa-globe"></i> Global API Docs</a><a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a><a href="#" id="logoutLink"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
-</nav></aside>
-<div class="notice-panel" id="noticePanel"><div class="notice-head"><strong>Notifications</strong><div><button id="markReadBtn">Mark read</button> <button id="clearNoticeBtn">Clear all</button> <button id="closeNoticeBtn"><i class="fa-solid fa-xmark"></i></button></div></div><div id="noticeList"><div class="empty-notice">Loading notifications...</div></div></div>
-<div class="modal-overlay" id="systemModal"><div class="modal"><h3 id="modalTitle">Notice</h3><p id="modalMessage"></p><button id="modalClose">Okay</button></div></div>
+
+</div>  <!-- SIDEBAR -->  <div class="sidebar">  <div class="side-header">  
+    <div>  
+        <i class="fas fa-bolt brand-icon"></i>  
+        Boss<span>Xpay</span>  
+    </div>  
+
+    <div class="close-sidebar" id="closeSidebar">  
+        <i class="fas fa-times"></i>  
+    </div>  
+</div>  
+
+<div class="side-menu">  
+
+    <a href="dashboard.html" class="active">  
+        <i class="fas fa-home"></i>  
+        Dashboard  
+    </a>  
+
+    <a href="transactions.html">  
+        <i class="fas fa-money-check-dollar"></i>  
+        Transactions  
+    </a>  
+
+    <a href="verification.html">  
+        <i class="fas fa-wallet"></i>  
+        KYC Verification  
+    </a>  
+
+    <a href="accounts.html">  
+        <i class="fas fa-building-columns"></i>  
+        Payment Accounts  
+    </a>  
+
+    <a href="links.html">  
+        <i class="fas fa-link"></i>  
+        Payment Links  
+    </a>  
+
+    <a href="apikeys.html">  
+        <i class="fas fa-key"></i>  
+        API Keys  
+    </a>  
+
+    <a href="whatsapp-billing.html">  
+        <i class="fab fa-whatsapp"></i>  
+        WhatsApp Billing  
+    </a>  
+
+    <a href="callback.html">  
+        <i class="fas fa-link"></i>  
+        Callback Link  
+    </a>  
+
+    <a href="apilogs.html">  
+        <i class="fas fa-file-lines"></i>  
+        API Logs  
+    </a>  
+
+    <a href="docs.html">  
+        <i class="fas fa-book"></i>  
+        Kenya API Docs  
+    </a>  
+
+    <a href="global-docs.html">  
+        <i class="fas fa-globe"></i>  
+        Global API Docs  
+    </a>  
+
+    <a href="profile.html">  
+        <i class="fas fa-user"></i>  
+        Profile  
+    </a>  
+
+    <a href="settings.html">  
+        <i class="fas fa-gear"></i>  
+        Settings  
+    </a>  
+
+    <a href="#" id="logoutBtn">  
+        <i class="fas fa-right-from-bracket"></i>  
+        Logout  
+    </a>  
+
+</div>  
+
+<div class="sidebar-footer">  
+    <div class="sidebar-footer-card">  
+        <strong><i class="fas fa-shield-halved"></i> BossXpay Security</strong>  
+        <p>Keep your account details secure and never share your API credentials.</p>  
+    </div>  
 </div>
-<script type="module">
-import {auth,db} from './firebase.js';
-import {Cache} from './cache.js';
-import {onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js';
-import {doc,getDoc,collection,query,where,orderBy,limit,getDocs,onSnapshot,updateDoc,deleteDoc} from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js';
-const $=id=>document.getElementById(id);const money=n=>'KES '+Number(n||0).toLocaleString('en-KE',{maximumFractionDigits:0});
-const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const dateVal=v=>{if(!v)return null;if(v.toDate)return v.toDate();if(v.seconds)return new Date(v.seconds*1000);let d=new Date(v);return isNaN(d)?null:d};
-$('todayDate').textContent=new Date().toLocaleDateString('en-KE',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
-let merchant=null,uid=null,txns=[],globalTxns=[],notifications=[],chart=null,kycData=null,maintenanceUnsub=null,transactionUnsubs=[];
-function showModal(title,msg){$('modalTitle').textContent=title;$('modalMessage').textContent=msg;$('systemModal').classList.add('show')}
-$('modalClose').onclick=()=> $('systemModal').classList.remove('show');
-function setBalances(m){$('serviceBalance').textContent=money(m.serviceBalance??m.serviceWallet??m.service_balance??0);$('walletBalance').textContent=money(m.walletBalance??m.wallet??m.wallet_balance??0)}
-function openSidebar(){ $('sidebar').classList.add('open');$('sidebarOverlay').classList.add('show') }function closeSidebar(){ $('sidebar').classList.remove('open');$('sidebarOverlay').classList.remove('show') }
-$('menuBtn').onclick=openSidebar;$('closeSidebar').onclick=closeSidebar;$('sidebarOverlay').onclick=closeSidebar;
-$('themeBtn').onclick=()=>{document.body.classList.toggle('light');$('app').classList.toggle('light');localStorage.setItem('bossx-theme',document.body.classList.contains('light')?'light':'dark');$('themeBtn').innerHTML=document.body.classList.contains('light')?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>'};if(localStorage.getItem('bossx-theme')==='light'){$('app').classList.add('light');document.body.classList.add('light');$('themeBtn').innerHTML='<i class="fa-solid fa-sun"></i>'}
-$('whatsappBtn').onclick=()=>window.open('https://wa.me/254768624053','_blank');
-$('notificationBtn').onclick=()=>{$('noticePanel').classList.toggle('show');if($('noticePanel').classList.contains('show'))markNotificationsRead()};$('closeNoticeBtn').onclick=()=> $('noticePanel').classList.remove('show');
-$('markReadBtn').onclick=markNotificationsRead;$('clearNoticeBtn').onclick=clearNotifications;
-async function loadMerchantKYC(id){try{const snap=await getDoc(doc(db,'kyc',id));kycData=snap.exists()?snap.data():null;return kycData}catch(e){console.warn('KYC read failed',e);return null}}
-async function checkMerchantAccess(){if(!merchant)return false;const status=String(merchant.status||'active').toLowerCase();if(status==='suspended'||merchant.suspended===true){showModal('Account suspended','Your merchant account has been suspended. Please contact support.');return false}
-try{const cfg=await getDoc(doc(db,'config','platform_settings'));if(cfg.exists()){const settings=cfg.data();if(settings.maintenanceMode||settings.transactionMaintenance){showModal('Maintenance mode','Transactions are temporarily unavailable while maintenance is in progress.');}}}catch(e){console.warn('Settings check',e)}
-const k=await loadMerchantKYC(uid);if(k){const state=String(k.status||k.kycStatus||'pending').toLowerCase();if(state==='rejected'){showModal('KYC rejected','Your verification was rejected. Please update your KYC details and resubmit.');return false}if(state!=='approved'&&state!=='verified'){showModal('KYC verification required','Please complete and submit your KYC verification to unlock your merchant dashboard.');return false}}
-else if(Number(merchant.verificationLevel||0)<1){showModal('KYC verification required','Please complete your KYC verification to unlock your merchant dashboard.');return false}return true}
-function requireAccess(fn){return async()=>{if(await checkMerchantAccess())fn()}}
-function renderNotifications(){const list=$('noticeList');if(!notifications.length){list.innerHTML='<div class="empty-notice">You have no notifications.</div>';return}list.innerHTML=notifications.map(n=>`<div class="notice-item" data-id="${escapeHTML(n.id)}"><strong>${escapeHTML(n.title||'Notification')}</strong><div>${escapeHTML(n.message||n.body||'')}</div><small>${dateVal(n.createdAt)?.toLocaleString()||''}</small><button class="delete-notice" data-id="${escapeHTML(n.id)}" style="float:right;background:transparent;border:0;color:#8eabc9"><i class="fa-solid fa-trash"></i></button></div>`).join('');list.querySelectorAll('.delete-notice').forEach(b=>b.onclick=async e=>{e.stopPropagation();try{await deleteDoc(doc(db,'notifications',b.dataset.id))}catch(err){console.error(err)}})}
-function listenNotifications(){const q=query(collection(db,'notifications'),where('uid','==',uid),orderBy('createdAt','desc'),limit(20));onSnapshot(q,s=>{notifications=s.docs.map(d=>({id:d.id,...d.data()}));$('notificationDot').style.display=notifications.some(n=>!n.read)?'block':'none';renderNotifications()},e=>{console.warn('Notifications listener',e);$('noticeList').innerHTML='<div class="empty-notice">Unable to load notifications.</div>'})}
-async function markNotificationsRead(){try{const unread=notifications.filter(n=>!n.read);await Promise.all(unread.map(n=>updateDoc(doc(db,'notifications',n.id),{read:true})));}catch(e){console.warn(e)}}async function clearNotifications(){try{await Promise.all(notifications.map(n=>deleteDoc(doc(db,'notifications',n.id))))}catch(e){console.error(e)}}
-function startTransactionListeners(){transactionUnsubs.forEach(f=>f());transactionUnsubs=[];const q1=query(collection(db,'transactions'),where('merchantId','==',uid));transactionUnsubs.push(onSnapshot(q1,s=>{txns=s.docs.map(d=>({id:d.id,...d.data()}));updateActivity();updateRevenueChart()},e=>console.warn('Transactions listener',e)));const q2=query(collection(db,'globalTransactions'),where('merchantId','==',uid));transactionUnsubs.push(onSnapshot(q2,s=>{globalTxns=s.docs.map(d=>({id:d.id,...d.data()}));updateActivity();updateRevenueChart()},e=>console.warn('Global transactions listener',e)))}
-function getTxnAmount(t){return Number(t.amount??t.value??t.total??0)}function isSuccess(t){return ['success','successful','completed','paid'].includes(String(t.status||'').toLowerCase())}
-function updateActivity(){const all=[...txns,...globalTxns];$('transactionCount').textContent=all.length.toLocaleString('en-KE');const completed=all.filter(isSuccess).reduce((s,t)=>s+getTxnAmount(t),0);$('completedAmount').textContent=money(completed);try{Cache.set('merchantTransactions',all)}catch(e){}}
-async function loadLinksAndAccounts(){try{const links=await getDocs(query(collection(db,'paymentLinks'),where('merchantId','==',uid)));$('activeLinks').textContent=links.docs.filter(d=>String(d.data().status||'Active').toLowerCase()==='active').length}catch(e){console.warn('Payment links',e)}try{const accounts=await getDocs(query(collection(db,'paymentAccounts'),where('merchantId','==',uid)));$('paymentAccounts').textContent=accounts.size}catch(e){console.warn('Payment accounts',e)}}
-const monthLabels=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-function updateRevenueChart(){const now=new Date();const all=[...txns,...globalTxns].filter(isSuccess);const range=Number($('chartRange').value||12);let labels=[],values=[];for(let i=range-1;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);labels.push(monthLabels[d.getMonth()]);values.push(all.filter(t=>{const td=dateVal(t.createdAt||t.timestamp||t.date);return td&&td.getFullYear()===d.getFullYear()&&td.getMonth()===d.getMonth()}).reduce((sum,t)=>sum+getTxnAmount(t),0))}
-const ctx=$('revenueChart').getContext('2d');if(chart)chart.destroy();const grad=ctx.createLinearGradient(0,0,0,300);grad.addColorStop(0,'rgba(0,135,255,.48)');grad.addColorStop(1,'rgba(0,92,255,.02)');chart=new Chart(ctx,{type:'line',data:{labels,datasets:[{data:values,borderColor:'#10aaff',backgroundColor:grad,fill:true,tension:.35,borderWidth:3,pointRadius:4,pointHoverRadius:6,pointBackgroundColor:'#eafaff',pointBorderColor:'#10aaff',pointBorderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>money(c.raw)}}},scales:{x:{grid:{display:false},ticks:{color:'#c0d4ed',font:{size:12}}},y:{beginAtZero:true,grid:{color:'rgba(75,126,180,.22)'},ticks:{color:'#b7cde7',callback:v=>v>=1000?(v/1000)+'K':v}}}}})}
-$('chartRange').onchange=updateRevenueChart;
-$('logoutLink').onclick=async e=>{e.preventDefault();try{await signOut(auth);try{Cache.remove('merchant')}catch(err){}location.href='login.html'}catch(err){showModal('Logout failed','Unable to sign out. Please try again.')}};
-onAuthStateChanged(auth,async user=>{if(!user){location.href='login.html';return}uid=user.uid;listenNotifications();const cached=Cache.get('merchant');try{const snap=await getDoc(doc(db,'users',uid));if(!snap.exists()){showModal('Account not found','Your merchant profile could not be found. Please contact support.');return}merchant={uid,...snap.data()};try{Cache.set('merchant',merchant)}catch(e){}const fullName=merchant.fullName||merchant.name||merchant.firstName||user.displayName||'Merchant';$('merchantName').textContent=fullName.split(' ')[0];$('avatar').textContent=(fullName.trim()[0]||'M').toUpperCase();setBalances(merchant);await checkMerchantAccess();startTransactionListeners();loadLinksAndAccounts();}catch(err){console.error('Dashboard loading error',err);if(cached){merchant=cached;setBalances(cached)}showModal('Dashboard loading error','We could not fully load your dashboard data. Please refresh or try again.')}});
-</script>
-</body>
+
+</div>  <!-- MAIN DASHBOARD -->  <div class="container">  <!-- TOP BAR -->  
+<div class="top">  
+
+    <div class="left">  
+
+        <div class="icon menu-btn" id="menuBtn">  
+            <i class="fas fa-bars"></i>  
+        </div>  
+
+        <div class="logo">  
+            <i class="fas fa-bolt"></i>  
+            Boss<span>Xpay</span>  
+        </div>  
+
+    </div>  
+
+    <div class="right">  
+
+        <div class="icon" id="themeToggle" title="Toggle theme">  
+            <i class="fas fa-moon" id="themeIcon"></i>  
+        </div>  
+
+        <div class="icon notify" id="notificationToggle" title="Notifications">  
+            <i class="fas fa-bell"></i>  
+            <span class="dot" id="notificationBadge">0</span>  
+        </div>  
+
+        <div class="avatar" id="avatar">A</div>  
+
+    </div>  
+
+</div>  
+
+<!-- GREETING -->  
+<div class="card greet">  
+
+    <h2 id="greeting">Welcome</h2>  
+
+    <p class="small" id="date"></p>  
+
+</div>  
+
+<!-- BALANCES -->  
+<div class="balances">  
+
+    <div class="bal">  
+
+        <div class="balance-heading">  
+            <div class="small">SERVICE BALANCE</div>  
+
+            <div class="balance-icon">  
+                <i class="fas fa-bolt"></i>  
+            </div>  
+        </div>  
+
+        <div class="amount" id="serviceBalance">  
+            KES 0  
+        </div>  
+
+        <span class="badge" id="serviceTopup">  
+            <i class="fas fa-plus"></i>  
+            &nbsp; Top Up Service  
+        </span>  
+
+    </div>  
+
+    <div class="bal">  
+
+        <div class="balance-heading">  
+            <div class="small">WALLET BALANCE</div>  
+
+            <div class="balance-icon">  
+                <i class="fas fa-wallet"></i>  
+            </div>  
+        </div>  
+
+        <div class="amount" id="walletBalance">  
+            KES 0  
+        </div>  
+
+        <span class="badge" id="walletTopup">  
+            <i class="fas fa-plus"></i>  
+            &nbsp; Top Up Wallet  
+        </span>  
+
+    </div>  
+
+</div>  
+
+<!-- MAIN ACTIONS -->  
+<div class="actions">  
+
+    <div class="btn primary" id="gatewayBtn">  
+        <i class="fas fa-globe"></i>  
+        BossXpay Global  
+    </div>  
+
+    <div class="btn secondary" id="withdrawBtn">  
+        <i class="fas fa-arrow-up-from-bracket"></i>  
+        Withdraw  
+    </div>  
+
+</div>  
+
+<!-- PROCESSING ACTIVITY -->  
+<div class="section-label">  
+    <i class="fas fa-chart-line"></i>  
+    PROCESSING ACTIVITY  
+</div>  
+
+<div class="grid card">  
+
+    <div class="cell">  
+        <div class="small">ACTIVE LINKS</div>  
+        <h2 id="activeLinks">0</h2>  
+    </div>  
+
+    <div class="cell">  
+        <div class="small">TRANSACTIONS</div>  
+        <h2 id="transactions">0</h2>  
+    </div>  
+
+    <div class="cell">  
+        <div class="small">PAYMENT ACCOUNTS</div>  
+        <h2 id="accounts">0</h2>  
+    </div>  
+
+    <div class="cell">  
+        <div class="small">COMPLETED</div>  
+        <h2 id="completed">KES 0</h2>  
+    </div>  
+
+</div>  
+
+<!-- REVENUE CHART -->  
+<div class="card revenue-card">  
+
+    <div class="revenue-heading">  
+
+        <b>  
+            <i class="fas fa-chart-column" style="color:var(--blue2)"></i>  
+            &nbsp; REVENUE HORIZON  
+        </b>  
+
+        <span class="small">  
+            12 Month Tracker  
+        </span>  
+
+    </div>  
+
+    <div class="chart">  
+        <canvas id="revenueChart"></canvas>  
+    </div>  
+
+</div>  
+
+<!-- RECENT ACTIVITY -->  
+<div class="card activity-card">  
+
+    <div class="activity-header">  
+
+        <h3>  
+            <i class="fas fa-clock-rotate-left" style="color:var(--blue2)"></i>  
+            RECENT ACTIVITY STREAM  
+        </h3>  
+
+        <a href="transactions.html">  
+            View Archive  
+            <i class="fas fa-arrow-right"></i>  
+        </a>  
+
+    </div>  
+
+    <div class="activity-list">  
+
+        <div class="activity-columns">  
+
+            <div>Reference Identifier</div>  
+            <div>Volume</div>  
+            <div style="text-align:right;">State</div>  
+
+        </div>  
+
+        <div id="recentTransactions">  
+
+            <div style="padding:25px;text-align:center;color:var(--muted)">  
+                Loading transactions...  
+            </div>  
+
+        </div>  
+
+    </div>  
+
+</div>
+
+</div>  <!-- WHATSAPP SUPPORT -->  <div class="float" id="whatsappSupport">  
+    <img  
+        src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"  
+        alt="WhatsApp">  
+</div>  <!-- NOTIFICATION PANEL -->  <div class="notification-panel" id="notificationPanel">  <div class="notification-header">  
+
+    <span>  
+        <i class="fas fa-bell" style="color:var(--blue2)"></i>  
+        Notifications  
+    </span>  
+
+    <div class="notification-header-actions">  
+
+        <i class="fas fa-trash"  
+           id="clearNotifications"  
+           style="color:#ef4444"  
+           title="Clear All"></i>  
+
+        <i id="closeNotification"  
+           class="fas fa-times"  
+           title="Close"></i>  
+
+    </div>  
+
+</div>  
+
+<div class="notification-body" id="notificationBody">  
+
+    <div style="padding:25px;text-align:center;color:var(--muted)">  
+        Loading notifications...  
+    </div>  
+
+</div>
+
+</div>  <script type="module">  
+  
+import { auth, db } from "./firebase.js";  
+import Cache from "./cache.js";  
+  
+import {  
+    onAuthStateChanged,  
+    signOut  
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";  
+  
+import {  
+    doc,  
+    getDoc,  
+    collection,  
+    query,  
+    where,  
+    orderBy,  
+    limit,  
+    getDocs,  
+    onSnapshot,  
+    updateDoc,  
+    deleteDoc  
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";  
+  
+/* =========================================================  
+   UTILITY FUNCTIONS  
+========================================================= */  
+  
+function escapeHTML(value){  
+  
+    return String(value ?? "")  
+        .replace(/&/g,"&amp;")  
+        .replace(/</g,"&lt;")  
+        .replace(/>/g,"&gt;")  
+        .replace(/"/g,"&quot;")  
+        .replace(/'/g,"&#039;");  
+  
+}  
+  
+function money(value){  
+  
+    return Number(value || 0).toLocaleString(  
+        "en-KE",  
+        {  
+            maximumFractionDigits:2  
+        }  
+    );  
+  
+}  
+  
+function getDateValue(value){  
+  
+    if(value?.toDate){  
+        return value.toDate();  
+    }  
+  
+    if(value){  
+        const date = new Date(value);  
+  
+        if(!isNaN(date.getTime())){  
+            return date;  
+        }  
+    }  
+  
+    return null;  
+  
+}  
+  
+/* =========================================================  
+   SYSTEM ACCESS CONTROL  
+========================================================= */  
+  
+let currentMerchantData = null;  
+let currentKYCData = null;  
+let maintenanceMode = false;  
+let accessRedirecting = false;  
+  
+const systemPopup =  
+    document.getElementById("systemPopup");  
+  
+const systemPopupTitle =  
+    document.getElementById("systemPopupTitle");  
+  
+const systemPopupMessage =  
+    document.getElementById("systemPopupMessage");  
+  
+const systemPopupIcon =  
+    document.getElementById("systemPopupIcon");  
+  
+const systemPopupClose =  
+    document.getElementById("systemPopupClose");  
+  
+  
+function showSystemPopup(title,message,type="warning"){  
+  
+    systemPopupTitle.textContent = title;  
+    systemPopupMessage.textContent = message;  
+  
+    if(type==="maintenance"){  
+  
+        systemPopupIcon.innerHTML =  
+            '<i class="fas fa-screwdriver-wrench"></i>';  
+  
+        systemPopupIcon.style.color="#ffb547";  
+        systemPopupIcon.style.background="rgba(255,181,71,.12)";  
+  
+    }else if(type==="suspended"){  
+  
+        systemPopupIcon.innerHTML =  
+            '<i class="fas fa-ban"></i>';  
+  
+        systemPopupIcon.style.color="#ff5b6e";  
+        systemPopupIcon.style.background="rgba(255,91,110,.12)";  
+  
+    }else if(type==="kyc"){  
+  
+        systemPopupIcon.innerHTML =  
+            '<i class="fas fa-id-card"></i>';  
+  
+        systemPopupIcon.style.color="#38b6ff";  
+        systemPopupIcon.style.background="rgba(56,182,255,.12)";  
+  
+    }else{  
+  
+        systemPopupIcon.innerHTML =  
+            '<i class="fas fa-triangle-exclamation"></i>';  
+  
+        systemPopupIcon.style.color="#ffb547";  
+        systemPopupIcon.style.background="rgba(255,181,71,.12)";  
+  
+    }  
+  
+    systemPopup.classList.add("show");  
+  
+}  
+  
+function closeSystemPopup(){  
+    systemPopup.classList.remove("show");  
+}  
+  
+systemPopupClose.onclick=closeSystemPopup;  
+  
+  
+/* =========================================================  
+   LOAD MERCHANT KYC  
+========================================================= */  
+  
+async function loadMerchantKYC(uid){  
+  
+    try{  
+  
+        const kycRef=doc(db,"kyc",uid);  
+        const kycSnap=await getDoc(kycRef);  
+  
+        if(!kycSnap.exists()){  
+  
+            currentKYCData=null;  
+            return null;  
+  
+        }  
+  
+        currentKYCData=kycSnap.data();  
+  
+        return currentKYCData;  
+  
+    }catch(err){  
+  
+        console.error("KYC LOAD ERROR:",err);  
+  
+        currentKYCData=null;  
+  
+        return null;  
+  
+    }  
+  
+}  
+  
+  
+/* =========================================================  
+   CHECK MERCHANT ACCESS  
+========================================================= */  
+  
+async function checkMerchantAccess(){  
+  
+    if(!currentMerchantData){  
+        return false;  
+    }  
+  
+    /* ACCOUNT SUSPENSION */  
+  
+    const accountStatus=  
+        currentMerchantData.accountStatus ||  
+        currentMerchantData.status ||  
+        "Active";  
+  
+    if(  
+        String(accountStatus)  
+        .trim()  
+        .toLowerCase()==="suspended"  
+    ){  
+  
+        if(!accessRedirecting){  
+  
+            accessRedirecting=true;  
+  
+            window.location.href="suspend.html";  
+  
+        }  
+  
+        return false;  
+  
+    }  
+  
+    /* MAINTENANCE */  
+  
+    if(maintenanceMode){  
+  
+        showSystemPopup(  
+            "System Maintenance",  
+            "BossXpay is currently under maintenance. Transactions and account activities are temporarily unavailable. Please try again later.",  
+            "maintenance"  
+        );  
+  
+        return false;  
+  
+    }  
+  
+    /* USER UID */  
+  
+    const uid=  
+        currentMerchantData.uid ||  
+        localStorage.getItem("merchantUid");  
+  
+    if(!uid){  
+  
+        showSystemPopup(  
+            "KYC Verification Required",  
+            "We could not identify your merchant account. Please log in again and complete your KYC verification.",  
+            "kyc"  
+        );  
+  
+        return false;  
+  
+    }  
+  
+    /* AUTHORITATIVE KYC */  
+  
+    const kycData=await loadMerchantKYC(uid);  
+  
+    if(!kycData){  
+  
+        showSystemPopup(  
+            "KYC Verification Required",  
+            "Please complete your KYC verification before you can perform transactions or use restricted BossXpay services.",  
+            "kyc"  
+        );  
+  
+        return false;  
+  
+    }  
+  
+    /* PERSONAL STATUS */  
+  
+    const personalStatus=  
+        String(kycData.personalStatus || "")  
+        .trim()  
+        .toLowerCase();  
+  
+    const verificationLevel=  
+        Number(kycData.verificationLevel || 0);  
+  
+    /* PENDING */  
+  
+    if(personalStatus==="pending"){  
+  
+        showSystemPopup(  
+            "KYC Verification Pending",  
+            "Your personal KYC documents have been submitted and are currently awaiting approval. Transactions will become available once your KYC verification is approved.",  
+            "kyc"  
+        );  
+  
+        return false;  
+  
+    }  
+  
+    /* REJECTED */  
+  
+    if(  
+        personalStatus==="rejected" ||  
+        personalStatus==="declined"  
+    ){  
+  
+        showSystemPopup(  
+            "KYC Verification Rejected",  
+            "Your KYC verification was not approved. Please review your verification details and submit the required documents again.",  
+            "kyc"  
+        );  
+  
+        return false;  
+  
+    }  
+  
+    /* APPROVAL REQUIRED */  
+  
+    if(  
+        personalStatus!=="approved" ||  
+        verificationLevel<1  
+    ){  
+  
+        showSystemPopup(  
+            "KYC Verification Required",  
+            "Please complete and obtain approval for your personal KYC verification before you can perform transactions or use restricted BossXpay services.",  
+            "kyc"  
+        );  
+  
+        return false;  
+  
+    }  
+  
+    console.log("KYC ACCESS APPROVED:",{  
+        uid,  
+        personalStatus,  
+        verificationLevel,  
+        businessStatus:kycData.businessStatus || "Not Started"  
+    });  
+  
+    return true;  
+  
+}  
+  
+  
+/* =========================================================  
+   MAINTENANCE MODE  
+========================================================= */  
+  
+function listenForMaintenanceMode(){  
+  
+    const settingsRef=  
+        doc(db,"config","platform_settings");  
+  
+    onSnapshot(  
+        settingsRef,  
+  
+        snapshot=>{  
+  
+            if(!snapshot.exists()){  
+  
+                maintenanceMode=false;  
+                return;  
+  
+            }  
+  
+            const settings=snapshot.data();  
+  
+            maintenanceMode=  
+                settings.maintenanceMode===true ||  
+                settings.maintenance===true;  
+  
+            if(maintenanceMode){  
+  
+                console.log("BossXpay maintenance mode is ACTIVE.");  
+  
+            }  
+  
+        },  
+  
+        error=>{  
+  
+            console.error("MAINTENANCE MODE ERROR:",error);  
+  
+        }  
+  
+    );  
+  
+}  
+  
+  
+/* =========================================================  
+   GLOBAL ACTION GUARD  
+========================================================= */  
+  
+function requireAccess(callback){  
+  
+    return async function(e){  
+  
+        if(e){  
+            e.preventDefault();  
+        }  
+  
+        const allowed=await checkMerchantAccess();  
+  
+        if(!allowed){  
+            return;  
+        }  
+  
+        callback();  
+  
+    };  
+  
+}  
+  
+  
+/* =========================================================  
+   DATE AND GREETING  
+========================================================= */  
+  
+const now=new Date();  
+  
+document.getElementById("date").textContent=  
+    now.toLocaleDateString(  
+        "en-US",  
+        {  
+            weekday:"long",  
+            month:"long",  
+            day:"numeric",  
+            year:"numeric"  
+        }  
+    );  
+  
+let greet="Good Evening";  
+  
+if(now.getHours()<12){  
+  
+    greet="Good Morning";  
+  
+}else if(now.getHours()<18){  
+  
+    greet="Good Afternoon";  
+  
+}  
+  
+  
+/* =========================================================  
+   CACHE INITIAL LOAD  
+========================================================= */  
+  
+const cached=Cache.get("merchant");  
+  
+if(cached){  
+  
+    loadDashboard(cached);  
+  
+    if(cached.merchantId){  
+  
+        loadProcessingActivity(cached.merchantId);  
+  
+    }  
+  
+}  
+  
+const cachedTransactions=  
+    Cache.get("merchantTransactions");  
+  
+if(cachedTransactions){  
+  
+    renderTransactions(cachedTransactions.slice(0,4));  
+  
+}  
+  
+const cachedStats=  
+    Cache.get("dashboardStats");  
+  
+if(cachedStats){  
+  
+    document.getElementById("activeLinks").textContent=  
+        cachedStats.activeLinks || 0;  
+  
+    document.getElementById("accounts").textContent=  
+        cachedStats.accounts || 0;  
+  
+    document.getElementById("transactions").textContent=  
+        cachedStats.transactions || 0;  
+  
+    document.getElementById("completed").textContent=  
+        "KES "+money(cachedStats.completed);  
+  
+}  
+  
+  
+/* =========================================================  
+   AUTHENTICATION  
+========================================================= */  
+  
+onAuthStateChanged(auth,async user=>{  
+  
+    if(!user){  
+  
+        window.location.href="login.html";  
+        return;  
+  
+    }  
+  
+    listenForMaintenanceMode();  
+  
+    const userRef=doc(db,"users",user.uid);  
+  
+    let processingLoaded=!!cached?.merchantId;  
+  
+    loadNotifications(user.uid);  
+  
+    await loadMerchantKYC(user.uid);  
+  
+    onSnapshot(  
+        userRef,  
+  
+        snap=>{  
+  
+            if(!snap.exists()){  
+  
+                window.location.href="login.html";  
+                return;  
+  
+            }  
+  
+            const data=snap.data();  
+  
+            currentMerchantData=data;  
+  
+            Cache.set("merchant",data);  
+  
+            localStorage.setItem("merchantUid",user.uid);  
+  
+            /* SUSPENSION */  
+  
+            const accountStatus=  
+                data.accountStatus ||  
+                data.status ||  
+                "Active";  
+  
+            if(  
+                String(accountStatus)  
+                .toLowerCase()==="suspended"  
+            ){  
+  
+                if(!accessRedirecting){  
+  
+                    accessRedirecting=true;  
+  
+                    window.location.href="suspend.html";  
+  
+                }  
+  
+                return;  
+  
+            }  
+  
+            /* DASHBOARD */  
+  
+            loadDashboard(data);  
+  
+            /* PROCESSING ACTIVITY */  
+  
+            if(!processingLoaded){  
+  
+                processingLoaded=true;  
+  
+                loadProcessingActivity(data.merchantId);  
+  
+            }  
+  
+        },  
+  
+        error=>{  
+  
+            console.error("MERCHANT LISTENER ERROR:",error);  
+  
+        }  
+  
+    );  
+  
+});  
+  
+  
+/* =========================================================  
+   NAVIGATION  
+========================================================= */  
+  
+function openPage(page){  
+    window.location.href=page;  
+}  
+  
+document.getElementById("gatewayBtn").onclick=  
+    requireAccess(()=>openPage("global.html"));  
+  
+document.getElementById("withdrawBtn").onclick=  
+    requireAccess(()=>openPage("withdraw.html"));  
+  
+document.getElementById("serviceTopup").onclick=  
+    requireAccess(()=>openPage("service-topup.html"));  
+  
+document.getElementById("walletTopup").onclick=  
+    requireAccess(()=>openPage("wallet-topup.html"));  
+  
+document.getElementById("avatar").onclick=()=>{  
+    openPage("profile.html");  
+};  
+  
+  
+/* =========================================================  
+   NOTIFICATIONS PANEL  
+========================================================= */  
+  
+const notificationPanel=  
+    document.getElementById("notificationPanel");  
+  
+document.getElementById("notificationToggle").onclick=async()=>{  
+  
+    notificationPanel.classList.toggle("show");  
+  
+    if(notificationPanel.classList.contains("show")){  
+  
+        const items=  
+            document.querySelectorAll(".notification-item.unread");  
+  
+        for(const item of items){  
+  
+            try{  
+  
+                await updateDoc(  
+                    doc(db,"notifications",item.dataset.id),  
+                    {read:true}  
+                );  
+  
+            }catch(e){  
+  
+                console.error("MARK NOTIFICATION READ ERROR:",e);  
+  
+            }  
+  
+        }  
+  
+    }  
+  
+};  
+  
+document.getElementById("closeNotification").onclick=()=>{  
+    notificationPanel.classList.remove("show");  
+};  
+  
+  
+/* =========================================================  
+   WHATSAPP SUPPORT  
+========================================================= */  
+  
+document.getElementById("whatsappSupport").onclick=()=>{  
+  
+    window.open(  
+        "https://wa.me/254768624053",  
+        "_blank"  
+    );  
+  
+};  
+  
+  
+/* =========================================================  
+   SIDEBAR  
+========================================================= */  
+  
+const menuBtn=document.getElementById("menuBtn");  
+const sidebar=document.querySelector(".sidebar");  
+const overlay=document.getElementById("overlay");  
+  
+menuBtn.onclick=()=>{  
+  
+    sidebar.classList.add("show");  
+    overlay.classList.add("show");  
+  
+    document.body.style.overflow="hidden";  
+  
+};  
+  
+function closeSidebar(){  
+  
+    sidebar.classList.remove("show");  
+    overlay.classList.remove("show");  
+  
+    document.body.style.overflow="";  
+  
+}  
+  
+overlay.onclick=closeSidebar;  
+  
+document.getElementById("closeSidebar").onclick=closeSidebar;  
+  
+  
+/* =========================================================  
+   CLEAR NOTIFICATIONS  
+========================================================= */  
+  
+document.getElementById("clearNotifications").onclick=async()=>{  
+  
+    if(!confirm("Delete all notifications?")){  
+        return;  
+    }  
+  
+    const uid=auth.currentUser?.uid;  
+  
+    if(!uid){  
+        return;  
+    }  
+  
+    const q=query(  
+        collection(db,"notifications"),  
+        where("uid","==",uid)  
+    );  
+  
+    const snap=await getDocs(q);  
+  
+    for(const notification of snap.docs){  
+  
+        await deleteDoc(notification.ref);  
+  
+    }  
+  
+};  
+  
+  
+/* =========================================================  
+   CLOSE NOTIFICATION PANEL  
+========================================================= */  
+  
+document.addEventListener("click",e=>{  
+  
+    if(  
+        !notificationPanel.contains(e.target) &&  
+        !document.getElementById("notificationToggle").contains(e.target)  
+    ){  
+  
+        notificationPanel.classList.remove("show");  
+  
+    }  
+  
+});  
+  
+  
+/* =========================================================  
+   REVENUE CHART  
+========================================================= */  
+  
+const ctx=document.getElementById("revenueChart");  
+  
+const monthLabels=[  
+    "Jan","Feb","Mar","Apr","May","Jun",  
+    "Jul","Aug","Sep","Oct","Nov","Dec"  
+];  
+  
+const revenueChart=new Chart(ctx,{  
+  
+    type:"bar",  
+  
+    data:{  
+  
+        labels:monthLabels,  
+  
+        datasets:[{  
+  
+            label:"Revenue",  
+  
+            data:Array(12).fill(0),  
+  
+            backgroundColor:"rgba(22,135,255,.72)",  
+  
+            hoverBackgroundColor:"#38b6ff",  
+  
+            borderRadius:8,  
+  
+            borderSkipped:false,  
+  
+            barThickness:"flex",  
+  
+            maxBarThickness:28  
+  
+        }]  
+  
+    },  
+  
+    options:{  
+  
+        responsive:true,  
+  
+        maintainAspectRatio:false,  
+  
+        animation:{  
+            duration:700  
+        },  
+  
+        plugins:{  
+  
+            legend:{  
+                display:false  
+            },  
+  
+            tooltip:{  
+  
+                backgroundColor:"#10223a",  
+  
+                borderColor:"rgba(56,182,255,.2)",  
+  
+                borderWidth:1,  
+  
+                padding:12,  
+  
+                titleColor:"#fff",  
+  
+                bodyColor:"#d5e7ff",  
+  
+                callbacks:{  
+  
+                    label:context=>{  
+  
+                        return "KES "+money(context.raw);  
+  
+                    }  
+  
+                }  
+  
+            }  
+  
+        },  
+  
+        scales:{  
+  
+            x:{  
+  
+                grid:{  
+                    display:false  
+                },  
+  
+                border:{  
+                    display:false  
+                },  
+  
+                ticks:{  
+                    color:"#8fa6c1"  
+                }  
+  
+            },  
+  
+            y:{  
+  
+                beginAtZero:true,  
+  
+                grid:{  
+                    color:"rgba(148,180,220,.07)"  
+                },  
+  
+                border:{  
+                    display:false  
+                },  
+  
+                ticks:{  
+                    color:"#8fa6c1",  
+  
+                    callback:value=>{  
+  
+                        if(value>=1000000){  
+  
+                            return (value/1000000)+"M";  
+  
+                        }  
+  
+                        if(value>=1000){  
+  
+                            return (value/1000)+"K";  
+  
+                        }  
+  
+                        return value;  
+  
+                    }  
+  
+                }  
+  
+            }  
+  
+        }  
+  
+    }  
+  
+});  
+  
+  
+/* CACHED CHART */  
+  
+if(cachedStats?.monthlyRevenue){  
+  
+    revenueChart.data.datasets[0].data=  
+        cachedStats.monthlyRevenue;  
+  
+    revenueChart.update();  
+  
+}  
+  
+  
+/* =========================================================  
+   TRANSACTION RENDERING  
+========================================================= */  
+  
+function renderTransactions(transactions){  
+  
+    const recentContainer=  
+        document.getElementById("recentTransactions");  
+  
+    const existing={};  
+  
+    recentContainer  
+        .querySelectorAll(".activity-item")  
+        .forEach(item=>{  
+  
+            existing[item.dataset.id]=true;  
+  
+        });  
+  
+    recentContainer.innerHTML="";  
+  
+    if(!transactions || transactions.length===0){  
+  
+        recentContainer.innerHTML=`  
+  
+            <div style="  
+                padding:30px;  
+                text-align:center;  
+                color:var(--muted);  
+            ">  
+  
+                <i class="fas fa-inbox"  
+                   style="font-size:30px;margin-bottom:10px"></i>  
+  
+                <div>No transactions yet.</div>  
+  
+            </div>  
+  
+        `;  
+  
+        return;  
+  
+    }  
+  
+    transactions.forEach(item=>{  
+  
+        const date=getDateValue(item.createdAt);  
+  
+        const dateText=date  
+            ? date.toLocaleString()  
+            : "Date unavailable";  
+  
+        const status=  
+            String(item.status || "PENDING")  
+            .trim()  
+            .toUpperCase();  
+  
+        let css="pending";  
+        let icon="fa-clock";  
+        let text="PENDING";  
+  
+        if(status==="SUCCESS"){  
+  
+            css="success";  
+            icon="fa-circle-check";  
+            text="SUCCESS";  
+  
+        }else if(status==="FAILED"){  
+  
+            css="failed";  
+            icon="fa-circle-xmark";  
+            text="FAILED";  
+  
+        }  
+  
+        const ref=  
+            item.checkoutRequestId ||  
+            item.checkout_request_id ||  
+            item.reference ||  
+            item.id;  
+  
+        const type=  
+            item.country==="Uganda"  
+            ? "Uganda • "+(item.type || "Payment")  
+            : item.balanceType==="wallet"  
+            ? "Wallet Top-up"  
+            : item.balanceType==="service"  
+            ? "Service Top-up"  
+            : item.type || "Transaction";  
+  
+        const isNew=!existing[item.id];  
+  
+        const itemId=escapeHTML(item.id);  
+        const safeRef=escapeHTML(ref);  
+        const safeType=escapeHTML(type);  
+        const safeDate=escapeHTML(dateText);  
+        const safeCurrency=escapeHTML(item.currency || "KES");  
+  
+        recentContainer.innerHTML+=`  
+  
+            <div class="activity-item ${isNew?"new-transaction":""}"  
+                 data-id="${itemId}">  
+  
+                <div class="activity-left">  
+  
+                    <div class="activity-title">  
+                        ${safeRef}  
+                    </div>  
+  
+                    <div class="activity-time">  
+                        ${safeType} • ${safeDate}  
+                    </div>  
+  
+                </div>  
+  
+                <div class="activity-middle">  
+  
+                    <div class="activity-amount">  
+                        ${safeCurrency} ${money(item.amount)}  
+                    </div>  
+  
+                </div>  
+  
+                <div class="activity-right ${css}">  
+  
+                    <i class="fas ${icon}"></i>  
+  
+                    ${text}  
+  
+                </div>  
+  
+            </div>  
+  
+        `;  
+  
+    });  
+  
+}  
+  
+  
+/* =========================================================  
+   LOAD DASHBOARD USER DATA  
+========================================================= */  
+  
+function loadDashboard(data){  
+  
+    const firstName=  
+        (data.fullName || "Merchant")  
+        .trim()  
+        .split(" ")[0];  
+  
+    document.getElementById("greeting").textContent=  
+        greet+", "+firstName;  
+  
+    document.getElementById("walletBalance").textContent=  
+        "KES "+money(Math.floor(Number(data.walletBalance || 0)));  
+  
+    document.getElementById("serviceBalance").textContent=  
+        "KES "+money(Math.floor(Number(data.serviceBalance || 0)));  
+  
+    document.getElementById("avatar").textContent=  
+        (data.fullName || "A")  
+        .charAt(0)  
+        .toUpperCase();  
+  
+}  
+  
+  
+/* =========================================================  
+   LIVE PROCESSING ACTIVITY  
+========================================================= */  
+  
+function loadProcessingActivity(merchantId){  
+  
+    let kenyaTransactions=[];  
+    let globalTransactions=[];  
+  
+    let activeLinksCount=0;  
+    let accountsCount=0;  
+  
+  
+    /* UPDATE ACTIVITY */  
+  
+    function updateProcessingActivity(){  
+  
+        document.getElementById("activeLinks").textContent=  
+            activeLinksCount.toLocaleString();  
+  
+        document.getElementById("accounts").textContent=  
+            accountsCount.toLocaleString();  
+  
+  
+        const combined=[  
+            ...kenyaTransactions,  
+            ...globalTransactions  
+        ];  
+  
+  
+        combined.sort((a,b)=>{  
+  
+            const dateA=  
+                a.createdAt?.toMillis?.() || 0;  
+  
+            const dateB=  
+                b.createdAt?.toMillis?.() || 0;  
+  
+            return dateB-dateA;  
+  
+        });  
+  
+  
+        /* TOTAL TRANSACTIONS */  
+  
+        const totalTransactions=combined.length;  
+  
+        document.getElementById("transactions").textContent=  
+            totalTransactions.toLocaleString();  
+  
+  
+        /* SUCCESS AMOUNT */  
+  
+        let completedAmount=0;  
+  
+        combined.forEach(item=>{  
+  
+            const status=  
+                String(item.status || "")  
+                .trim()  
+                .toUpperCase();  
+  
+            if(status==="SUCCESS"){  
+  
+                completedAmount+=  
+                    Number(item.amount || 0);  
+  
+            }  
+  
+        });  
+  
+        document.getElementById("completed").textContent=  
+            "KES "+money(completedAmount);  
+  
+  
+        /* RECENT TRANSACTIONS */  
+  
+        const latest=combined.slice(0,4);  
+  
+        renderTransactions(latest);  
+  
+  
+        /* CACHE */  
+  
+        Cache.set(  
+            "merchantTransactions",  
+            latest  
+        );  
+  
+  
+        /* REVENUE DATA */  
+  
+        const monthlyRevenue=Array(12).fill(0);  
+  
+        combined.forEach(item=>{  
+  
+            const status=  
+                String(item.status || "")  
+                .trim()  
+                .toUpperCase();  
+  
+            if(status!=="SUCCESS"){  
+                return;  
+            }  
+  
+            const amount=  
+                Number(item.amount || 0);  
+  
+            const date=getDateValue(item.createdAt);  
+  
+            if(date){  
+  
+                monthlyRevenue[  
+                    date.getMonth()  
+                ]+=amount;  
+  
+            }  
+  
+        });  
+  
+  
+        /* UPDATE CHART */  
+  
+        revenueChart.data.datasets[0].data=  
+            monthlyRevenue;  
+  
+        revenueChart.update();  
+  
+  
+        /* CACHE STATS */  
+  
+        Cache.set(  
+            "dashboardStats",  
+            {  
+  
+                activeLinks:activeLinksCount,  
+  
+                accounts:accountsCount,  
+  
+                transactions:totalTransactions,  
+  
+                completed:completedAmount,  
+  
+                monthlyRevenue:monthlyRevenue  
+  
+            }  
+        );  
+  
+    }  
+  
+  
+    /* =====================================================  
+       LIVE PAYMENT LINKS  
+    ===================================================== */  
+  
+    const linksQuery=query(  
+  
+        collection(db,"paymentLinks"),  
+  
+        where("merchantId","==",merchantId),  
+  
+        where("status","==","Active")  
+  
+    );  
+  
+    onSnapshot(  
+  
+        linksQuery,  
+  
+        snapshot=>{  
+  
+            activeLinksCount=snapshot.size;  
+  
+            updateProcessingActivity();  
+  
+        },  
+  
+        error=>{  
+  
+            console.error("LIVE PAYMENT LINKS ERROR:",error);  
+  
+        }  
+  
+    );  
+  
+  
+    /* =====================================================  
+       LIVE PAYMENT ACCOUNTS  
+    ===================================================== */  
+  
+    const accountsQuery=query(  
+  
+        collection(db,"paymentAccounts"),  
+  
+        where("merchantId","==",merchantId)  
+  
+    );  
+  
+    onSnapshot(  
+  
+        accountsQuery,  
+  
+        snapshot=>{  
+  
+            accountsCount=snapshot.size;  
+  
+            updateProcessingActivity();  
+  
+        },  
+  
+        error=>{  
+  
+            console.error("LIVE PAYMENT ACCOUNTS ERROR:",error);  
+  
+        }  
+  
+    );  
+  
+  
+    /* =====================================================  
+       LIVE KENYA TRANSACTIONS  
+    ===================================================== */  
+  
+    const kenyaTransactionsQuery=query(  
+  
+        collection(db,"transactions"),  
+  
+        where("merchantId","==",merchantId)  
+  
+    );  
+  
+    onSnapshot(  
+  
+        kenyaTransactionsQuery,  
+  
+        snapshot=>{  
+  
+            kenyaTransactions=  
+                snapshot.docs.map(docSnap=>({  
+  
+                    id:docSnap.id,  
+  
+                    ...docSnap.data()  
+  
+                }));  
+  
+            updateProcessingActivity();  
+  
+        },  
+  
+        error=>{  
+  
+            console.error("LIVE KENYA TRANSACTIONS ERROR:",error);  
+  
+        }  
+  
+    );  
+  
+  
+    /* =====================================================  
+       LIVE GLOBAL TRANSACTIONS  
+    ===================================================== */  
+  
+    const globalTransactionsQuery=query(  
+  
+        collection(db,"globalTransactions"),  
+  
+        where("merchantId","==",merchantId)  
+  
+    );  
+  
+    onSnapshot(  
+  
+        globalTransactionsQuery,  
+  
+        snapshot=>{  
+  
+            globalTransactions=  
+                snapshot.docs.map(docSnap=>({  
+  
+                    id:docSnap.id,  
+  
+                    ...docSnap.data()  
+  
+                }));  
+  
+            updateProcessingActivity();  
+  
+        },  
+  
+        error=>{  
+  
+            console.error("LIVE GLOBAL TRANSACTIONS ERROR:",error);  
+  
+        }  
+  
+    );  
+  
+}  
+  
+  
+/* =========================================================  
+   NOTIFICATIONS  
+========================================================= */  
+  
+function loadNotifications(uid){  
+  
+    const body=  
+        document.getElementById("notificationBody");  
+  
+    const dot=  
+        document.getElementById("notificationBadge");  
+  
+  
+    const q=query(  
+  
+        collection(db,"notifications"),  
+  
+        where("uid","==",uid),  
+  
+        orderBy("createdAt","desc"),  
+  
+        limit(20)  
+  
+    );  
+  
+  
+    onSnapshot(  
+  
+        q,  
+  
+        snapshot=>{  
+  
+            let html="";  
+            let unread=0;  
+  
+            if(snapshot.empty){  
+  
+                body.innerHTML=`  
+  
+                    <div style="  
+                        padding:25px;  
+                        text-align:center;  
+                        color:var(--muted);  
+                    ">  
+  
+                        <i class="fas fa-bell-slash"  
+                           style="font-size:25px;margin-bottom:10px"></i>  
+  
+                        <div>No notifications yet.</div>  
+  
+                    </div>  
+  
+                `;  
+  
+                dot.style.display="none";  
+  
+                return;  
+  
+            }  
+  
+  
+            snapshot.forEach(docSnap=>{  
+  
+                const n=docSnap.data();  
+  
+                if(!n.read){  
+                    unread++;  
+                }  
+  
+                const time=n.createdAt?.toDate  
+                    ? n.createdAt.toDate().toLocaleString()  
+                    : "Just now";  
+  
+                const title=escapeHTML(n.title || "Notification");  
+                const message=escapeHTML(n.message || "");  
+                const safeTime=escapeHTML(time);  
+                const id=escapeHTML(docSnap.id);  
+  
+                html+=`  
+  
+                    <div class="notification-item ${n.read?"read":"unread"}"  
+                         data-id="${id}">  
+  
+                        <div style="  
+                            display:flex;  
+                            justify-content:space-between;  
+                            align-items:flex-start;  
+                            width:100%;  
+                        ">  
+  
+                            <div style="flex:1">  
+  
+                                <div class="notification-title">  
+                                    ${title}  
+                                </div>  
+  
+                                <div>  
+                                    ${message}  
+                                </div>  
+  
+                                <div class="notification-time">  
+                                    ${safeTime}  
+                                </div>  
+  
+                            </div>  
+  
+                            <i class="fas fa-trash deleteNotification"  
+                               data-id="${id}"></i>  
+  
+                        </div>  
+  
+                    </div>  
+  
+                `;  
+  
+            });  
+  
+  
+            body.innerHTML=html;  
+  
+  
+            /* UNREAD BADGE */  
+  
+            if(unread){  
+  
+                dot.style.display="flex";  
+  
+                dot.textContent=  
+                    unread>9?"9+":unread;  
+  
+            }else{  
+  
+                dot.style.display="none";  
+  
+            }  
+  
+  
+            /* MARK READ */  
+  
+            body.querySelectorAll(".notification-item")  
+            .forEach(item=>{  
+  
+                item.onclick=async()=>{  
+  
+                    try{  
+  
+                        await updateDoc(  
+                            doc(db,"notifications",item.dataset.id),  
+                            {read:true}  
+                        );  
+  
+                        item.classList.remove("unread");  
+                        item.classList.add("read");  
+  
+                    }catch(err){  
+  
+                        console.error("MARK READ ERROR:",err);  
+  
+                    }  
+  
+                };  
+  
+            });  
+  
+  
+            /* DELETE INDIVIDUAL */  
+  
+            body.querySelectorAll(".deleteNotification")  
+            .forEach(btn=>{  
+  
+                btn.onclick=async e=>{  
+  
+                    e.stopPropagation();  
+  
+                    if(!confirm("Delete this notification?")){  
+                        return;  
+                    }  
+  
+                    try{  
+  
+                        await deleteDoc(  
+                            doc(db,"notifications",btn.dataset.id)  
+                        );  
+  
+                    }catch(err){  
+  
+                        alert(err.message);  
+  
+                    }  
+  
+                };  
+  
+            });  
+  
+        },  
+  
+        error=>{  
+  
+            console.error("NOTIFICATION ERROR:",error);  
+  
+            body.innerHTML=`  
+  
+                <div style="  
+                    padding:25px;  
+                    text-align:center;  
+                    color:#ff5b6e;  
+                ">  
+  
+                    Unable to load notifications.  
+  
+                </div>  
+  
+            `;  
+  
+        }  
+  
+    );  
+  
+}  
+  
+  
+/* =========================================================  
+   THEME  
+========================================================= */  
+  
+const themeToggle=  
+    document.getElementById("themeToggle");  
+  
+const themeIcon=  
+    document.getElementById("themeIcon");  
+  
+  
+if(localStorage.getItem("theme")==="light"){  
+  
+    document.body.classList.add("light");  
+  
+    themeIcon.className="fas fa-sun";  
+  
+}  
+  
+  
+themeToggle.onclick=()=>{  
+  
+    document.body.classList.toggle("light");  
+  
+    if(document.body.classList.contains("light")){  
+  
+        themeIcon.className="fas fa-sun";  
+  
+        localStorage.setItem("theme","light");  
+  
+    }else{  
+  
+        themeIcon.className="fas fa-moon";  
+  
+        localStorage.setItem("theme","dark");  
+  
+    }  
+  
+};  
+  
+  
+/* =========================================================  
+   LOGOUT  
+========================================================= */  
+  
+document.getElementById("logoutBtn").onclick=async e=>{  
+  
+    e.preventDefault();  
+  
+    if(!confirm("Are you sure you want to logout?")){  
+        return;  
+    }  
+  
+    try{  
+  
+        await signOut(auth);  
+  
+        Cache.clearMerchant();  
+  
+        window.location.href="login.html";  
+  
+    }catch(error){  
+  
+        alert("Logout failed: "+error.message);  
+  
+    }  
+  
+};  
+  
+</script>  
+</body>  
 </html>
