@@ -1223,8 +1223,225 @@ body.light .dot{
     .activity-item{  
         grid-template-columns:minmax(0,1fr) 75px 62px;  
     }  
-}  
-</style>  </head>  <body>  <div class="overlay" id="overlay"></div>  <!-- SYSTEM WARNING POPUP -->  <div id="systemPopup" class="system-popup-overlay">  
+} 
+
+   /* =========================================================
+   BOSSPAY PREMIUM DASHBOARD ENHANCEMENTS
+========================================================= */
+
+.container {
+    max-width: 1800px;
+    padding: 28px;
+}
+
+.card {
+    border-radius: 22px;
+    border: 1px solid rgba(56, 182, 255, 0.12);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(16, 35, 58, 0.96),
+            rgba(7, 17, 31, 0.98)
+        );
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.22);
+}
+
+.greet {
+    border-radius: 24px;
+    background:
+        radial-gradient(
+            circle at 90% 50%,
+            rgba(56, 182, 255, 0.28),
+            transparent 40%
+        ),
+        linear-gradient(135deg, #102b4d, #08172a);
+    border: 1px solid rgba(56, 182, 255, 0.22);
+}
+
+.bal {
+    border-radius: 23px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    transition: transform 0.25s ease;
+}
+
+.bal:hover {
+    transform: translateY(-3px);
+}
+
+.actions {
+    gap: 15px;
+}
+
+.btn {
+    border-radius: 18px;
+    min-height: 65px;
+    border: 1px solid transparent;
+}
+
+.primary {
+    background: linear-gradient(135deg, #1687ff, #3157ff);
+    box-shadow: 0 8px 24px rgba(22, 135, 255, 0.2);
+}
+
+.secondary {
+    background: linear-gradient(145deg, #132b47, #0b192c);
+    border: 1px solid rgba(148, 180, 220, 0.15);
+}
+
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+}
+
+.section-label i {
+    color: var(--blue2);
+}
+
+.grid.card {
+    border-radius: 22px;
+}
+
+.cell {
+    transition: background 0.2s ease;
+}
+
+.cell:hover {
+    background: rgba(56, 182, 255, 0.04);
+}
+
+.cell h2 {
+    font-size: clamp(22px, 3vw, 30px);
+}
+
+.revenue-card {
+    padding: 23px;
+    border-radius: 23px;
+}
+
+.revenue-heading {
+    margin-bottom: 8px;
+}
+
+.revenue-heading b {
+    font-size: 17px;
+}
+
+.revenue-heading .small {
+    border-radius: 12px;
+    padding: 9px 13px;
+}
+
+.chart {
+    height: 300px;
+}
+
+.activity-card {
+    border-radius: 22px;
+}
+
+.activity-header {
+    padding: 22px;
+}
+
+.activity-item {
+    transition: background 0.2s ease;
+}
+
+.activity-item:hover {
+    background: rgba(56, 182, 255, 0.05);
+}
+
+.float {
+    box-shadow: 0 8px 28px rgba(0, 214, 143, 0.3);
+}
+
+/* MOBILE IMPROVEMENTS */
+
+@media (max-width: 850px) {
+
+    .container {
+        padding: 18px 14px 35px;
+    }
+
+    .greet {
+        padding: 22px 18px;
+    }
+
+    .balances {
+        gap: 10px;
+    }
+
+    .bal {
+        padding: 16px 13px;
+    }
+
+    .actions {
+        gap: 10px;
+    }
+
+    .btn {
+        min-height: 58px;
+        padding: 12px 10px;
+        font-size: 13px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 18px;
+    }
+
+    .cell:nth-child(odd) {
+        border-right: 1px solid var(--border);
+    }
+
+    .cell:nth-child(3),
+    .cell:nth-child(4) {
+        border-bottom: none;
+    }
+
+    .chart {
+        height: 260px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .container {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .actions {
+        gap: 8px;
+    }
+
+    .btn {
+        font-size: 12px;
+        min-height: 54px;
+    }
+
+    .cell {
+        padding: 14px 10px;
+    }
+
+    .cell h2 {
+        font-size: 21px;
+    }
+
+}
+</style> 
+</head> 
+   <body>  <div class="overlay" id="overlay"></div>  <!-- SYSTEM WARNING POPUP -->  <div id="systemPopup" class="system-popup-overlay">  
     <div class="system-popup">  <div id="systemPopupIcon" class="system-popup-icon">  
         <i class="fas fa-triangle-exclamation"></i>  
     </div>  
@@ -2302,147 +2519,169 @@ document.addEventListener("click",e=>{
    REVENUE CHART  
 ========================================================= */  
   
-const ctx=document.getElementById("revenueChart");  
-  
-const monthLabels=[  
-    "Jan","Feb","Mar","Apr","May","Jun",  
-    "Jul","Aug","Sep","Oct","Nov","Dec"  
-];  
-  
-const revenueChart=new Chart(ctx,{  
-  
-    type:"bar",  
-  
-    data:{  
-  
-        labels:monthLabels,  
-  
-        datasets:[{  
-  
-            label:"Revenue",  
-  
-            data:Array(12).fill(0),  
-  
-            backgroundColor:"rgba(22,135,255,.72)",  
-  
-            hoverBackgroundColor:"#38b6ff",  
-  
-            borderRadius:8,  
-  
-            borderSkipped:false,  
-  
-            barThickness:"flex",  
-  
-            maxBarThickness:28  
-  
-        }]  
-  
-    },  
-  
-    options:{  
-  
-        responsive:true,  
-  
-        maintainAspectRatio:false,  
-  
-        animation:{  
-            duration:700  
-        },  
-  
-        plugins:{  
-  
-            legend:{  
-                display:false  
-            },  
-  
-            tooltip:{  
-  
-                backgroundColor:"#10223a",  
-  
-                borderColor:"rgba(56,182,255,.2)",  
-  
-                borderWidth:1,  
-  
-                padding:12,  
-  
-                titleColor:"#fff",  
-  
-                bodyColor:"#d5e7ff",  
-  
-                callbacks:{  
-  
-                    label:context=>{  
-  
-                        return "KES "+money(context.raw);  
-  
-                    }  
-  
-                }  
-  
-            }  
-  
-        },  
-  
-        scales:{  
-  
-            x:{  
-  
-                grid:{  
-                    display:false  
-                },  
-  
-                border:{  
-                    display:false  
-                },  
-  
-                ticks:{  
-                    color:"#8fa6c1"  
-                }  
-  
-            },  
-  
-            y:{  
-  
-                beginAtZero:true,  
-  
-                grid:{  
-                    color:"rgba(148,180,220,.07)"  
-                },  
-  
-                border:{  
-                    display:false  
-                },  
-  
-                ticks:{  
-                    color:"#8fa6c1",  
-  
-                    callback:value=>{  
-  
-                        if(value>=1000000){  
-  
-                            return (value/1000000)+"M";  
-  
-                        }  
-  
-                        if(value>=1000){  
-  
-                            return (value/1000)+"K";  
-  
-                        }  
-  
-                        return value;  
-  
-                    }  
-  
-                }  
-  
-            }  
-  
-        }  
-  
-    }  
-  
-});  
+const ctx = document.getElementById("revenueChart");
+const chartContext = ctx.getContext("2d");
+
+const revenueGradient = chartContext.createLinearGradient(
+    0, 0, 0, 300
+);
+
+revenueGradient.addColorStop(0, "rgba(56,182,255,0.35)");
+revenueGradient.addColorStop(1, "rgba(56,182,255,0.02)");
+
+const monthLabels = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+];
+
+const revenueChart = new Chart(ctx, {
+
+    type: "line",
+
+    data: {
+
+        labels: monthLabels,
+
+        datasets: [{
+
+            label: "Revenue",
+
+            data: Array(12).fill(0),
+
+            borderColor: "#38b6ff",
+
+            backgroundColor: revenueGradient,
+
+            fill: true,
+
+            tension: 0.4,
+
+            borderWidth: 3,
+
+            pointRadius: 4,
+
+            pointHoverRadius: 7,
+
+            pointBackgroundColor: "#ffffff",
+
+            pointBorderColor: "#38b6ff",
+
+            pointBorderWidth: 3,
+
+            pointHoverBackgroundColor: "#38b6ff",
+
+            pointHoverBorderColor: "#ffffff"
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        animation: {
+            duration: 800
+        },
+
+        interaction: {
+            intersect: false,
+            mode: "index"
+        },
+
+        plugins: {
+
+            legend: {
+                display: false
+            },
+
+            tooltip: {
+
+                backgroundColor: "#10223a",
+
+                borderColor: "rgba(56,182,255,.4)",
+
+                borderWidth: 1,
+
+                padding: 12,
+
+                titleColor: "#ffffff",
+
+                bodyColor: "#d5e7ff",
+
+                displayColors: false,
+
+                callbacks: {
+
+                    label: function(context) {
+                        return "Revenue: KES " + money(context.raw);
+                    }
+
+                }
+
+            }
+
+        },
+
+        scales: {
+
+            x: {
+
+                grid: {
+                    display: false
+                },
+
+                border: {
+                    display: false
+                },
+
+                ticks: {
+                    color: "#8fa6c1"
+                }
+
+            },
+
+            y: {
+
+                beginAtZero: true,
+
+                grid: {
+                    color: "rgba(148,180,220,.08)"
+                },
+
+                border: {
+                    display: false
+                },
+
+                ticks: {
+
+                    color: "#8fa6c1",
+
+                    callback: function(value) {
+
+                        if (value >= 1000000) {
+                            return (value / 1000000) + "M";
+                        }
+
+                        if (value >= 1000) {
+                            return (value / 1000) + "K";
+                        }
+
+                        return value;
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
+});
   
   
 /* CACHED CHART */  
