@@ -2090,6 +2090,38 @@ body{
     }
 
          }
+
+/* =========================================================
+   FIX — RESTORE PROCESSING ACTIVITY ICON POSITIONS
+========================================================= */
+
+.cell{
+    position:relative !important;
+}
+
+.cell > .stat-icon{
+    position:absolute !important;
+    left:9px !important;
+    top:10px !important;
+    margin:0 !important;
+    z-index:3 !important;
+}
+
+/* Small screens */
+@media(max-width:380px){
+    .cell > .stat-icon{
+        left:7px !important;
+        top:9px !important;
+    }
+}
+
+/* Desktop and larger screens */
+@media(min-width:601px){
+    .cell > .stat-icon{
+        left:12px !important;
+        top:14px !important;
+    }
+}
    
 </style> 
 </head> 
