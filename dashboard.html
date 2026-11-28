@@ -1644,6 +1644,48 @@ body{
  .greet,.bal,.grid.card,.revenue-card,.actions .primary,.actions .secondary{box-shadow:inherit;}
 }
 
+
+/* V5 — LUMINOUS REFERENCE MATCH: keep compact dimensions, upgrade surface finish */
+.greet{
+  background:linear-gradient(112deg,#0b2345 0%,#092345 62%,#06417c 100%) !important;
+  border:1px solid rgba(55,174,255,.78) !important;
+  box-shadow:0 0 0 1px rgba(20,126,255,.20),0 0 20px rgba(0,112,255,.16),inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+.bal:first-child{
+  background:radial-gradient(ellipse at 18% 0%,rgba(0,137,255,.17),transparent 52%),linear-gradient(145deg,#071c3b,#06152b 75%) !important;
+  border:1px solid rgba(47,192,255,.9) !important;
+  box-shadow:0 0 0 1px rgba(0,144,255,.22),0 0 20px rgba(0,135,255,.22),inset 0 0 30px rgba(0,105,255,.08) !important;
+}
+.bal:last-child{
+  background:radial-gradient(ellipse at 18% 0%,rgba(0,220,130,.15),transparent 52%),linear-gradient(145deg,#042b26,#041a20 75%) !important;
+  border:1px solid rgba(0,239,151,.88) !important;
+  box-shadow:0 0 0 1px rgba(0,214,143,.20),0 0 20px rgba(0,214,143,.19),inset 0 0 30px rgba(0,216,120,.07) !important;
+}
+.balance-icon{filter:drop-shadow(0 0 7px rgba(34,193,255,.25));}
+.bal:last-child .balance-icon{filter:drop-shadow(0 0 7px rgba(0,225,139,.25));}
+.badge{border:1px solid rgba(65,187,255,.58) !important;background:linear-gradient(115deg,#078bff,#0754e8) !important;box-shadow:0 0 0 1px rgba(0,115,255,.14),0 5px 16px rgba(0,105,255,.24),inset 0 1px rgba(255,255,255,.14) !important;}
+.actions .primary{background:linear-gradient(115deg,#078bff,#244bff) !important;border:1px solid rgba(80,191,255,.82) !important;box-shadow:0 0 0 1px rgba(0,115,255,.18),0 0 17px rgba(0,110,255,.2),inset 0 1px rgba(255,255,255,.12) !important;}
+.actions .secondary{background:linear-gradient(145deg,#10294a,#07182d) !important;border:1px solid rgba(83,158,255,.78) !important;box-shadow:0 0 0 1px rgba(0,95,255,.14),0 0 12px rgba(35,112,255,.11),inset 0 1px rgba(255,255,255,.07) !important;}
+.grid.card{background:linear-gradient(145deg,#091c37,#061429 78%) !important;border:1px solid rgba(57,159,255,.88) !important;box-shadow:0 0 0 1px rgba(0,104,255,.20),0 0 20px rgba(0,115,255,.15),inset 0 1px rgba(255,255,255,.07) !important;}
+.cell{border-color:rgba(48,126,215,.48) !important;}
+.stat-icon{box-shadow:0 0 14px currentColor;}
+.stat-links{background:linear-gradient(145deg,rgba(0,146,255,.24),rgba(0,74,139,.2)) !important;box-shadow:0 0 13px rgba(39,194,255,.12);}
+.stat-trans{background:linear-gradient(145deg,rgba(164,65,255,.24),rgba(80,26,140,.18)) !important;box-shadow:0 0 13px rgba(190,85,255,.12);}
+.stat-accounts{background:linear-gradient(145deg,rgba(255,177,65,.22),rgba(120,74,20,.18)) !important;box-shadow:0 0 13px rgba(255,183,79,.10);}
+.stat-completed{background:linear-gradient(145deg,rgba(0,225,135,.23),rgba(0,102,64,.18)) !important;box-shadow:0 0 13px rgba(0,232,141,.12);}
+.revenue-card{background:linear-gradient(145deg,#091d39,#061429 78%) !important;border:1px solid rgba(57,159,255,.88) !important;box-shadow:0 0 0 1px rgba(0,104,255,.20),0 0 20px rgba(0,115,255,.15),inset 0 1px rgba(255,255,255,.07) !important;}
+.revenue-heading .small{background:linear-gradient(145deg,#102b50,#0a1e3b) !important;border:1px solid rgba(68,161,255,.58) !important;box-shadow:0 0 10px rgba(0,115,255,.09);}
+@media(max-width:600px){
+ .greet,.bal,.grid.card,.revenue-card,.actions .primary,.actions .secondary{box-shadow:unset !important;}
+ .greet{box-shadow:0 0 0 1px rgba(20,126,255,.20),0 0 20px rgba(0,112,255,.16),inset 0 1px 0 rgba(255,255,255,.08) !important;}
+ .bal:first-child{box-shadow:0 0 0 1px rgba(0,144,255,.22),0 0 20px rgba(0,135,255,.22),inset 0 0 30px rgba(0,105,255,.08) !important;}
+ .bal:last-child{box-shadow:0 0 0 1px rgba(0,214,143,.20),0 0 20px rgba(0,214,143,.19),inset 0 0 30px rgba(0,216,120,.07) !important;}
+ .grid.card{box-shadow:0 0 0 1px rgba(0,104,255,.20),0 0 20px rgba(0,115,255,.15),inset 0 1px rgba(255,255,255,.07) !important;}
+ .revenue-card{box-shadow:0 0 0 1px rgba(0,104,255,.20),0 0 20px rgba(0,115,255,.15),inset 0 1px rgba(255,255,255,.07) !important;}
+ .actions .primary{box-shadow:0 0 0 1px rgba(0,115,255,.18),0 0 17px rgba(0,110,255,.2),inset 0 1px rgba(255,255,255,.12) !important;}
+ .actions .secondary{box-shadow:0 0 0 1px rgba(0,95,255,.14),0 0 12px rgba(35,112,255,.11),inset 0 1px rgba(255,255,255,.07) !important;}
+}
+
 </style> 
 </head> 
    <body>  <div class="overlay" id="overlay"></div>  <!-- SYSTEM WARNING POPUP -->  <div id="systemPopup" class="system-popup-overlay">  
