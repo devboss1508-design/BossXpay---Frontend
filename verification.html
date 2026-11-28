@@ -11,465 +11,895 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
+/* =========================================================
+   BOSSPAY PREMIUM KYC — MATCH DASHBOARD
+========================================================= */
+
+:root{
+    --bg:#07111f;
+    --bg-soft:#0a1728;
+    --surface:#0c1b2e;
+    --surface-2:#10223a;
+    --surface-3:#142944;
+
+    --border:rgba(148,180,220,.12);
+
+    --blue:#1687ff;
+    --blue2:#38b6ff;
+    --green:#00d68f;
+    --red:#ff5b6e;
+    --orange:#ffb547;
+
+    --text:#f4f8ff;
+    --muted:#8fa6c1;
+
+    --shadow:0 12px 35px rgba(0,0,0,.22);
+    --radius:20px;
+}
+
 *{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial,sans-serif;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
 }
 
 body{
-background:#0c1424;
-color:#fff;
-transition:.3s;
+    font-family:Inter,-apple-system,BlinkMacSystemFont,
+    "Segoe UI",Roboto,Arial,sans-serif;
+
+    background:
+        radial-gradient(circle at 10% 0%,
+        rgba(22,135,255,.09),transparent 32%),
+        radial-gradient(circle at 100% 15%,
+        rgba(0,214,143,.035),transparent 30%),
+        var(--bg);
+
+    color:var(--text);
+    min-height:100vh;
+    overflow-x:hidden;
+    transition:background .25s,color .25s;
 }
+
+button,
+input{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
 
 .container{
-max-width:700px;
-margin:auto;
-padding:20px;
-padding-bottom:100px;
+    width:100%;
+    max-width:1000px;
+    margin:auto;
+    padding:28px;
+    padding-bottom:100px;
 }
 
-/* ================= HEADER ================= */
+/* =========================================================
+   HEADER
+========================================================= */
 
 .header{
-display:flex;
-align-items:center;
-justify-content:space-between;
-margin-bottom:25px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-bottom:25px;
 }
 
 .back-btn,
 .avatar{
-width:50px;
-height:50px;
-background:#182235;
-border:1px solid #253149;
-border-radius:15px;
-display:flex;
-align-items:center;
-justify-content:center;
-cursor:pointer;
-transition:.3s;
+    width:48px;
+    height:48px;
+    flex-shrink:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:15px;
+    border:1px solid var(--border);
+    background:var(--surface);
+
+    color:var(--text);
+    cursor:pointer;
+    transition:.2s;
 }
 
-.back-btn:hover,
-.avatar:hover{
-transform:translateY(-2px);
+.back-btn:hover{
+    border-color:rgba(22,135,255,.45);
+    transform:translateY(-2px);
 }
 
 .header-title{
-flex:1;
-padding:0 15px;
+    flex:1;
+    min-width:0;
 }
 
 .header-title h2{
-font-size:24px;
-margin-bottom:5px;
+    font-size:24px;
+    font-weight:850;
+    letter-spacing:-.5px;
+    margin-bottom:5px;
 }
 
 .header-title p{
-font-size:14px;
-color:#94a3b8;
+    color:var(--muted);
+    font-size:13px;
 }
 
-/* ================= PROGRESS ================= */
+.avatar{
+    background:linear-gradient(135deg,#1687ff,#0056d6);
+    color:#fff;
+    font-weight:800;
+    border:none;
+    box-shadow:0 5px 20px rgba(22,135,255,.25);
+}
+
+/* =========================================================
+   PROGRESS CARD
+========================================================= */
 
 .progress-card{
-background:#182235;
-border:1px solid #253149;
-padding:20px;
-border-radius:18px;
-margin-bottom:20px;
+    background:linear-gradient(145deg,var(--surface),var(--bg-soft));
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:24px;
+    margin-bottom:20px;
+    box-shadow:var(--shadow);
 }
 
 .progress-top{
-display:flex;
-align-items:center;
-justify-content:space-between;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:15px;
 }
 
 .step{
-display:flex;
-flex-direction:column;
-align-items:center;
-width:90px;
+    width:100px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
 }
 
 .circle{
-width:42px;
-height:42px;
-border-radius:50%;
-background:#334155;
-display:flex;
-align-items:center;
-justify-content:center;
-font-weight:bold;
-margin-bottom:8px;
-transition:.3s;
+    width:44px;
+    height:44px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+    background:var(--surface-3);
+    border:1px solid var(--border);
+
+    color:var(--muted);
+    font-weight:800;
+    margin-bottom:9px;
+    transition:.3s;
 }
 
 .step.active .circle{
-background:#2563eb;
+    background:linear-gradient(135deg,#1687ff,#0759e6);
+    color:#fff;
+    border-color:rgba(56,182,255,.35);
+    box-shadow:0 0 20px rgba(22,135,255,.2);
 }
 
 .step span{
-font-size:13px;
-text-align:center;
+    font-size:12px;
+    font-weight:700;
+    color:var(--muted);
+}
+
+.step.active span{
+    color:var(--text);
 }
 
 .line{
-flex:1;
-height:4px;
-background:#334155;
-margin:0 12px;
-border-radius:20px;
+    flex:1;
+    max-width:180px;
+    height:4px;
+    background:var(--surface-3);
+    border-radius:20px;
 }
 
-/* ================= STATUS ================= */
+/* =========================================================
+   STATUS CARD
+========================================================= */
 
 .status-card{
-background:#182235;
-border:1px solid #253149;
-border-radius:18px;
-padding:20px;
-margin-bottom:20px;
+    background:linear-gradient(145deg,var(--surface),var(--bg-soft));
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:24px;
+    margin-bottom:20px;
+    box-shadow:var(--shadow);
 }
 
 .status-card h3{
-margin-bottom:15px;
+    font-size:17px;
+    font-weight:800;
+    margin-bottom:15px;
 }
 
 .status-badge{
-display:inline-block;
-padding:10px 18px;
-border-radius:30px;
-font-weight:bold;
-margin-bottom:20px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+
+    padding:10px 15px;
+    border-radius:30px;
+
+    font-size:12px;
+    font-weight:800;
+    margin-bottom:20px;
 }
 
 .pending{
-background:#f59e0b;
+    background:rgba(255,181,71,.13);
+    border:1px solid rgba(255,181,71,.25);
+    color:#ffb547;
 }
 
 .review{
-background:#2563eb;
+    background:rgba(22,135,255,.13);
+    border:1px solid rgba(22,135,255,.25);
+    color:#38b6ff;
 }
 
 .verified{
-background:#16a34a;
+    background:rgba(0,214,143,.13);
+    border:1px solid rgba(0,214,143,.25);
+    color:#00d68f;
 }
 
 .rejected{
-background:#dc2626;
+    background:rgba(255,91,110,.13);
+    border:1px solid rgba(255,91,110,.25);
+    color:#ff5b6e;
 }
 
+/* =========================================================
+   MONTHLY LIMIT
+========================================================= */
+
 .limit-card{
-margin-top:15px;
-background:#0f172a;
-padding:20px;
-border-radius:15px;
-text-align:center;
+    margin-top:10px;
+    padding:22px;
+
+    background:
+        radial-gradient(circle at 100% 0%,
+        rgba(22,135,255,.13),transparent 50%),
+        var(--surface-2);
+
+    border:1px solid var(--border);
+    border-radius:17px;
+    text-align:center;
 }
 
 .limit-card small{
-color:#94a3b8;
+    color:var(--muted);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.5px;
 }
 
 .limit-card h2{
-margin-top:8px;
-font-size:28px;
-color:#22c55e;
+    margin-top:10px;
+    font-size:30px;
+    font-weight:850;
+    letter-spacing:-1px;
+    color:var(--green);
 }
 
+/* =========================================================
+   REJECTION CARD
+========================================================= */
+
 .rejection-card{
-display:none;
-background:#7f1d1d;
-border:1px solid #dc2626;
-padding:18px;
-border-radius:15px;
-margin-top:18px;
+    display:none;
+    background:rgba(127,29,29,.18);
+    border:1px solid rgba(220,38,38,.35);
+    padding:20px;
+    border-radius:18px;
+    margin-top:20px;
+    margin-bottom:20px;
 }
 
 .rejection-card h4{
-margin-bottom:10px;
-color:#fff;
+    margin-bottom:10px;
+    color:#ff5b6e;
+    font-size:15px;
 }
 
 .rejection-card p{
-line-height:1.7;
-color:#fecaca;
+    line-height:1.7;
+    color:#ffb8c0;
+    font-size:13px;
 }
 
-/* ================= SECTION ================= */
+/* =========================================================
+   GENERAL SECTION CARDS
+========================================================= */
 
 .section{
-background:#182235;
-border:1px solid #253149;
-border-radius:18px;
-padding:20px;
-margin-bottom:20px;
+    background:linear-gradient(145deg,var(--surface),var(--bg-soft));
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:24px;
+    margin-bottom:20px;
+    box-shadow:var(--shadow);
 }
 
 .section h3{
-margin-bottom:18px;
+    font-size:17px;
+    font-weight:800;
+    margin-bottom:18px;
 }
 
 .section p{
-color:#94a3b8;
-line-height:1.7;
+    color:var(--muted);
+    line-height:1.7;
+    font-size:13px;
 }
 
-/* ================= INPUTS ================= */
+/* =========================================================
+   INPUTS
+========================================================= */
 
 input{
-width:100%;
-padding:15px;
-margin-bottom:15px;
-border:none;
-border-radius:14px;
-background:#0f172a;
-color:#fff;
-outline:none;
-font-size:15px;
-border:1px solid #334155;
-transition:.3s;
+    width:100%;
+    padding:15px 16px;
+    margin-bottom:15px;
+
+    border-radius:14px;
+    border:1px solid var(--border);
+
+    background:var(--bg-soft);
+    color:var(--text);
+
+    outline:none;
+    font-size:14px;
+    transition:.2s;
+}
+
+input::placeholder{
+    color:var(--muted);
 }
 
 input:focus{
-border-color:#2563eb;
+    border-color:rgba(22,135,255,.65);
+    box-shadow:0 0 0 3px rgba(22,135,255,.08);
 }
 
-/* ================= UPLOAD ================= */
+input:read-only{
+    opacity:.8;
+    cursor:not-allowed;
+}
+
+/* =========================================================
+   DOCUMENT UPLOAD CARDS
+========================================================= */
 
 .upload-card{
-background:#0f172a;
-border:2px dashed #334155;
-border-radius:15px;
-padding:18px;
-margin-bottom:18px;
+    background:var(--bg-soft);
+    border:1px dashed rgba(148,180,220,.25);
+    border-radius:16px;
+    padding:20px;
+    margin-bottom:18px;
+    transition:.2s;
+}
+
+.upload-card:hover{
+    border-color:rgba(22,135,255,.5);
+    background:rgba(22,135,255,.035);
 }
 
 .upload-card label{
-display:block;
-font-weight:bold;
-margin-bottom:12px;
+    display:block;
+    font-weight:800;
+    font-size:13px;
+    margin-bottom:12px;
 }
 
 input[type=file]{
-border:none;
-padding:0;
-background:none;
+    border:none;
+    padding:0;
+    margin:0;
+    background:none;
+    font-size:12px;
 }
 
-/* ================= BENEFITS ================= */
+input[type=file]::file-selector-button{
+    background:linear-gradient(135deg,#1687ff,#0759e6);
+    color:#fff;
+    border:none;
+    padding:10px 14px;
+    border-radius:10px;
+    margin-right:12px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+/* =========================================================
+   BENEFITS
+========================================================= */
 
 .benefits{
-list-style:none;
-margin-bottom:20px;
+    list-style:none;
+    margin-bottom:20px;
 }
 
 .benefits li{
-padding:10px 0;
-display:flex;
-align-items:center;
-gap:10px;
+    padding:12px 0;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    border-bottom:1px solid var(--border);
+    font-size:13px;
+}
+
+.benefits li:last-child{
+    border-bottom:none;
 }
 
 .benefits i{
-color:#22c55e;
+    color:var(--green);
+    font-size:16px;
 }
+
+/* =========================================================
+   LIMIT BOX
+========================================================= */
 
 .limit-box{
-background:#1d4ed8;
-padding:16px;
-border-radius:15px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-font-size:16px;
-font-weight:bold;
+    background:linear-gradient(135deg,#1687ff,#2850f7);
+    padding:17px 20px;
+    border-radius:15px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+
+    font-size:14px;
+    font-weight:800;
+    color:#fff;
+
+    box-shadow:0 7px 22px rgba(22,135,255,.15);
 }
 
-/* ================= DECLARATION ================= */
+/* =========================================================
+   DECLARATION
+========================================================= */
 
 .agree{
-display:flex;
-align-items:flex-start;
-gap:12px;
-line-height:1.6;
-cursor:pointer;
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    line-height:1.7;
+    cursor:pointer;
+    font-size:13px;
 }
 
 .agree input{
-width:20px;
-height:20px;
-margin-top:3px;
+    width:19px;
+    height:19px;
+    flex-shrink:0;
+    margin:3px 0 0;
+    accent-color:var(--blue);
 }
 
-/* ================= BUTTON ================= */
+/* =========================================================
+   BUTTONS
+========================================================= */
 
 button{
-width:100%;
-padding:18px;
-border:none;
-border-radius:15px;
-background:#2563eb;
-color:#fff;
-font-size:17px;
-font-weight:bold;
-cursor:pointer;
-transition:.3s;
-margin-bottom:20px;
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:15px;
+
+    background:linear-gradient(135deg,#1687ff,#0759e6);
+    color:#fff;
+
+    font-size:14px;
+    font-weight:800;
+    cursor:pointer;
+
+    transition:.2s;
+    margin-bottom:20px;
+
+    box-shadow:0 7px 22px rgba(22,135,255,.15);
 }
 
 button:hover{
-background:#1d4ed8;
-transform:translateY(-2px);
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px rgba(22,135,255,.2);
 }
 
 button:disabled{
-opacity:.6;
-cursor:not-allowed;
+    opacity:.55;
+    cursor:not-allowed;
+    transform:none;
+    box-shadow:none;
 }
 
-/* ================= BUSINESS ================= */
+/* =========================================================
+   BUSINESS SECTION
+========================================================= */
 
 .business-section{
-display:none;
+    display:none;
 }
 
-/* ================= LIGHT MODE ================= */
+/* =========================================================
+   POPUP
+========================================================= */
+
+.popup-overlay{
+    position:fixed;
+    inset:0;
+
+    background:rgba(1,7,17,.72);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    opacity:0;
+    visibility:hidden;
+    transition:.3s;
+
+    z-index:9999;
+    padding:20px;
+}
+
+.popup-overlay.show{
+    opacity:1;
+    visibility:visible;
+}
+
+.popup-box{
+    width:100%;
+    max-width:420px;
+
+    background:linear-gradient(145deg,#10223a,#081526);
+    border:1px solid var(--border);
+    border-radius:24px;
+
+    padding:28px;
+    text-align:center;
+
+    box-shadow:0 25px 80px rgba(0,0,0,.5);
+}
+
+.popup-icon{
+    width:65px;
+    height:65px;
+
+    margin:0 auto 18px;
+
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:26px;
+    color:#fff;
+    background:#1687ff;
+}
+
+.popup-box h3{
+    font-size:20px;
+    margin-bottom:12px;
+}
+
+.popup-box p{
+    margin-bottom:22px;
+    line-height:1.7;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.popup-box button{
+    margin:0;
+}
+
+/* =========================================================
+   LIGHT MODE — MATCH BOSSPAY DASHBOARD
+========================================================= */
 
 body.light{
-background:#f5f7fb;
-color:#111827;
+    --bg:#f2f6fc;
+    --bg-soft:#f8fbff;
+    --surface:#ffffff;
+    --surface-2:#f3f7fd;
+    --surface-3:#eaf2fc;
+
+    --border:rgba(30,70,120,.12);
+
+    --text:#17283f;
+    --muted:#6d8099;
+
+    --shadow:0 8px 25px rgba(30,70,120,.06);
+
+    background:
+        radial-gradient(circle at 10% 0%,
+        rgba(22,135,255,.07),transparent 32%),
+        #f2f6fc;
+
+    color:var(--text);
 }
 
 body.light .progress-card,
 body.light .status-card,
-body.light .section,
-body.light .back-btn,
-body.light .avatar{
-background:#fff;
-border-color:#dbe2ea;
-color:#111827;
+body.light .section{
+    background:linear-gradient(145deg,#fff,#f8fbff);
+    border-color:#d8e5f3;
 }
 
-body.light input{
-background:#f8fafc;
-color:#111827;
-border-color:#dbe2ea;
+body.light .back-btn{
+    background:#fff;
+    color:#17283f;
+    border-color:#d8e5f3;
 }
 
-body.light .upload-card{
-background:#f8fafc;
-border-color:#cbd5e1;
+body.light .header-title h2{
+    color:#17283f;
 }
 
-body.light .line{
-background:#cbd5e1;
+body.light .header-title p{
+    color:#6d8099;
 }
 
 body.light .circle{
-background:#cbd5e1;
-color:#111827;
+    background:#eaf2fc;
+    border-color:#d8e5f3;
+    color:#6d8099;
 }
 
 body.light .step.active .circle{
-background:#2563eb;
-color:#fff;
+    background:linear-gradient(135deg,#1687ff,#0759e6);
+    color:#fff;
+}
+
+body.light .step.active span{
+    color:#17283f;
+}
+
+body.light .line{
+    background:#d8e5f3;
 }
 
 body.light .limit-card{
-background:#eff6ff;
+    background:linear-gradient(145deg,#eff6ff,#fff);
+    border-color:#d8e5f3;
 }
 
-/* ================= MOBILE ================= */
+body.light .limit-card h2{
+    color:#059669;
+}
+
+body.light .section p{
+    color:#6d8099;
+}
+
+body.light input{
+    background:#f8fafc;
+    color:#17283f;
+    border-color:#d8e5f3;
+}
+
+body.light input::placeholder{
+    color:#8da0b6;
+}
+
+body.light input:read-only{
+    background:#eef4fb;
+}
+
+body.light .upload-card{
+    background:#f8fbff;
+    border-color:#cbd9e9;
+}
+
+body.light .upload-card:hover{
+    background:#eff6ff;
+    border-color:#8fc5ff;
+}
+
+body.light .benefits li{
+    border-color:#e5edf6;
+}
+
+body.light .popup-box{
+    background:#fff;
+    color:#17283f;
+    border-color:#d8e5f3;
+}
+
+body.light .popup-box p{
+    color:#6d8099;
+}
+
+/* =========================================================
+   DESKTOP
+========================================================= */
+
+@media(min-width:900px){
+
+    .container{
+        padding:35px;
+        padding-bottom:80px;
+    }
+
+    .header{
+        margin-bottom:30px;
+    }
+
+    .header-title h2{
+        font-size:27px;
+    }
+
+    .progress-card,
+    .status-card,
+    .section{
+        padding:28px;
+    }
+
+    .upload-card{
+        padding:23px;
+    }
+
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
 
 @media(max-width:768px){
 
-.container{
-padding:15px;
+    .container{
+        padding:18px;
+        padding-bottom:100px;
+    }
+
+    .header{
+        gap:12px;
+        margin-bottom:20px;
+    }
+
+    .back-btn,
+    .avatar{
+        width:44px;
+        height:44px;
+        border-radius:14px;
+    }
+
+    .header-title h2{
+        font-size:20px;
+    }
+
+    .header-title p{
+        font-size:12px;
+    }
+
+    .progress-card,
+    .status-card,
+    .section{
+        padding:20px;
+        border-radius:18px;
+    }
+
+    .limit-card h2{
+        font-size:26px;
+    }
+
+    .upload-card{
+        padding:16px;
+    }
+
 }
 
-.header-title h2{
-font-size:20px;
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media(max-width:480px){
+
+    .container{
+        padding:14px;
+        padding-bottom:90px;
+    }
+
+    .header{
+        gap:10px;
+    }
+
+    .header-title h2{
+        font-size:18px;
+    }
+
+    .header-title p{
+        font-size:11px;
+    }
+
+    .progress-top{
+        gap:8px;
+    }
+
+    .step{
+        width:75px;
+    }
+
+    .circle{
+        width:38px;
+        height:38px;
+        font-size:13px;
+    }
+
+    .step span{
+        font-size:11px;
+    }
+
+    .line{
+        margin:0 4px;
+    }
+
+    .section h3,
+    .status-card h3{
+        font-size:16px;
+    }
+
+    input{
+        padding:14px;
+        font-size:14px;
+    }
+
+    .limit-box{
+        padding:14px;
+        font-size:13px;
+    }
+
+    button{
+        padding:15px;
+        font-size:14px;
+    }
+
+    .limit-card h2{
+        font-size:24px;
+    }
+
 }
 
-.header-title p{
-font-size:13px;
-}
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
 
-.limit-card h2{
-font-size:24px;
-}
+@media(prefers-reduced-motion:reduce){
 
-button{
-font-size:16px;
-}
+    *{
+        transition:none!important;
+        animation:none!important;
+        scroll-behavior:auto!important;
+    }
 
-}
-
-.popup-overlay{
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-background:rgba(0,0,0,.55);
-display:flex;
-align-items:center;
-justify-content:center;
-opacity:0;
-visibility:hidden;
-transition:.3s;
-z-index:9999;
-backdrop-filter:blur(3px);
-}
-
-.popup-overlay.show{
-opacity:1;
-visibility:visible;
-}
-
-.popup-box{
-width:90%;
-max-width:340px;
-background:#182235;
-border-radius:18px;
-padding:24px;
-text-align:center;
-border:1px solid #2b3750;
-}
-
-.popup-icon{
-width:70px;
-height:70px;
-margin:auto;
-margin-bottom:16px;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:28px;
-background:#2563eb;
-color:#fff;
-}
-
-.popup-box h3{
-margin-bottom:10px;
-}
-
-.popup-box p{
-margin-bottom:20px;
-line-height:1.6;
-color:#94a3b8;
-}
-
-.popup-box button{
-margin:0;
 }
 </style>
 
