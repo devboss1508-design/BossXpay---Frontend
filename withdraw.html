@@ -558,66 +558,49 @@ padding:32px;
 }
 
 
-/* =========================================================
-   BOSSPAY DASHBOARD MATCH — COMPACT WITHDRAW PAGE
-========================================================= */
-:root{
- --bg:#020b19;--bg-soft:#061329;--surface:#071a35;--surface-2:#0a2041;--surface-3:#102b50;
- --border:rgba(69,145,255,.22);--blue:#087bff;--blue2:#20c8ff;--green:#00d879;
- --text:#f5f9ff;--muted:#a4b8d4;--radius:17px;
-}
+/* BossXpay Dashboard visual match */
+:root{--bg:#020b19;--surface:#071a35;--surface2:#0a2041;--border:rgba(69,145,255,.22);--blue:#087bff;--cyan:#20c8ff;--text:#f5f9ff;--muted:#a4b8d4;--green:#00d879;--radius:17px;}
 body{background:radial-gradient(circle at 10% 0%,rgba(0,113,255,.12),transparent 32%),radial-gradient(circle at 100% 22%,rgba(0,216,120,.055),transparent 30%),#020b19;color:var(--text);}
-.container{max-width:700px;padding:14px 16px 72px;}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;}
-.back-btn,.avatar,.theme-toggle{width:48px;height:48px;flex:0 0 48px;border-radius:15px;background:linear-gradient(145deg,#0b2142,#06152b);border:1px solid rgba(69,145,255,.22);color:#dcecff;display:flex;align-items:center;justify-content:center;}
-.back-btn{cursor:pointer;font-size:18px;}
-.brand-title{display:flex;align-items:center;gap:9px;flex:1;min-width:0;}
-.brand-mark{width:34px;height:38px;display:flex;align-items:center;justify-content:center;color:#20c8ff;font-size:27px;}
-.brand-text strong{display:block;font-size:22px;letter-spacing:-.6px;color:#f5f9ff;}
-.brand-text strong span{color:#20c8ff;}
-.brand-text small{display:block;font-size:11px;color:#a4b8d4;margin-top:1px;}
-.header-actions{display:flex;align-items:center;gap:8px;}
-.theme-toggle{border:1px solid rgba(69,145,255,.22);cursor:pointer;font-size:18px;}
-.avatar{background:linear-gradient(135deg,#087bff,#20c8ff);border:none;color:white;font-weight:bold;}
-.page-title{font-size:22px;font-weight:800;display:flex;align-items:center;gap:9px;margin:0 0 14px;color:#f5f9ff;}
-.page-title i{color:#20c8ff;}
-.balance-card,.form-card,.history-card{background:linear-gradient(145deg,#071a35,#0a2041);border:1px solid rgba(69,145,255,.22);border-radius:19px;box-shadow:0 8px 22px rgba(0,0,0,.12);padding:16px;margin-bottom:14px;}
-.balance-card{padding:15px 12px;}
-.balance-item span{font-size:12px;color:#a4b8d4;margin-bottom:5px;font-weight:700;}
-.balance-item h2{font-size:21px;letter-spacing:-.3px;}
-.divider{height:52px;background:rgba(69,145,255,.2);}
-.form-card h3,.history-title{font-size:17px;margin-bottom:13px;font-weight:800;}
-.form-card label{font-size:12px;margin:12px 0 6px;color:#a4b8d4;font-weight:700;}
-.form-card input,.form-card select{padding:12px 13px;border-radius:13px;background:#061329;border:1px solid rgba(69,145,255,.18);color:#f5f9ff;font-size:14px;}
-.summary{padding:12px;margin-top:13px;background:#061329;border:1px solid rgba(69,145,255,.16);border-radius:14px;}
+.container{max-width:700px;padding:16px 20px 80px;}
+.dashboard-top{margin-bottom:18px;gap:12px;}
+.brand-wrap,.top-actions{display:flex;align-items:center;gap:10px;}
+.brand-logo{font-size:32px;color:var(--cyan);filter:drop-shadow(0 0 8px rgba(32,200,255,.25));}
+.brand-text{display:flex;flex-direction:column;line-height:1.15;}
+.brand-text strong{font-size:22px;letter-spacing:-.5px;}
+.brand-text strong span{color:var(--cyan);}
+.brand-text small{font-size:12px;color:var(--muted);margin-top:4px;}
+.back-btn,.avatar,.theme-toggle{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#0a2041,#071a35);border:1px solid var(--border);color:var(--text);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.theme-toggle{font-size:18px;cursor:pointer;}
+.avatar{background:linear-gradient(135deg,#087bff,#20c8ff);border:0;font-weight:800;color:white;}
+.page-title{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:800;margin:8px 0 18px;}
+.page-title i{color:var(--cyan);}
+.balance-card{display:block;background:linear-gradient(145deg,#0a2041,#071a35);border:1px solid var(--border);border-radius:20px;padding:18px 20px;margin-bottom:18px;box-shadow:0 8px 25px rgba(0,0,0,.15);}
+.balance-item{text-align:left;}
+.balance-item span{color:var(--muted);font-weight:700;font-size:12px;letter-spacing:.6px;margin-bottom:8px;}
+.balance-item span i{color:var(--cyan);margin-right:6px;}
+.balance-item h2{font-size:28px;font-weight:800;letter-spacing:-.4px;}
+.form-card,.history-card{background:linear-gradient(145deg,#0a2041,#071a35);border:1px solid var(--border);border-radius:20px;padding:18px;margin-bottom:18px;box-shadow:0 8px 24px rgba(0,0,0,.12);}
+.form-card h3,.history-title{font-size:19px;font-weight:800;margin-bottom:14px;}
+.form-card label{color:var(--muted);font-weight:650;margin:13px 0 7px;}
+.form-card input,.form-card select{background:#061329;border:1px solid rgba(69,145,255,.2);border-radius:13px;padding:13px;color:#f5f9ff;}
+.form-card input:focus,.form-card select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(8,123,255,.13);}
+.summary{background:#061329;border:1px solid rgba(69,145,255,.16);border-radius:15px;padding:13px;margin-top:15px;}
 .summary div{padding:9px 0;}
-.summary div:first-child{border-bottom:1px solid rgba(69,145,255,.15);}
-.summary span{font-size:13px;color:#a4b8d4;}
-.summary strong{font-size:14px;}
-#withdrawBtn{margin-top:14px;padding:14px;border-radius:14px;background:linear-gradient(110deg,#087bff,#2856f5);box-shadow:0 5px 14px rgba(8,123,255,.18);font-size:15px;}
+#withdrawBtn,.popup-card button{background:linear-gradient(110deg,#087bff,#2457f4);border-radius:15px;padding:15px;box-shadow:0 5px 16px rgba(8,123,255,.18);}
 .history-item{padding:13px 0;border-bottom:1px solid rgba(69,145,255,.16);}
-.history-left h4{font-size:14px;margin-bottom:4px;}
-.history-left span{font-size:11px;color:#a4b8d4;}
-.history-right strong{font-size:14px;margin-bottom:4px;}
-.badge{padding:5px 10px;font-size:10px;}
-.badge.pending{background:rgba(255,181,71,.12);color:#ffb547;}
-.badge.success{background:rgba(0,216,120,.12);color:#00d879;}
-.badge.failed{background:rgba(255,91,110,.12);color:#ff5b6e;}
-.popup-card{background:linear-gradient(145deg,#071a35,#0a2041);border:1px solid rgba(69,145,255,.22);padding:23px;border-radius:19px;}
-.popup-card p{color:#a4b8d4;}
-.popup-card button{padding:13px;border-radius:13px;background:linear-gradient(110deg,#087bff,#2856f5);}
-.security-note{background:#061329;border:1px solid rgba(69,145,255,.16);color:#a4b8d4;}
-body.light{--bg:#eef5ff;--bg-soft:#f8fbff;--surface:#fff;--surface-2:#eaf3ff;--surface-3:#dcecff;--border:rgba(20,80,160,.14);--blue:#0867e8;--blue2:#20aaff;--green:#00b879;--text:#102746;--muted:#607895;background:radial-gradient(circle at 5% 0%,rgba(22,135,255,.10),transparent 35%),#eef5ff;color:#102746;}
-body.light .back-btn,body.light .theme-toggle{background:#fff;border-color:rgba(20,80,160,.14);color:#102746;}
-body.light .brand-text strong,body.light .page-title{color:#102746;}
-body.light .brand-text small{color:#607895;}
-body.light .balance-card,body.light .form-card,body.light .history-card,body.light .popup-card{background:linear-gradient(145deg,#fff,#f4f9ff);border-color:rgba(20,80,160,.14);color:#102746;box-shadow:0 10px 28px rgba(25,80,150,.08);}
-body.light .form-card label,body.light .balance-item span,body.light .summary span,body.light .history-left span,body.light .popup-card p{color:#607895;}
-body.light .form-card input,body.light .form-card select,body.light .summary,body.light .security-note{background:#f8fbff;border-color:rgba(20,80,160,.14);color:#102746;}
-body.light .divider{background:rgba(20,80,160,.14);}
-body.light .history-item{border-bottom-color:rgba(20,80,160,.12);}
-body.light .summary div:first-child{border-bottom-color:rgba(20,80,160,.12);}
-@media(max-width:480px){.container{padding:12px 14px 65px}.back-btn,.avatar,.theme-toggle{width:44px;height:44px;flex-basis:44px;border-radius:14px}.brand-text strong{font-size:20px}.brand-mark{font-size:24px;width:29px}.page-title{font-size:20px;margin-bottom:12px}.balance-item h2{font-size:18px}.balance-card{padding:13px 8px}.form-card,.history-card{padding:15px}.form-card h3,.history-title{font-size:16px}}
+.history-left h4,.history-right strong{font-weight:750;}
+.badge{padding:5px 10px;border-radius:999px;}
+.badge.success{background:rgba(0,216,120,.14);color:#00d879;}
+.badge.pending{background:rgba(255,181,71,.13);color:#ffb547;}
+.badge.failed{background:rgba(255,91,110,.14);color:#ff5b6e;}
+.popup-card{background:linear-gradient(145deg,#0a2041,#071a35);border:1px solid var(--border);border-radius:20px;padding:24px;}
+.security-note{background:#061329;border-color:var(--border);}
+body.light{--bg:#eef5ff;--surface:#fff;--surface2:#eaf3ff;--border:rgba(20,80,160,.14);--text:#102746;--muted:#607895;background:radial-gradient(circle at 5% 0%,rgba(22,135,255,.10),transparent 35%),#eef5ff;color:#102746;}
+body.light .back-btn,body.light .theme-toggle{background:#fff;border-color:var(--border);color:#102746;}
+body.light .balance-card,body.light .form-card,body.light .history-card,body.light .popup-card{background:linear-gradient(145deg,#fff,#f5f9ff);border-color:var(--border);color:#102746;}
+body.light .form-card input,body.light .form-card select,body.light .summary,body.light .security-note{background:#f8fbff;border-color:var(--border);color:#102746;}
+body.light .history-item{border-color:rgba(20,80,160,.12);}
+@media(min-width:768px){.container{max-width:900px;padding:24px 32px 80px}.form-card,.history-card{padding:22px}.balance-card{padding:22px;}}
 
 </style>
 
@@ -627,50 +610,24 @@ body.light .summary div:first-child{border-bottom-color:rgba(20,80,160,.12);}
 
 <div class="container">
 
-<div class="top">
-
-<div class="back-btn" id="backBtn">
-<i class="fas fa-bars"></i>
+<div class="top dashboard-top">
+  <div class="brand-wrap">
+    <div class="back-btn" id="backBtn"><i class="fas fa-bars"></i></div>
+    <div class="brand-logo"><i class="fas fa-bolt"></i></div>
+    <div class="brand-text"><strong>Boss<span>X</span>pay</strong><small>Payment Gateway</small></div>
+  </div>
+  <div class="top-actions">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i id="themeIcon" class="fas fa-moon"></i></button>
+    <div class="avatar" id="avatar">AP</div>
+  </div>
 </div>
-
-<div class="brand-title">
-<div class="brand-mark"><i class="fas fa-bolt"></i></div>
-<div class="brand-text"><strong>Boss<span>Xpay</span></strong><small>Payment Gateway</small></div>
-</div>
-
-<div class="header-actions">
-<button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon" id="themeIcon"></i></button>
-<div class="avatar" id="avatar">AP</div>
-</div>
-
-</div>
-
 <div class="page-title"><i class="fas fa-money-bill-transfer"></i><span>Withdraw</span></div>
 
-<div class="balance-card">
-
-<div class="balance-item">
-
-<span>Wallet Balance</span>
-
-<h2 id="walletBalance">
-KES 0
-</h2>
-
-</div>
-
-<div class="divider"></div>
-
-<div class="balance-item">
-
-<span>Service Balance</span>
-
-<h2 id="serviceBalance">
-KES 0
-</h2>
-
-</div>
-
+<div class="balance-card wallet-only">
+  <div class="balance-item">
+    <span><i class="fas fa-wallet"></i> WALLET BALANCE</span>
+    <h2 id="walletBalance">KES 0</h2>
+  </div>
 </div>
 
 <div class="form-card">
@@ -999,20 +956,25 @@ document.getElementById("securityNote");
    THEME
 ========================================================= */
 
+if(
+localStorage.getItem("theme") === "light"
+){
+
+document.body.classList.add("light");
+
+}
+
 const themeToggle=document.getElementById("themeToggle");
 const themeIcon=document.getElementById("themeIcon");
-if(localStorage.getItem("theme") === "light"){
- document.body.classList.add("light");
- themeIcon.className="fas fa-sun";
+if(themeIcon){
+  if(document.body.classList.contains("light")) themeIcon.className="fas fa-sun";
+  themeToggle.onclick=()=>{
+    document.body.classList.toggle("light");
+    const isLight=document.body.classList.contains("light");
+    localStorage.setItem("theme",isLight?"light":"dark");
+    themeIcon.className=isLight?"fas fa-sun":"fas fa-moon";
+  };
 }
-themeToggle.onclick=()=>{
- document.body.classList.toggle("light");
- if(document.body.classList.contains("light")){
-  localStorage.setItem("theme","light");themeIcon.className="fas fa-sun";
- }else{
-  localStorage.setItem("theme","dark");themeIcon.className="fas fa-moon";
- }
-};
 
 
 /* =========================================================
@@ -2389,7 +2351,7 @@ return bTime-aTime;
 
 
 withdrawals =
-withdrawals.slice(0,8);
+withdrawals.slice(0,4);
 
 
 if(
