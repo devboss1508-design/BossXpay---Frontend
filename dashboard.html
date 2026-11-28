@@ -1579,6 +1579,35 @@ body{
  .greet:after{width:150px;height:115px;right:-40px;bottom:-63px;}
  .revenue-card{margin-top:11px;}
 }
+
+/* COMPACT PROCESSING + REVENUE — V3 */
+@media(max-width:600px){
+  .section-label{margin:6px 0 7px;}
+  .grid.card{border-radius:16px;}
+  .cell{min-height:76px;padding:9px 9px 8px 47px;position:relative;}
+  .stat-icon{position:absolute;left:9px;top:10px;width:29px;height:29px;margin:0;border-radius:9px;font-size:12px;}
+  .cell .small{font-size:10px;line-height:1.15;margin:0 0 3px;display:block;}
+  .cell h2{font-size:clamp(17px,4.6vw,20px);line-height:1.05;margin:2px 0 0;letter-spacing:-.45px;}
+  .revenue-card{padding:10px 10px 8px;margin-top:9px;border-radius:16px;}
+  .revenue-heading b{font-size:13px;}
+  .revenue-heading .small{font-size:9px;padding:4px 6px;border-radius:8px;}
+  .chart{height:142px!important;margin-top:5px!important;}
+}
+@media(max-width:380px){
+  .cell{min-height:70px;padding-left:42px;padding-right:7px;}
+  .stat-icon{left:7px;width:26px;height:26px;}
+  .cell .small{font-size:9px;}
+  .cell h2{font-size:17px;}
+  .revenue-card{padding:9px;margin-top:8px;}
+  .chart{height:128px!important;}
+}
+@media(min-width:601px){
+  .cell{min-height:90px;padding:12px 12px 12px 54px;position:relative;}
+  .stat-icon{position:absolute;left:12px;top:14px;width:32px;height:32px;margin:0;}
+  .revenue-card{padding:15px 16px 12px;}
+  .chart{height:190px!important;margin-top:8px!important;}
+}
+
 </style> 
 </head> 
    <body>  <div class="overlay" id="overlay"></div>  <!-- SYSTEM WARNING POPUP -->  <div id="systemPopup" class="system-popup-overlay">  
