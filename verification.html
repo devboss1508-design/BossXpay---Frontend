@@ -901,6 +901,292 @@ body.light .popup-box p{
     }
 
 }
+
+/* =========================================================
+   BOSSPAY VERIFICATION — COMPACT V2
+   Reduce sizing without changing themes or functionality
+========================================================= */
+
+/* MAIN PAGE */
+.container{
+    max-width:650px !important;
+    padding:16px !important;
+    padding-bottom:85px !important;
+}
+
+/* HEADER */
+.header{
+    margin-bottom:18px !important;
+    gap:10px !important;
+}
+
+.back-btn,
+.avatar{
+    width:42px !important;
+    height:42px !important;
+    border-radius:13px !important;
+}
+
+.header-title{
+    padding:0 10px !important;
+}
+
+.header-title h2{
+    font-size:20px !important;
+    margin-bottom:3px !important;
+}
+
+.header-title p{
+    font-size:12px !important;
+}
+
+/* PROGRESS */
+.progress-card{
+    padding:16px !important;
+    margin-bottom:15px !important;
+    border-radius:16px !important;
+}
+
+.step{
+    width:75px !important;
+}
+
+.circle{
+    width:36px !important;
+    height:36px !important;
+    font-size:13px !important;
+    margin-bottom:6px !important;
+}
+
+.step span{
+    font-size:11px !important;
+}
+
+.line{
+    height:3px !important;
+    margin:0 7px !important;
+}
+
+/* STATUS */
+.status-card{
+    padding:16px !important;
+    margin-bottom:15px !important;
+    border-radius:16px !important;
+}
+
+.status-card h3{
+    font-size:15px !important;
+    margin-bottom:11px !important;
+}
+
+.status-badge{
+    padding:8px 13px !important;
+    font-size:11px !important;
+    margin-bottom:14px !important;
+}
+
+/* LIMIT */
+.limit-card{
+    margin-top:10px !important;
+    padding:15px !important;
+    border-radius:13px !important;
+}
+
+.limit-card small{
+    font-size:11px !important;
+}
+
+.limit-card h2{
+    font-size:24px !important;
+    margin-top:6px !important;
+}
+
+/* REJECTION */
+.rejection-card{
+    padding:14px !important;
+    margin-top:14px !important;
+    margin-bottom:14px !important;
+    border-radius:13px !important;
+}
+
+.rejection-card h4{
+    font-size:14px !important;
+    margin-bottom:7px !important;
+}
+
+.rejection-card p{
+    font-size:12px !important;
+    line-height:1.6 !important;
+}
+
+/* SECTIONS */
+.section{
+    padding:17px !important;
+    margin-bottom:15px !important;
+    border-radius:16px !important;
+}
+
+.section h3{
+    font-size:15px !important;
+    margin-bottom:13px !important;
+}
+
+.section p{
+    font-size:12px !important;
+    line-height:1.6 !important;
+}
+
+/* INPUTS */
+input{
+    padding:12px 14px !important;
+    margin-bottom:12px !important;
+    border-radius:12px !important;
+    font-size:13px !important;
+}
+
+/* UPLOAD */
+.upload-card{
+    padding:14px !important;
+    margin-bottom:14px !important;
+    border-radius:13px !important;
+}
+
+.upload-card label{
+    font-size:12px !important;
+    margin-bottom:9px !important;
+}
+
+input[type=file]::file-selector-button{
+    padding:8px 11px !important;
+    border-radius:9px !important;
+    font-size:11px !important;
+}
+
+/* BENEFITS */
+.benefits{
+    margin-bottom:15px !important;
+}
+
+.benefits li{
+    padding:9px 0 !important;
+    gap:10px !important;
+    font-size:12px !important;
+}
+
+.benefits li i{
+    font-size:14px !important;
+}
+
+/* LIMIT BOX */
+.limit-box{
+    padding:13px 15px !important;
+    border-radius:12px !important;
+    font-size:12px !important;
+    gap:10px !important;
+}
+
+/* AGREEMENT */
+.agree{
+    gap:9px !important;
+    font-size:12px !important;
+    line-height:1.6 !important;
+}
+
+.agree input{
+    width:17px !important;
+    height:17px !important;
+}
+
+/* BUTTONS */
+button{
+    padding:13px !important;
+    border-radius:12px !important;
+    font-size:13px !important;
+    margin-bottom:16px !important;
+}
+
+/* POPUP */
+.popup-box{
+    max-width:380px !important;
+    padding:22px !important;
+    border-radius:20px !important;
+}
+
+.popup-icon{
+    width:55px !important;
+    height:55px !important;
+    border-radius:16px !important;
+    font-size:22px !important;
+    margin-bottom:14px !important;
+}
+
+.popup-box h3{
+    font-size:18px !important;
+    margin-bottom:10px !important;
+}
+
+.popup-box p{
+    font-size:12px !important;
+    line-height:1.6 !important;
+    margin-bottom:18px !important;
+}
+
+/* DESKTOP */
+@media(min-width:900px){
+
+    .container{
+        max-width:750px !important;
+        padding:22px !important;
+    }
+
+    .section,
+    .status-card,
+    .progress-card{
+        padding:20px !important;
+    }
+
+}
+
+/* SMALL PHONE */
+@media(max-width:480px){
+
+    .container{
+        padding:12px !important;
+        padding-bottom:80px !important;
+    }
+
+    .header-title h2{
+        font-size:18px !important;
+    }
+
+    .header-title p{
+        font-size:11px !important;
+    }
+
+    .progress-card,
+    .status-card,
+    .section{
+        padding:14px !important;
+    }
+
+    .step{
+        width:65px !important;
+    }
+
+    .circle{
+        width:34px !important;
+        height:34px !important;
+    }
+
+    .step span{
+        font-size:10px !important;
+    }
+
+    .limit-card h2{
+        font-size:22px !important;
+    }
+
+}
 </style>
 
 </head>
