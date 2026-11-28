@@ -1833,6 +1833,263 @@ body{
     }
 
    }
+
+/* =========================================================
+   V8 — PREMIUM REFLECTION ACROSS ALL DASHBOARD CARDS
+========================================================= */
+
+/* GLOBAL REFLECTIVE CARD BASE */
+.card,
+.greet,
+.btn,
+.cell,
+.revenue-card{
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+    transition:
+        box-shadow .3s ease,
+        border-color .3s ease,
+        transform .3s ease;
+}
+
+/* REFLECTION LIGHT SWEEP */
+.card::after,
+.greet::after,
+.btn::after,
+.cell::after,
+.revenue-card::after{
+    content:"";
+    position:absolute;
+    inset:-50%;
+    pointer-events:none;
+    z-index:1;
+
+    background:
+        linear-gradient(
+            125deg,
+            transparent 35%,
+            rgba(255,255,255,.025) 42%,
+            rgba(255,255,255,.12) 47%,
+            rgba(255,255,255,.30) 50%,
+            rgba(255,255,255,.10) 53%,
+            rgba(255,255,255,.025) 58%,
+            transparent 65%
+        );
+
+    transform:translateX(-100%) rotate(8deg);
+    animation:dashboardCardShine 9s ease-in-out infinite;
+}
+
+/* KEEP CONTENT ABOVE REFLECTION */
+.card > *,
+.greet > *,
+.btn > *,
+.cell > *,
+.revenue-card > *{
+    position:relative;
+    z-index:2;
+}
+
+/* ANIMATION */
+@keyframes dashboardCardShine{
+
+    0%{
+        transform:translateX(-100%) rotate(8deg);
+        opacity:.15;
+    }
+
+    35%{
+        opacity:.65;
+    }
+
+    55%{
+        transform:translateX(100%) rotate(8deg);
+        opacity:.35;
+    }
+
+    100%{
+        transform:translateX(100%) rotate(8deg);
+        opacity:.10;
+    }
+
+}
+
+/* =========================================================
+   GREETING CARD — BLUE GLASS
+========================================================= */
+
+.greet{
+    border-color:rgba(40,150,255,.45)!important;
+
+    background:
+        radial-gradient(
+            circle at 0% 0%,
+            rgba(0,145,255,.20),
+            transparent 65%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(10,38,85,.95),
+            rgba(4,16,35,.98)
+        )!important;
+
+    box-shadow:
+        0 0 12px rgba(0,125,255,.18),
+        0 0 25px rgba(0,125,255,.10),
+        inset 0 1px 0 rgba(255,255,255,.14)!important;
+}
+
+/* =========================================================
+   MAIN DASHBOARD CARDS
+========================================================= */
+
+.card{
+    border-color:rgba(65,155,255,.35)!important;
+
+    box-shadow:
+        0 0 10px rgba(0,125,255,.12),
+        inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+
+/* PROCESSING ACTIVITY */
+.grid.card{
+    background:
+        radial-gradient(
+            circle at 0% 0%,
+            rgba(0,135,255,.13),
+            transparent 60%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(8,28,58,.96),
+            rgba(4,15,32,.98)
+        )!important;
+
+    border-color:rgba(55,160,255,.45)!important;
+
+    box-shadow:
+        0 0 12px rgba(0,125,255,.18),
+        inset 0 0 20px rgba(0,125,255,.06)!important;
+}
+
+/* =========================================================
+   ACTIVITY CELLS
+========================================================= */
+
+/* ACTIVE LINKS — CYAN */
+.stat-links{
+    box-shadow:
+        0 0 18px rgba(0,200,255,.25),
+        inset 0 0 10px rgba(0,200,255,.08)!important;
+}
+
+/* TRANSACTIONS — PURPLE */
+.stat-trans{
+    box-shadow:
+        0 0 18px rgba(190,80,255,.28),
+        inset 0 0 10px rgba(190,80,255,.08)!important;
+}
+
+/* PAYMENT ACCOUNTS — AMBER */
+.stat-accounts{
+    box-shadow:
+        0 0 18px rgba(255,175,65,.25),
+        inset 0 0 10px rgba(255,175,65,.08)!important;
+}
+
+/* COMPLETED — GREEN */
+.stat-completed{
+    box-shadow:
+        0 0 18px rgba(0,255,145,.28),
+        inset 0 0 10px rgba(0,255,145,.08)!important;
+}
+
+/* =========================================================
+   MAIN ACTION BUTTONS
+========================================================= */
+
+.btn{
+    border-color:rgba(80,160,255,.45)!important;
+
+    box-shadow:
+        0 0 10px rgba(0,125,255,.14),
+        inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+
+/* GLOBAL BUTTON */
+.btn.primary{
+    box-shadow:
+        0 0 15px rgba(0,100,255,.28),
+        inset 0 1px 0 rgba(255,255,255,.20)!important;
+}
+
+/* WITHDRAW BUTTON */
+.btn.secondary{
+    box-shadow:
+        0 0 12px rgba(0,125,255,.16),
+        inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+
+/* BUTTON HOVER */
+.btn:hover{
+    transform:translateY(-2px);
+    filter:brightness(1.12);
+}
+
+/* =========================================================
+   REVENUE HORIZON
+========================================================= */
+
+.revenue-card{
+    border-color:rgba(55,165,255,.45)!important;
+
+    background:
+        radial-gradient(
+            circle at 0% 0%,
+            rgba(0,135,255,.15),
+            transparent 60%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(8,28,58,.97),
+            rgba(4,15,32,.99)
+        )!important;
+
+    box-shadow:
+        0 0 14px rgba(0,125,255,.16),
+        inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+
+/* =========================================================
+   SOFT CARD HOVER GLOW
+========================================================= */
+
+.card:hover,
+.greet:hover,
+.revenue-card:hover{
+    border-color:rgba(75,175,255,.65)!important;
+
+    box-shadow:
+        0 0 18px rgba(0,125,255,.22),
+        inset 0 1px 0 rgba(255,255,255,.15)!important;
+}
+
+/* =========================================================
+   MOBILE PERFORMANCE
+========================================================= */
+
+@media(max-width:600px){
+
+    .card::after,
+    .greet::after,
+    .btn::after,
+    .cell::after,
+    .revenue-card::after{
+        animation-duration:11s;
+    }
+
+         }
    
 </style> 
 </head> 
