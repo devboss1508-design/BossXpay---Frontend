@@ -1193,254 +1193,346 @@ body.light .dot{
     border-color:#f2f6fc;  
 }  
   
-/* =========================================================  
-   RESPONSIVE  
-========================================================= */  
-  
-@media(max-width:1100px){  
-    .container{  
-        padding:22px;  
-    }  
-  
-    .cell{  
-        padding:17px;  
-    }  
-  
-    .cell h2{  
-        font-size:24px;  
-    }  
-}  
-  
-@media(max-width:850px){  
-    .sidebar{  
-        transform:translateX(-100%);  
-    }  
-  
-    .sidebar.show{  
-        transform:translateX(0);  
-    }  
-  
-    .side-header .close-sidebar{  
-        display:block;  
-    }  
-  
-    .container{  
-        margin-left:0;  
-        padding:20px 22px 40px;  
-    }  
-  
-    .menu-btn{  
-        display:flex;  
-    }  
-  
-    .grid{  
-        grid-template-columns:repeat(2,1fr);  
-    }  
-  
-    .cell:nth-child(2){  
-        border-right:none;  
-    }  
-  
-    .cell:nth-child(1),  
-    .cell:nth-child(2){  
-        border-bottom:1px solid var(--border);  
-    }  
-  
-    .cell:nth-child(3){  
-        border-bottom:none;  
-    }  
-  
-    .cell:nth-child(4){  
-        border:none;  
-    }  
-}  
-  
-@media(max-width:600px){  
-    .container{  
-        padding:14px 13px 35px;  
-    }  
-  
-    .top{  
-        margin-bottom:18px;  
-        gap:8px;  
-    }  
-  
-    .left,  
-    .right{  
-        gap:8px;  
-    }  
-  
-    .logo{  
-        font-size:22px;  
-    }  
-  
-    .icon,  
-    .avatar{  
-        width:43px;  
-        height:43px;  
-        min-width:43px;  
-        border-radius:14px;  
-    }  
-  
-    .greet{  
-        padding:21px;  
-        min-height:120px;  
-    }  
-  
-    .greet h2{  
-        font-size:22px;  
-    }  
-  
-    .balances{  
-        gap:10px;  
-    }  
-  
-    .bal{  
-        padding:16px 13px;  
-        border-radius:17px;  
-    }  
-  
-    .balance-heading .small{  
-        font-size:10px;  
-    }  
-  
-    .balance-icon{  
-        width:30px;  
-        height:30px;  
-        font-size:12px;  
-    }  
-  
-    .amount{  
-        font-size:19px;  
-        margin:15px 0;  
-    }  
-  
-    .badge{  
-        height:40px;  
-        font-size:12px;  
-        border-radius:12px;  
-    }  
-  
-    .actions{  
-        gap:10px;  
-    }  
-  
-    .btn{  
-        min-height:58px;  
-        padding:12px 8px;  
-        font-size:13px;  
-        border-radius:15px;  
-    }  
-  
-    .cell{  
-        padding:16px 13px;  
-    }  
-  
-    .cell h2{  
-        font-size:23px;  
-    }  
-  
-    .revenue-card{  
-        padding:16px;  
-    }  
-  
-    .revenue-heading b{  
-        font-size:14px;  
-    }  
-  
-    .revenue-heading .small{  
-        font-size:10px;  
-        padding:6px 8px;  
-    }  
-  
-    .chart{  
-        height:220px;  
-        margin-top:12px;  
-    }  
-  
-    .activity-header{  
-        padding:16px;  
-    }  
-  
-    .activity-header h3{  
-        font-size:13px;  
-    }  
-  
-    .activity-columns{  
-        grid-template-columns:minmax(0,1fr) 85px 70px;  
-        padding:11px 13px;  
-        font-size:9px;  
-    }  
-  
-    .activity-item{  
-        grid-template-columns:minmax(0,1fr) 85px 70px;  
-        gap:7px;  
-        padding:14px 13px;  
-    }  
-  
-    .activity-title{  
-        font-size:10px;  
-    }  
-  
-    .activity-time{  
-        font-size:9px;  
-    }  
-  
-    .activity-amount{  
-        font-size:10px;  
-    }  
-  
-    .activity-right{  
-        font-size:9px;  
-    }  
-  
-    .float{  
-        right:16px;  
-        bottom:16px;  
-        width:53px;  
-        height:53px;  
-    }  
-  
-    .notification-panel{  
-        top:65px;  
-        right:10px;  
-        width:calc(100vw - 20px);  
-        max-height:72vh;  
-    }  
-}  
-  
-@media(max-width:380px){  
-    .logo{  
-        font-size:19px;  
-    }  
-  
-    .right{  
-        gap:5px;  
-    }  
-  
-    .icon,  
-    .avatar{  
-        width:39px;  
-        height:39px;  
-        min-width:39px;  
-    }  
-  
-    .bal{  
-        padding:13px 10px;  
-    }  
-  
-    .amount{  
-        font-size:17px;  
-    }  
-  
-    .activity-columns{  
-        grid-template-columns:minmax(0,1fr) 75px 62px;  
-    }  
-  
-    .activity-item{  
-        grid-template-columns:minmax(0,1fr) 75px 62px;  
-    }  
-} 
+/* =========================================================
+   BOSSPAY — RESPONSIVE DESKTOP / TABLET / MOBILE
+========================================================= */
+
+/* LARGE DESKTOP */
+@media (min-width:1200px){
+
+    .sidebar{
+        width:270px;
+        transform:translateX(0);
+    }
+
+    .container{
+        margin-left:270px;
+        padding:32px 40px 55px;
+        width:calc(100% - 270px);
+        max-width:none;
+    }
+
+    .greet{
+        padding:30px;
+    }
+
+    .balances{
+        gap:20px;
+    }
+
+    .bal{
+        padding:25px;
+    }
+
+    .grid{
+        grid-template-columns:repeat(4,minmax(0,1fr));
+    }
+
+    .cell{
+        border-right:1px solid var(--border);
+        border-bottom:none;
+        padding:24px;
+    }
+
+    .cell:last-child{
+        border-right:none;
+    }
+
+    .chart{
+        height:340px;
+    }
+
+}
+
+
+/* LAPTOP / DESKTOP */
+@media (min-width:851px) and (max-width:1199px){
+
+    .sidebar{
+        width:240px;
+        transform:translateX(0);
+    }
+
+    .container{
+        margin-left:240px;
+        width:calc(100% - 240px);
+        max-width:none;
+        padding:25px;
+    }
+
+    .side-menu{
+        padding:14px 10px;
+    }
+
+    .side-menu a{
+        padding:11px 12px;
+        font-size:13px;
+    }
+
+    .balances{
+        gap:14px;
+    }
+
+    .bal{
+        padding:20px 16px;
+    }
+
+    .grid{
+        grid-template-columns:repeat(4,minmax(0,1fr));
+    }
+
+    .cell{
+        padding:16px 12px;
+    }
+
+    .cell h2{
+        font-size:21px;
+    }
+
+}
+
+
+/* TABLET */
+@media (max-width:850px){
+
+    .sidebar{
+        width:min(300px,85vw);
+        transform:translateX(-100%);
+    }
+
+    .sidebar.show{
+        transform:translateX(0);
+    }
+
+    .side-header .close-sidebar{
+        display:flex;
+    }
+
+    .container{
+        margin-left:0;
+        width:100%;
+        max-width:none;
+        padding:20px 22px 40px;
+    }
+
+    .menu-btn{
+        display:flex;
+    }
+
+    .grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .cell{
+        border-right:none;
+        border-bottom:1px solid var(--border);
+    }
+
+    .cell:nth-child(odd){
+        border-right:1px solid var(--border);
+    }
+
+    .cell:nth-child(3),
+    .cell:nth-child(4){
+        border-bottom:none;
+    }
+
+    .cell h2{
+        font-size:23px;
+    }
+
+}
+
+
+/* MOBILE */
+@media (max-width:600px){
+
+    .container{
+        padding:14px 13px 35px;
+    }
+
+    .top{
+        margin-bottom:18px;
+        gap:8px;
+    }
+
+    .left,
+    .right{
+        gap:8px;
+    }
+
+    .logo{
+        font-size:22px;
+    }
+
+    .icon,
+    .avatar{
+        width:43px;
+        height:43px;
+        min-width:43px;
+        border-radius:14px;
+    }
+
+    .greet{
+        padding:20px 17px;
+        min-height:115px;
+    }
+
+    .greet h2{
+        font-size:22px;
+    }
+
+    .balances{
+        gap:10px;
+    }
+
+    .bal{
+        padding:16px 13px;
+        border-radius:17px;
+    }
+
+    .balance-heading .small{
+        font-size:10px;
+    }
+
+    .balance-icon{
+        width:30px;
+        height:30px;
+        font-size:12px;
+    }
+
+    .amount{
+        font-size:19px;
+        margin:15px 0;
+    }
+
+    .badge{
+        height:40px;
+        font-size:12px;
+        border-radius:12px;
+    }
+
+    .actions{
+        gap:10px;
+    }
+
+    .btn{
+        min-height:58px;
+        padding:12px 8px;
+        font-size:13px;
+        border-radius:15px;
+    }
+
+    .cell{
+        padding:16px 13px;
+    }
+
+    .cell h2{
+        font-size:22px;
+    }
+
+    .revenue-card{
+        padding:16px;
+    }
+
+    .revenue-heading b{
+        font-size:14px;
+    }
+
+    .revenue-heading .small{
+        font-size:10px;
+        padding:6px 8px;
+    }
+
+    .chart{
+        height:230px;
+        margin-top:12px;
+    }
+
+    .activity-header{
+        padding:16px;
+    }
+
+    .activity-header h3{
+        font-size:13px;
+    }
+
+    .activity-columns{
+        grid-template-columns:minmax(0,1fr) 85px 70px;
+        padding:11px 13px;
+        font-size:9px;
+    }
+
+    .activity-item{
+        grid-template-columns:minmax(0,1fr) 85px 70px;
+        gap:7px;
+        padding:14px 13px;
+    }
+
+    .activity-title{
+        font-size:10px;
+    }
+
+    .activity-time{
+        font-size:9px;
+    }
+
+    .activity-amount{
+        font-size:10px;
+    }
+
+    .activity-right{
+        font-size:9px;
+    }
+
+    .float{
+        right:16px;
+        bottom:16px;
+        width:53px;
+        height:53px;
+    }
+
+    .notification-panel{
+        top:65px;
+        right:10px;
+        width:calc(100vw - 20px);
+        max-height:72vh;
+    }
+
+}
+
+
+/* SMALL PHONES */
+@media (max-width:380px){
+
+    .container{
+        padding-left:10px;
+        padding-right:10px;
+    }
+
+    .logo{
+        font-size:19px;
+    }
+
+    .actions{
+        gap:8px;
+    }
+
+    .btn{
+        font-size:12px;
+        min-height:54px;
+    }
+
+    .cell{
+        padding:14px 10px;
+    }
+
+    .cell h2{
+        font-size:20px;
+    }
+
+}
+
 
    /* =========================================================
    BOSSPAY PREMIUM DASHBOARD ENHANCEMENTS
