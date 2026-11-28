@@ -1088,6 +1088,86 @@ body.light .loading{
     color:#17385e;
 }
 
+
+/* ===== REFINED COMPACT PREMIUM LAYOUT (CSS ONLY) ===== */
+.container{max-width:760px;padding:12px 14px 28px}
+.top{min-height:52px;margin-bottom:12px;gap:9px}
+.back-btn,.avatar{width:48px;height:48px;flex-basis:48px;border-radius:15px}
+.title span::before{font-size:29px}
+.title span::after{font-size:22px}
+.balance-card{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-rows:auto auto auto!important;gap:8px!important;
+  margin:0 0 14px!important;padding:0!important;align-items:stretch!important;
+  background:none!important;border:0!important;box-shadow:none!important;
+}
+.balance-card::before{
+  grid-column:1/-1!important;grid-row:1!important;min-height:62px!important;
+  display:flex!important;align-items:center!important;padding:12px 16px!important;
+  border:1px solid rgba(35,199,255,.55)!important;border-radius:16px!important;
+  background:radial-gradient(ellipse at 15% 50%,rgba(0,174,255,.24),transparent 45%),linear-gradient(110deg,#071d4c,#0b1d59 58%,#301078)!important;
+  font-size:20px!important;line-height:1.2!important;
+  box-shadow:0 0 12px rgba(0,172,255,.12),inset 0 1px 0 rgba(255,255,255,.05)!important;
+}
+.balance-card::after{
+  grid-column:1/-1!important;grid-row:3!important;display:block!important;
+  margin:0!important;padding:9px 14px!important;text-align:center!important;
+  border:1px solid rgba(129,55,255,.42)!important;border-radius:13px!important;
+  background:linear-gradient(110deg,#071d4c,#0b1d59 58%,#301078)!important;
+  font-size:12px!important;line-height:1.35!important;color:#d1e1ff!important;
+  box-shadow:none!important;
+}
+.balance-item{
+  grid-row:2!important;min-width:0!important;min-height:82px!important;
+  grid-template-columns:38px minmax(0,1fr)!important;grid-template-rows:auto auto!important;
+  column-gap:8px!important;padding:10px 9px!important;border-radius:16px!important;
+  align-content:center!important;overflow:hidden!important;
+}
+.balance-item:first-of-type{grid-column:1!important}
+.balance-item:last-child{grid-column:2!important}
+.balance-item::before{width:35px!important;height:35px!important;border-radius:11px!important;font-size:16px!important}
+.balance-item span{font-size:10px!important;line-height:1.15!important;margin-bottom:3px!important;white-space:normal!important}
+.balance-item h2{font-size:16px!important;line-height:1.15!important;letter-spacing:-.25px!important;overflow-wrap:anywhere!important}
+.form-card{padding:15px 13px 14px!important;margin-bottom:13px!important;border-radius:18px!important}
+.form-card h3,.history-title{font-size:17px!important;gap:8px!important}
+.form-card label{font-size:12px!important;margin-bottom:6px!important}
+.form-card input,.form-card select{min-height:46px!important;padding:11px 12px!important;font-size:15px!important;border-radius:13px!important}
+.summary{padding:11px!important;margin:11px 0!important;border-radius:14px!important}
+.summary span{font-size:12px!important}
+.summary strong{font-size:14px!important}
+#withdrawBtn{min-height:49px!important;border-radius:14px!important;font-size:15px!important}
+.history-card{padding:14px 12px!important;margin-top:12px!important;border-radius:18px!important}
+.history-title{margin-bottom:10px!important}
+.history-item{grid-template-columns:35px minmax(0,1fr) auto!important;gap:8px!important;padding:9px 8px!important;border-radius:13px!important;margin-bottom:6px!important}
+.history-item::before{width:32px!important;height:32px!important;font-size:14px!important}
+.history-left h4,.history-right strong{font-size:12px!important;line-height:1.25!important}
+.history-left span{font-size:10px!important;margin-top:3px!important}
+.badge{padding:4px 7px!important;font-size:9px!important}
+@media(min-width:700px){
+ .container{max-width:760px;padding:18px 22px 34px}
+ .top{min-height:58px;margin-bottom:14px}
+ .balance-card{gap:10px!important;margin-bottom:16px!important}
+ .balance-card::before{min-height:70px!important;font-size:23px!important;padding:14px 20px!important}
+ .balance-card::after{padding:10px 16px!important;font-size:13px!important}
+ .balance-item{min-height:92px!important;padding:12px 13px!important;grid-template-columns:42px minmax(0,1fr)!important;column-gap:10px!important}
+ .balance-item::before{width:39px!important;height:39px!important;font-size:18px!important}
+ .balance-item span{font-size:12px!important}
+ .balance-item h2{font-size:20px!important}
+ .form-card,.history-card{padding:18px!important}
+ .form-card h3,.history-title{font-size:18px!important}
+ .form-card input,.form-card select{min-height:50px!important}
+ #withdrawBtn{min-height:53px!important}
+ .history-item{grid-template-columns:40px minmax(0,1fr) auto!important;padding:10px 11px!important}
+ .history-left h4,.history-right strong{font-size:13px!important}
+ .history-left span{font-size:11px!important}
+}
+@media(max-width:380px){
+ .balance-item{grid-template-columns:30px minmax(0,1fr)!important;column-gap:6px!important;padding:8px 7px!important}
+ .balance-item::before{width:29px!important;height:29px!important;font-size:14px!important}
+ .balance-item span{font-size:9px!important}
+ .balance-item h2{font-size:14px!important}
+}
+
 </style>
 
 </head>
