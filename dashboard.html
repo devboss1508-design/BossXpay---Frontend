@@ -1686,6 +1686,154 @@ body{
  .actions .secondary{box-shadow:0 0 0 1px rgba(0,95,255,.14),0 0 12px rgba(35,112,255,.11),inset 0 1px rgba(255,255,255,.07) !important;}
 }
 
+/* =========================================================
+   V7 — BRIGHT REFLECTIVE BALANCE CARDS
+========================================================= */
+
+/* Base reflective card */
+.bal{
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+    border-radius:24px;
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        border-color .3s ease;
+}
+
+/* Keep card content above reflection */
+.bal > *{
+    position:relative;
+    z-index:2;
+}
+
+/* Bright moving reflection */
+.bal::before{
+    content:"";
+    position:absolute;
+    inset:-40%;
+    z-index:1;
+    pointer-events:none;
+
+    background:
+        linear-gradient(
+            125deg,
+            transparent 30%,
+            rgba(255,255,255,.025) 38%,
+            rgba(255,255,255,.14) 45%,
+            rgba(255,255,255,.38) 50%,
+            rgba(255,255,255,.12) 55%,
+            rgba(255,255,255,.025) 62%,
+            transparent 70%
+        );
+
+    transform:translateX(-100%) rotate(8deg);
+    animation:balanceReflection 7s ease-in-out infinite;
+}
+
+/* Blue Service Balance reflection */
+.bal:first-child{
+    border-color:rgba(55,185,255,.65)!important;
+
+    box-shadow:
+        0 0 8px rgba(0,145,255,.30),
+        0 0 22px rgba(0,145,255,.16),
+        inset 0 0 18px rgba(0,145,255,.10),
+        inset 0 1px 0 rgba(255,255,255,.20)!important;
+
+    background:
+        radial-gradient(
+            circle at 0% 0%,
+            rgba(0,145,255,.22),
+            transparent 55%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(9,40,91,.96),
+            rgba(5,17,38,.98)
+        )!important;
+}
+
+/* Green Wallet Balance reflection */
+.bal:last-child{
+    border-color:rgba(0,255,155,.65)!important;
+
+    box-shadow:
+        0 0 8px rgba(0,255,145,.28),
+        0 0 22px rgba(0,255,145,.16),
+        inset 0 0 18px rgba(0,255,145,.10),
+        inset 0 1px 0 rgba(255,255,255,.20)!important;
+
+    background:
+        radial-gradient(
+            circle at 0% 0%,
+            rgba(0,255,145,.20),
+            transparent 55%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(0,57,43,.96),
+            rgba(4,19,25,.98)
+        )!important;
+}
+
+/* Moving light reflection animation */
+@keyframes balanceReflection{
+
+    0%{
+        transform:translateX(-100%) rotate(8deg);
+        opacity:.25;
+    }
+
+    40%{
+        opacity:1;
+    }
+
+    65%{
+        transform:translateX(100%) rotate(8deg);
+        opacity:.8;
+    }
+
+    100%{
+        transform:translateX(100%) rotate(8deg);
+        opacity:.15;
+    }
+
+}
+
+/* Enhanced glow on interaction */
+.bal:hover{
+    transform:translateY(-3px);
+}
+
+.bal:first-child:hover{
+    box-shadow:
+        0 0 14px rgba(0,145,255,.45),
+        0 0 32px rgba(0,145,255,.25),
+        inset 0 0 25px rgba(0,145,255,.15)!important;
+}
+
+.bal:last-child:hover{
+    box-shadow:
+        0 0 14px rgba(0,255,145,.45),
+        0 0 32px rgba(0,255,145,.25),
+        inset 0 0 25px rgba(0,255,145,.15)!important;
+}
+
+/* Mobile optimization */
+@media(max-width:600px){
+
+    .bal{
+        border-radius:22px;
+    }
+
+    .bal::before{
+        animation-duration:6s;
+    }
+
+   }
+   
 </style> 
 </head> 
    <body>  <div class="overlay" id="overlay"></div>  <!-- SYSTEM WARNING POPUP -->  <div id="systemPopup" class="system-popup-overlay">  
