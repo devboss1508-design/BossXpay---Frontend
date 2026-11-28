@@ -5438,5 +5438,600 @@ document.getElementById("logoutBtn").onclick=async e=>{
 @media(max-width:380px){.stat-icon{width:29px;height:29px;font-size:13px;left:7px;top:9px;}}
 </style>
 
+<!-- =========================================================
+     BOSSPAY LIGHT MODE FIX — DARK MODE UNTOUCHED
+========================================================= -->
+
+<style>
+
+/* =========================
+   LIGHT MODE BACKGROUND
+========================= */
+
+body.light{
+    background:
+        radial-gradient(
+            circle at 10% 0%,
+            rgba(0,115,255,.07),
+            transparent 35%
+        ),
+        #eef5ff !important;
+
+    color:#102746 !important;
+}
+
+
+/* =========================
+   TOP HEADER
+========================= */
+
+body.light .logo{
+    color:#102746 !important;
+}
+
+body.light .logo span{
+    color:#087bff !important;
+}
+
+body.light .logo-subtitle{
+    color:#7188a3 !important;
+}
+
+body.light .icon{
+    background:#ffffff !important;
+    color:#173657 !important;
+    border:1px solid #d5e5f7 !important;
+    box-shadow:0 4px 12px rgba(30,80,140,.07) !important;
+}
+
+body.light .avatar{
+    color:#ffffff !important;
+}
+
+
+/* =========================
+   GREETING CARD
+========================= */
+
+body.light .greet{
+    background:
+        radial-gradient(
+            circle at 100% 100%,
+            rgba(0,119,255,.13),
+            transparent 40%
+        ),
+        linear-gradient(
+            120deg,
+            #e5f2ff,
+            #ffffff 60%,
+            #f1f8ff
+        ) !important;
+
+    border:1px solid #b8d8ff !important;
+
+    box-shadow:
+        0 8px 24px rgba(30,100,190,.08) !important;
+}
+
+body.light .greet h2{
+    color:#102b4b !important;
+}
+
+body.light .greet p{
+    color:#587492 !important;
+}
+
+
+/* =========================
+   BALANCE CARDS
+========================= */
+
+body.light .bal:first-child{
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff,
+            #eaf5ff
+        ) !important;
+
+    border:1px solid #9acbff !important;
+
+    box-shadow:
+        0 6px 20px rgba(20,100,190,.08) !important;
+}
+
+body.light .bal:last-child{
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff,
+            #eafff5
+        ) !important;
+
+    border:1px solid #9be8c8 !important;
+
+    box-shadow:
+        0 6px 20px rgba(0,150,100,.07) !important;
+}
+
+body.light .balance-heading .small{
+    color:#476784 !important;
+}
+
+body.light .amount{
+    color:#102b4b !important;
+}
+
+body.light .balance-icon{
+    background:#dcefff !important;
+    color:#087bff !important;
+    border-color:#c2e1ff !important;
+    box-shadow:none !important;
+}
+
+body.light .bal:last-child .balance-icon{
+    background:#dcfff0 !important;
+    color:#00a96e !important;
+    border-color:#b8f1d6 !important;
+}
+
+
+/* =========================
+   TOP-UP BUTTONS
+========================= */
+
+body.light .badge{
+    background:
+        linear-gradient(
+            135deg,
+            #168bff,
+            #0758e8
+        ) !important;
+
+    color:#ffffff !important;
+
+    border:1px solid #168bff !important;
+
+    box-shadow:
+        0 5px 14px rgba(8,110,240,.15) !important;
+}
+
+body.light .bal:last-child .badge{
+    background:
+        linear-gradient(
+            135deg,
+            #168bff,
+            #0758e8
+        ) !important;
+
+    color:#ffffff !important;
+}
+
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+
+body.light .actions .primary{
+    background:
+        linear-gradient(
+            120deg,
+            #078bff,
+            #244bff
+        ) !important;
+
+    color:#ffffff !important;
+
+    border:1px solid #168bff !important;
+
+    box-shadow:
+        0 5px 15px rgba(0,100,255,.15) !important;
+}
+
+body.light .actions .secondary{
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff,
+            #eaf3ff
+        ) !important;
+
+    color:#12345a !important;
+
+    border:1px solid #c8def6 !important;
+
+    box-shadow:
+        0 5px 14px rgba(20,80,150,.07) !important;
+}
+
+body.light .actions .secondary i{
+    color:#087bff !important;
+}
+
+
+/* =========================
+   PROCESSING ACTIVITY
+========================= */
+
+body.light .section-label{
+    color:#143253 !important;
+}
+
+body.light .section-label i{
+    color:#087bff !important;
+}
+
+
+/* MAIN ACTIVITY CARD */
+
+body.light .grid.card{
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff,
+            #f5f9ff
+        ) !important;
+
+    border:1px solid #c8def6 !important;
+
+    box-shadow:
+        0 8px 24px rgba(20,80,150,.08) !important;
+}
+
+
+/* ACTIVITY CELLS */
+
+body.light .cell{
+    background:transparent !important;
+    border-color:#dce9f8 !important;
+}
+
+body.light .cell:nth-child(1){
+    background:rgba(35,155,255,.045) !important;
+}
+
+body.light .cell:nth-child(2){
+    background:rgba(120,90,255,.035) !important;
+}
+
+body.light .cell:nth-child(3){
+    background:rgba(255,170,50,.04) !important;
+}
+
+body.light .cell:nth-child(4){
+    background:rgba(0,200,130,.04) !important;
+}
+
+body.light .cell .small{
+    color:#607995 !important;
+}
+
+body.light .cell h2{
+    color:#123253 !important;
+}
+
+body.light #completed{
+    color:#009f68 !important;
+}
+
+
+/* STAT ICONS */
+
+body.light .stat-links{
+    background:#e4f5ff !important;
+    color:#009ddc !important;
+    box-shadow:none !important;
+}
+
+body.light .stat-trans{
+    background:#f0e9ff !important;
+    color:#9251e8 !important;
+    box-shadow:none !important;
+}
+
+body.light .stat-accounts{
+    background:#fff3df !important;
+    color:#df941e !important;
+    box-shadow:none !important;
+}
+
+body.light .stat-completed{
+    background:#e0fff0 !important;
+    color:#00a96e !important;
+    box-shadow:none !important;
+}
+
+
+/* =========================
+   REVENUE HORIZON
+========================= */
+
+body.light .revenue-card{
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff,
+            #f5f9ff
+        ) !important;
+
+    border:1px solid #c5ddfa !important;
+
+    box-shadow:
+        0 8px 25px rgba(20,80,150,.08) !important;
+}
+
+body.light .revenue-heading{
+    color:#153656 !important;
+}
+
+body.light .revenue-heading b{
+    color:#153656 !important;
+}
+
+body.light .revenue-heading i{
+    color:#087bff !important;
+}
+
+body.light .revenue-heading .small{
+    color:#577492 !important;
+
+    background:#e7f2ff !important;
+
+    border:1px solid #c9e0fb !important;
+}
+
+
+/* =========================
+   RECENT ACTIVITY STREAM
+========================= */
+
+body.light .activity-card{
+    background:#ffffff !important;
+
+    border:1px solid #bcd8f5 !important;
+
+    box-shadow:
+        0 8px 24px rgba(20,80,150,.07) !important;
+}
+
+body.light .activity-header{
+    background:
+        linear-gradient(
+            90deg,
+            #eaf4ff,
+            #ffffff
+        ) !important;
+
+    border-bottom:1px solid #d6e7fa !important;
+}
+
+body.light .activity-header h3{
+    color:#143456 !important;
+}
+
+body.light .activity-header i{
+    color:#087bff !important;
+}
+
+body.light .activity-header a{
+    color:#087bff !important;
+}
+
+
+/* TABLE HEADER */
+
+body.light .activity-columns{
+    background:#f1f7ff !important;
+
+    color:#58738f !important;
+
+    border-bottom:1px solid #dceafa !important;
+}
+
+
+/* TRANSACTION ROWS */
+
+body.light .activity-item{
+    background:#ffffff !important;
+
+    border-bottom:1px solid #e5eef9 !important;
+}
+
+body.light .activity-item:hover{
+    background:#f5faff !important;
+}
+
+body.light .activity-title{
+    color:#163454 !important;
+}
+
+body.light .activity-time{
+    color:#7189a2 !important;
+}
+
+body.light .activity-amount{
+    color:#123253 !important;
+}
+
+
+/* TRANSACTION STATUS */
+
+body.light .activity-right.success{
+    color:#009f68 !important;
+}
+
+body.light .activity-right.pending{
+    color:#d99115 !important;
+}
+
+body.light .activity-right.failed{
+    color:#e8475b !important;
+}
+
+
+/* =========================
+   NOTIFICATIONS
+========================= */
+
+body.light .notification-panel{
+    background:#ffffff !important;
+    border:1px solid #d7e5f6 !important;
+    box-shadow:0 20px 50px rgba(20,70,130,.16) !important;
+}
+
+body.light .notification-header{
+    color:#153454 !important;
+}
+
+body.light .notification-item{
+    color:#183655 !important;
+}
+
+body.light .notification-time{
+    color:#7189a2 !important;
+}
+
+
+/* =========================
+   SYSTEM POPUP
+========================= */
+
+body.light .system-popup{
+    background:#ffffff !important;
+    color:#153454 !important;
+    border:1px solid #d7e5f6 !important;
+}
+
+body.light .system-popup h2{
+    color:#153454 !important;
+}
+
+body.light .system-popup p{
+    color:#607895 !important;
+}
+
+
+/* =========================
+   SIDEBAR
+========================= */
+
+body.light .sidebar{
+    background:
+        linear-gradient(
+            180deg,
+            #ffffff,
+            #f4f8ff
+        ) !important;
+
+    border-right:1px solid #d9e7f8 !important;
+}
+
+body.light .side-header{
+    background:#ffffff !important;
+    color:#102746 !important;
+}
+
+body.light .side-menu a{
+    background:transparent !important;
+    color:#617792 !important;
+}
+
+body.light .side-menu a i{
+    color:#718eae !important;
+}
+
+body.light .side-menu a:hover,
+body.light .side-menu a.active{
+    background:
+        linear-gradient(
+            135deg,
+            #087bff,
+            #0056d6
+        ) !important;
+
+    color:#ffffff !important;
+
+    border-color:#087bff !important;
+}
+
+body.light .side-menu a.active i{
+    color:#ffffff !important;
+}
+
+body.light .sidebar-footer{
+    background:#f5f9ff !important;
+}
+
+body.light .sidebar-footer-card{
+    background:
+        linear-gradient(
+            135deg,
+            #eaf4ff,
+            #f4fbff
+        ) !important;
+
+    border:1px solid #d5e8ff !important;
+}
+
+body.light .sidebar-footer-card strong{
+    color:#12345a !important;
+}
+
+body.light .sidebar-footer-card p{
+    color:#66809d !important;
+}
+
+
+/* =========================
+   WHATSAPP
+========================= */
+
+body.light .float{
+    box-shadow:
+        0 8px 25px rgba(0,180,100,.25) !important;
+}
+
+
+/* =========================
+   LIGHT MODE — REMOVE DARK
+   CARD EFFECT OVERRIDES
+========================= */
+
+body.light .card:hover,
+body.light .greet:hover,
+body.light .revenue-card:hover{
+    box-shadow:
+        0 8px 25px rgba(20,80,150,.08) !important;
+
+    border-color:#bcd8f5 !important;
+}
+
+
+/* =========================
+   MOBILE LIGHT MODE
+========================= */
+
+@media(max-width:600px){
+
+    body.light .container{
+        background:transparent !important;
+    }
+
+    body.light .greet,
+    body.light .bal,
+    body.light .grid.card,
+    body.light .revenue-card,
+    body.light .activity-card{
+        box-shadow:
+            0 5px 18px rgba(20,80,150,.07) !important;
+    }
+
+    body.light .cell{
+        border-color:#dce9f8 !important;
+    }
+
+}
+
+</style>
 </body>  
 </html>
