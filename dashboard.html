@@ -1852,7 +1852,7 @@ body{
             <div class="small">SERVICE BALANCE</div>  
 
             <div class="balance-icon">  
-                <i class="fas fa-bolt"></i>  
+                <i class="fas fa-layer-group"></i>  
             </div>  
         </div>  
 
@@ -1861,7 +1861,7 @@ body{
         </div>  
 
         <span class="badge" id="serviceTopup">  
-            <i class="fas fa-plus"></i>  
+            <i class="fas fa-wallet"></i>  
             &nbsp; Top Up Service  
         </span>  
 
@@ -1882,7 +1882,7 @@ body{
         </div>  
 
         <span class="badge" id="walletTopup">  
-            <i class="fas fa-plus"></i>  
+            <i class="fas fa-wallet"></i>  
             &nbsp; Top Up Wallet  
         </span>  
 
@@ -3710,5 +3710,22 @@ document.getElementById("logoutBtn").onclick=async e=>{
 };  
   
 </script>  
+
+<!-- V6 — REFERENCE ICONS & CLASSY ICON TREATMENT -->
+<style>
+/* Balance card icons: use the reference's stacked layers and wallet symbols */
+.balance-icon{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(0,126,255,.23),rgba(0,54,124,.30));color:#48c8ff;font-size:18px;border:1px solid rgba(49,171,255,.18);box-shadow:0 0 16px rgba(22,135,255,.13),inset 0 1px rgba(255,255,255,.05)!important;}
+.bal:last-child .balance-icon{background:linear-gradient(145deg,rgba(0,211,128,.22),rgba(0,85,55,.25));color:#19e99a;border-color:rgba(0,220,145,.18);box-shadow:0 0 16px rgba(0,214,143,.12),inset 0 1px rgba(255,255,255,.05)!important;}
+.badge i{font-size:14px;margin-right:2px;filter:drop-shadow(0 0 3px rgba(255,255,255,.16));}
+/* Activity icons are more prominent, like the reference screenshot, without enlarging the cards */
+.stat-icon{width:34px;height:34px;border-radius:11px;font-size:15px;box-shadow:0 0 15px currentColor!important;border:1px solid rgba(255,255,255,.045);}
+.stat-links{color:#35d7ff!important;background:linear-gradient(145deg,rgba(0,148,255,.27),rgba(0,75,145,.23))!important;}
+.stat-trans{color:#d174ff!important;background:linear-gradient(145deg,rgba(164,65,255,.27),rgba(80,26,140,.23))!important;}
+.stat-accounts{color:#ffc36c!important;background:linear-gradient(145deg,rgba(255,177,65,.25),rgba(120,74,20,.22))!important;}
+.stat-completed{color:#48f5a5!important;background:linear-gradient(145deg,rgba(0,225,135,.27),rgba(0,102,64,.22))!important;}
+@media(max-width:600px){.stat-icon{width:32px;height:32px;border-radius:10px;font-size:14px;left:9px;top:10px;} .balance-icon{width:34px;height:34px;font-size:15px;border-radius:11px;}}
+@media(max-width:380px){.stat-icon{width:29px;height:29px;font-size:13px;left:7px;top:9px;}}
+</style>
+
 </body>  
 </html>
