@@ -2122,6 +2122,208 @@ body{
         top:14px !important;
     }
 }
+
+/* =========================================================
+   V9 — CLEAN PREMIUM BOSSXPAY STYLE
+   REMOVE MOVING REFLECTIONS, KEEP STATIC NEON GLOW
+========================================================= */
+
+/* REMOVE ALL MOVING REFLECTION EFFECTS */
+.bal::before,
+.card::after,
+.greet::after,
+.btn::after,
+.cell::after,
+.revenue-card::after{
+    display:none !important;
+    animation:none !important;
+    transform:none !important;
+}
+
+/* =========================================================
+   GREETING CARD — CLEAN BLUE GLASS
+========================================================= */
+
+.greet{
+    background:
+        linear-gradient(
+            145deg,
+            #0d2850 0%,
+            #071b38 55%,
+            #07152b 100%
+        ) !important;
+
+    border:1px solid rgba(50,145,255,.48) !important;
+
+    box-shadow:
+        0 0 15px rgba(0,100,255,.10),
+        inset 0 1px rgba(255,255,255,.08) !important;
+}
+
+/* =========================================================
+   SERVICE BALANCE — BLUE
+========================================================= */
+
+.bal:first-child{
+    background:
+        linear-gradient(
+            145deg,
+            #082653,
+            #06172f 70%,
+            #07152b
+        ) !important;
+
+    border:1px solid rgba(50,170,255,.75) !important;
+
+    box-shadow:
+        0 0 0 1px rgba(0,120,255,.15),
+        0 0 18px rgba(0,145,255,.20),
+        inset 0 1px rgba(255,255,255,.08) !important;
+}
+
+/* =========================================================
+   WALLET BALANCE — GREEN
+========================================================= */
+
+.bal:last-child{
+    background:
+        linear-gradient(
+            145deg,
+            #003b2c,
+            #06231c 70%,
+            #061a1a
+        ) !important;
+
+    border:1px solid rgba(0,230,145,.75) !important;
+
+    box-shadow:
+        0 0 0 1px rgba(0,220,135,.15),
+        0 0 18px rgba(0,255,145,.20),
+        inset 0 1px rgba(255,255,255,.08) !important;
+}
+
+/* =========================================================
+   PROCESSING ACTIVITY — CLEAN STATIC CARD
+========================================================= */
+
+.grid.card{
+    background:
+        linear-gradient(
+            145deg,
+            #091d39,
+            #06152b 75%,
+            #07172c
+        ) !important;
+
+    border:1px solid rgba(55,155,255,.72) !important;
+
+    box-shadow:
+        0 0 0 1px rgba(0,110,255,.12),
+        0 0 16px rgba(0,110,255,.12),
+        inset 0 1px rgba(255,255,255,.06) !important;
+}
+
+/* KEEP ACTIVITY ICONS IN ORIGINAL POSITIONS */
+.cell{
+    position:relative !important;
+}
+
+.cell > .stat-icon{
+    position:absolute !important;
+    z-index:3 !important;
+}
+
+/* =========================================================
+   ACTIVITY ICONS — STATIC COLOR GLOW
+========================================================= */
+
+.stat-links{
+    color:#35d7ff !important;
+    box-shadow:0 0 14px rgba(35,195,255,.22) !important;
+}
+
+.stat-trans{
+    color:#d174ff !important;
+    box-shadow:0 0 14px rgba(190,85,255,.22) !important;
+}
+
+.stat-accounts{
+    color:#ffc36c !important;
+    box-shadow:0 0 14px rgba(255,183,79,.20) !important;
+}
+
+.stat-completed{
+    color:#48f5a5 !important;
+    box-shadow:0 0 14px rgba(0,232,141,.22) !important;
+}
+
+/* =========================================================
+   REVENUE HORIZON — STATIC BLUE GLASS
+========================================================= */
+
+.revenue-card{
+    background:
+        linear-gradient(
+            145deg,
+            #091d39,
+            #06152b 75%,
+            #07172c
+        ) !important;
+
+    border:1px solid rgba(55,155,255,.72) !important;
+
+    box-shadow:
+        0 0 0 1px rgba(0,110,255,.12),
+        0 0 16px rgba(0,110,255,.12),
+        inset 0 1px rgba(255,255,255,.06) !important;
+}
+
+/* =========================================================
+   BUTTONS — CLEAN, SHARP, NO REFLECTION
+========================================================= */
+
+.actions .primary{
+    background:
+        linear-gradient(
+            115deg,
+            #078bff,
+            #244bff
+        ) !important;
+
+    border:1px solid rgba(80,191,255,.72) !important;
+
+    box-shadow:
+        0 0 15px rgba(0,110,255,.18),
+        inset 0 1px rgba(255,255,255,.10) !important;
+}
+
+.actions .secondary{
+    background:
+        linear-gradient(
+            145deg,
+            #10294a,
+            #07182d
+        ) !important;
+
+    border:1px solid rgba(83,158,255,.68) !important;
+
+    box-shadow:
+        0 0 12px rgba(35,112,255,.10),
+        inset 0 1px rgba(255,255,255,.06) !important;
+}
+
+/* NO HOVER MOVEMENT ON MOBILE */
+@media(max-width:600px){
+
+    .bal:hover,
+    .card:hover,
+    .greet:hover,
+    .revenue-card:hover,
+    .btn:hover{
+        transform:none !important;
+    }
+
+}
    
 </style> 
 </head> 
