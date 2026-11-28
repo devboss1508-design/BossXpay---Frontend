@@ -1439,6 +1439,104 @@ body.light .dot{
     }
 
 }
+
+/* =========================================================
+   BOSSPAY SCREEN-FIT PREMIUM MOBILE REDESIGN
+   Overrides visual CSS only; existing HTML/JS functionality retained.
+========================================================= */
+:root{
+  --bg:#020b19;
+  --bg-soft:#061329;
+  --surface:#071a35;
+  --surface-2:#0a2041;
+  --surface-3:#102b50;
+  --border:rgba(69,145,255,.22);
+  --blue:#087bff;
+  --blue2:#20c8ff;
+  --green:#00d879;
+  --text:#f5f9ff;
+  --muted:#a4b8d4;
+  --radius:17px;
+}
+body{
+ background:radial-gradient(circle at 10% 0%,rgba(0,113,255,.12),transparent 32%),
+           radial-gradient(circle at 100% 22%,rgba(0,216,120,.055),transparent 30%),#020b19;
+}
+.container{max-width:1500px;padding:18px 20px 28px;}
+.top{margin-bottom:14px;gap:10px;}
+.logo{font-size:clamp(19px,4.5vw,26px);letter-spacing:-.7px;}
+.icon,.avatar{width:45px;height:45px;min-width:45px;border-radius:15px;}
+.right{gap:8px;}
+.greet{min-height:0;padding:17px 18px;border-radius:19px;margin-bottom:15px;}
+.greet h2{font-size:clamp(20px,5vw,26px);line-height:1.18;margin-bottom:5px;}
+.greet .small{font-size:14px;}
+.balances{gap:12px;margin-bottom:13px;}
+.bal{padding:15px 13px;border-radius:18px;min-width:0;}
+.balance-heading{align-items:center;gap:6px;}
+.balance-heading .small{font-size:12px;letter-spacing:.1px;}
+.balance-icon{width:38px;height:38px;}
+.amount{font-size:clamp(18px,4.7vw,25px);line-height:1.15;margin:7px 0 11px;white-space:nowrap;}
+.badge{display:flex;align-items:center;justify-content:center;min-height:40px;padding:9px 10px;border-radius:999px;font-size:12px;white-space:nowrap;}
+.actions{gap:10px;margin-bottom:14px;}
+.btn{min-height:55px;padding:10px 9px;border-radius:16px;font-size:13px;gap:7px;}
+.section-label{font-size:15px;letter-spacing:0;margin:8px 0 9px;color:#eef6ff;}
+.grid.card{border-radius:18px;overflow:hidden;}
+.cell{padding:13px 14px;min-width:0;}
+.cell .small{font-size:12px;line-height:1.25;}
+.cell h2{font-size:clamp(20px,5vw,26px);line-height:1.12;margin-top:4px;}
+.revenue-card{padding:15px 14px;border-radius:19px;margin-top:14px;}
+.revenue-heading{gap:8px;align-items:center;}
+.revenue-heading b{font-size:15px;letter-spacing:0;}
+.revenue-heading .small{font-size:11px;padding:6px 8px;border-radius:10px;white-space:nowrap;}
+.chart{height:205px;margin-top:10px;}
+.float{right:14px;bottom:14px;width:50px;height:50px;}
+
+@media(max-width:600px){
+ .container{padding:12px 12px 24px;}
+ .top{margin-bottom:12px;}
+ .icon,.avatar{width:40px;height:40px;min-width:40px;border-radius:13px;}
+ .menu-btn{width:42px;height:42px;min-width:42px;}
+ .logo{font-size:20px;}
+ .right{gap:5px;}
+ .greet{padding:15px 16px;margin-bottom:12px;}
+ .balances{gap:9px;margin-bottom:10px;}
+ .bal{padding:13px 10px;border-radius:17px;}
+ .balance-icon{width:34px;height:34px;}
+ .balance-heading .small{font-size:10.5px;}
+ .amount{font-size:clamp(17px,4.6vw,22px);margin:6px 0 9px;}
+ .badge{min-height:36px;font-size:11px;padding:7px 6px;}
+ .actions{gap:8px;margin-bottom:12px;}
+ .btn{min-height:50px;font-size:12px;border-radius:14px;padding:8px 6px;}
+ .section-label{font-size:14px;margin:7px 0 8px;}
+ .cell{padding:12px 10px;}
+ .cell .small{font-size:10.5px;}
+ .cell h2{font-size:21px;}
+ .revenue-card{padding:12px;margin-top:12px;}
+ .revenue-heading b{font-size:14px;}
+ .revenue-heading .small{font-size:10px;padding:5px 6px;}
+ .chart{height:185px;margin-top:8px;}
+ .float{width:48px;height:48px;right:12px;bottom:12px;}
+}
+@media(max-width:380px){
+ .container{padding-left:9px;padding-right:9px;}
+ .logo{font-size:18px;}
+ .right{gap:4px;}
+ .icon,.avatar{width:36px;height:36px;min-width:36px;}
+ .bal{padding:11px 8px;}
+ .amount{font-size:16px;}
+ .badge{font-size:10px;}
+ .btn{font-size:11px;min-height:47px;}
+ .cell{padding:10px 8px;}
+ .cell h2{font-size:19px;}
+ .chart{height:170px;}
+}
+@media(min-width:851px){
+ .container{padding:22px 26px 35px;}
+ .greet{min-height:100px;padding:20px 23px;}
+ .bal{padding:19px;}
+ .btn{min-height:58px;}
+ .chart{height:250px;}
+}
 </style> 
 </head> 
    <body>  <div class="overlay" id="overlay"></div>  <!-- SYSTEM WARNING POPUP -->  <div id="systemPopup" class="system-popup-overlay">  
