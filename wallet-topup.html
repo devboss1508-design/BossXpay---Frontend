@@ -1213,34 +1213,247 @@ input:focus-visible{
     outline:2px solid #20c8ff;
     outline-offset:3px;
 }
+
+/* =========================================
+   BOSSXPAY COMPACT PREMIUM REDESIGN
+========================================= */
+
+.container{
+    max-width:520px;
+    padding:12px 12px 25px;
+}
+
+/* Top banner replaces the header */
+.container::before{
+    content:"";
+    display:none;
+}
+
+.card{
+    padding:17px;
+    border-radius:19px;
+    margin-bottom:12px;
+}
+
+.balance{
+    font-size:29px;
+}
+
+.balanceTitle{
+    font-size:13px;
+    margin-bottom:7px;
+}
+
+.balance small{
+    font-size:16px;
+}
+
+label{
+    margin-top:13px;
+    margin-bottom:6px;
+    font-size:13px;
+}
+
+input{
+    padding:12px;
+    border-radius:12px;
+    font-size:14px;
+}
+
+.summary{
+    margin-top:13px;
+    padding:12px;
+    border-radius:13px;
+}
+
+.summary strong{
+    font-size:17px;
+}
+
+#topupBtn{
+    margin-top:15px;
+    padding:14px;
+    border-radius:13px;
+    font-size:15px;
+}
+
+.note{
+    margin-top:12px;
+    font-size:12px;
+}
+
+@media(max-width:480px){
+
+    .container{
+        padding:10px 11px 22px;
+    }
+
+    .card{
+        padding:15px;
+        border-radius:17px;
+        margin-bottom:11px;
+    }
+
+    .balance{
+        font-size:27px;
+    }
+
+    .balance small{
+        font-size:15px;
+    }
+
+    label{
+        margin-top:12px;
+    }
+
+    input{
+        padding:12px;
+    }
+
+    .summary{
+        padding:11px;
+    }
+
+    #topupBtn{
+        padding:14px;
+    }
+
+ }
+
+/* =========================================
+   CENTERED PREMIUM PAYMENT POPUP
+========================================= */
+
+.popup{
+    position:fixed;
+    top:50%;
+    left:50%;
+    bottom:auto;
+    transform:translate(-50%,-50%);
+
+    width:calc(100% - 36px);
+    max-width:340px;
+
+    padding:24px 20px;
+    border-radius:22px;
+
+    text-align:center;
+
+    display:none;
+    z-index:10000;
+
+    background:linear-gradient(
+        145deg,
+        #0c2040,
+        #07152c
+    );
+
+    border:1px solid rgba(65,140,255,.28);
+
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.55),
+        0 0 35px rgba(0,100,255,.10);
+
+    animation:centerPopup .25s ease;
+}
+
+/* Background overlay */
+
+.popup::before{
+    content:"";
+    position:fixed;
+    inset:-100vh -100vw;
+
+    background:rgba(0,0,0,.58);
+    backdrop-filter:blur(7px);
+    -webkit-backdrop-filter:blur(7px);
+
+    z-index:-1;
+}
+
+/* Popup animation */
+
+@keyframes centerPopup{
+
+    from{
+        opacity:0;
+        transform:translate(-50%,-46%) scale(.92);
+    }
+
+    to{
+        opacity:1;
+        transform:translate(-50%,-50%) scale(1);
+    }
+
+}
+
+/* Popup title */
+
+.popupTitle{
+    font-size:19px;
+    font-weight:800;
+    margin-bottom:12px;
+    color:#28baff;
+}
+
+/* Message */
+
+#popupMessage{
+    font-size:14px;
+    line-height:1.7;
+    color:#c0d2eb;
+    word-wrap:break-word;
+}
+
+/* OK button */
+
+.popup button{
+    margin-top:22px;
+    width:100%;
+    padding:14px;
+
+    border:none;
+    border-radius:14px;
+
+    background:linear-gradient(
+        100deg,
+        #087bff,
+        #6500ff
+    );
+
+    color:#fff;
+    font-size:15px;
+    font-weight:800;
+
+    box-shadow:0 6px 20px rgba(0,85,255,.22);
+}
+
+/* Light mode popup */
+
+body.light .popup{
+    background:linear-gradient(
+        145deg,
+        #ffffff,
+        #f3f8ff
+    );
+
+    border:1px solid #d7e6f5;
+
+    box-shadow:
+        0 25px 70px rgba(20,70,130,.25);
+}
+
+body.light .popupTitle{
+    color:#087bff;
+}
+
+body.light #popupMessage{
+    color:#526d88;
+}
 </style>
 </head>
 
 <body>
-
-<!-- =====================================
-     BRAND HEADER
-===================================== -->
-
-<header class="main-header">
-
-    <a href="dashboard.html" class="menu-btn" aria-label="Back to dashboard">
-        &#9776;
-    </a>
-
-    <div class="brand">
-        <span class="brand-bolt">ϟ</span>
-        <div class="brand-name">Boss<span>Xpay</span></div>
-    </div>
-
-    <div class="profile-btn" aria-label="Profile">
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
-            <path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4.2 0-7.5 2.1-7.5 4.8V21h15v-2.2c0-2.7-3.3-4.8-7.5-4.8Z"/>
-        </svg>
-        <span class="online-dot"></span>
-    </div>
-
-</header>
 
 <main class="container">
 
