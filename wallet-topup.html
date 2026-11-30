@@ -1,9 +1,14 @@
-<!DOCTYPE html>  <html lang="en">  
-<head>  
-<meta charset="UTF-8">  
-<meta name="viewport" content="width=device-width, initial-scale=1.0">  
-<title>Top Up Wallet | BossXpay</title>  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"> 
-  <style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#020b19">
+<title>Top Up Wallet | BossXpay</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
 *{
     margin:0;
     padding:0;
@@ -12,7 +17,7 @@
 }
 
 :root{
-    --bg:#020b19;
+    --bg:#020817;
     --surface:#071a35;
     --surface2:#0b2042;
     --surface3:#102b50;
@@ -23,194 +28,508 @@
     --cyan:#20c8ff;
     --green:#00d879;
     --purple:#7b00ff;
+    --shadow:0 12px 35px rgba(0,0,0,.28);
+}
+
+html{
+    scroll-behavior:smooth;
 }
 
 body{
     min-height:100vh;
+    overflow-x:hidden;
     background:
         radial-gradient(circle at 5% 0%,rgba(0,105,255,.15),transparent 32%),
         radial-gradient(circle at 100% 100%,rgba(112,0,255,.13),transparent 35%),
         var(--bg);
     color:var(--text);
     transition:background .3s,color .3s;
-    overflow-x:hidden;
 }
 
-/* HEADER */
+/* =====================================
+   TOP BRAND HEADER
+===================================== */
 
-.header{
-    height:64px;
+.main-header{
+    height:72px;
+    width:100%;
+    padding:0 22px;
     display:flex;
     align-items:center;
-    padding:0 20px;
-    background:linear-gradient(110deg,#06132b,#071a39,#11134a);
-    border-bottom:1px solid rgba(42,128,255,.2);
-    color:#fff;
-    font-size:20px;
-    font-weight:700;
+    justify-content:space-between;
+    background:linear-gradient(100deg,#050d20,#06152e,#090d2c);
+    border-bottom:1px solid rgba(40,120,255,.18);
+    position:relative;
 }
 
-.header a{
-    width:42px;
-    height:42px;
+.menu-btn{
+    width:48px;
+    height:48px;
     display:flex;
     align-items:center;
     justify-content:center;
-    border-radius:13px;
-    background:linear-gradient(145deg,#102d5a,#071936);
-    border:1px solid rgba(65,145,255,.25);
+    border-radius:15px;
+    border:1px solid rgba(60,130,255,.15);
+    background:linear-gradient(145deg,#102650,#07152e);
     color:#fff;
+    font-size:25px;
+    cursor:pointer;
     text-decoration:none;
-    font-size:22px;
-    margin-right:15px;
 }
 
-/* MAIN CONTAINER */
+.brand{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    white-space:nowrap;
+}
+
+.brand-bolt{
+    font-size:43px;
+    line-height:1;
+    color:#1687ff;
+    filter:drop-shadow(0 0 12px rgba(0,115,255,.35));
+}
+
+.brand-name{
+    font-size:25px;
+    font-weight:800;
+    letter-spacing:-1px;
+    color:#f5f9ff;
+}
+
+.brand-name span{
+    color:#1687ff;
+}
+
+.profile-btn{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    border:1px solid rgba(20,130,255,.65);
+    background:linear-gradient(145deg,#10244a,#07152b);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    color:#fff;
+}
+
+.online-dot{
+    width:13px;
+    height:13px;
+    border-radius:50%;
+    background:#00d879;
+    border:2px solid #061329;
+    position:absolute;
+    right:1px;
+    bottom:1px;
+}
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
 
 .container{
     width:100%;
-    max-width:600px;
+    max-width:1050px;
     margin:0 auto;
-    padding:18px 15px 35px;
+    padding:20px 22px 45px;
 }
 
-/* CARDS */
+/* =====================================
+   PAGE TITLE BANNER
+===================================== */
 
-.card{
+.page-banner{
     position:relative;
     overflow:hidden;
-    background:linear-gradient(145deg,rgba(8,28,62,.98),rgba(5,16,39,.98));
-    border:1px solid rgba(55,135,255,.25);
-    border-radius:23px;
-    padding:21px;
-    margin-bottom:17px;
-    box-shadow:
-        0 8px 25px rgba(0,0,0,.24),
-        inset 0 1px 0 rgba(255,255,255,.035);
-}
-
-/* BALANCE CARD */
-
-.balanceTitle{
-    font-size:15px;
-    font-weight:600;
-    color:#a9c2e6;
-    margin-bottom:10px;
-}
-
-.balance{
-    font-size:35px;
-    font-weight:800;
-    letter-spacing:-1px;
-    color:#fff;
     display:flex;
-    align-items:baseline;
-    gap:7px;
-    flex-wrap:wrap;
+    align-items:center;
+    gap:18px;
+    min-height:104px;
+    padding:20px 25px;
+    margin-bottom:28px;
+    border-radius:24px;
+    background:
+        linear-gradient(110deg,#063fd2 0%,#071d8d 45%,#12094e 100%);
+    border:1px solid rgba(60,125,255,.35);
+    box-shadow:0 10px 30px rgba(0,55,255,.18);
 }
 
-.balance small{
-    font-size:19px;
-    color:var(--cyan);
-    font-weight:700;
-}
-
-/* Balance decorative glow */
-
-.card:first-child::after{
+.page-banner::before{
     content:"";
     position:absolute;
-    width:160px;
-    height:160px;
-    right:-45px;
-    bottom:-75px;
-    background:radial-gradient(circle,rgba(0,110,255,.28),transparent 70%);
+    width:350px;
+    height:200px;
+    right:-90px;
+    top:-90px;
+    background:linear-gradient(135deg,transparent,rgba(50,100,255,.22),rgba(110,0,255,.24));
+    transform:rotate(-25deg);
+    border-radius:50%;
+}
+
+.page-banner::after{
+    content:"";
+    position:absolute;
+    width:180px;
+    height:200px;
+    right:45px;
+    bottom:-150px;
+    background:rgba(30,90,255,.35);
+    transform:rotate(45deg);
+}
+
+.back-btn{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    text-decoration:none;
+    font-size:29px;
+    flex-shrink:0;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.17);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+    z-index:2;
+}
+
+.page-title{
+    font-size:28px;
+    font-weight:800;
+    letter-spacing:-.6px;
+    z-index:2;
+}
+
+/* =====================================
+   WALLET BALANCE CARD
+===================================== */
+
+.balance-card{
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:30px;
+    margin-bottom:28px;
+    min-height:195px;
+    border-radius:27px;
+    background:
+        linear-gradient(145deg,rgba(8,28,65,.98),rgba(4,15,39,.98));
+    border:1px solid rgba(30,125,255,.45);
+    box-shadow:
+        0 0 22px rgba(0,105,255,.18),
+        0 12px 35px rgba(0,0,0,.28),
+        inset 0 1px 0 rgba(255,255,255,.04);
+}
+
+.balance-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    border:1px solid rgba(20,170,255,.2);
     pointer-events:none;
 }
 
-/* FORM LABELS */
-
-label{
-    display:block;
-    margin-top:17px;
-    margin-bottom:8px;
-    font-size:14px;
-    font-weight:700;
-    color:#c4d8f5;
+.balance-card::after{
+    content:"";
+    position:absolute;
+    width:320px;
+    height:250px;
+    right:-100px;
+    bottom:-150px;
+    background:radial-gradient(circle,rgba(0,110,255,.3),transparent 70%);
+    pointer-events:none;
 }
 
-/* INPUTS */
+.balance-left{
+    display:flex;
+    align-items:center;
+    gap:24px;
+    z-index:2;
+    min-width:0;
+}
 
-input{
+.wallet-icon-box{
+    width:110px;
+    height:110px;
+    border-radius:26px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(145deg,#087bff,#1233d9,#3700b8);
+    border:1px solid rgba(100,180,255,.3);
+    box-shadow:
+        0 8px 25px rgba(0,85,255,.3),
+        inset 0 1px 0 rgba(255,255,255,.18);
+}
+
+.wallet-icon-box svg{
+    width:58px;
+    height:58px;
+    color:white;
+}
+
+.balance-info{
+    min-width:0;
+}
+
+.balanceTitle{
+    font-size:17px;
+    font-weight:700;
+    color:#a9c2e6;
+    margin-bottom:12px;
+}
+
+.balance{
+    display:flex;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:7px;
+    font-size:clamp(28px,5vw,48px);
+    font-weight:800;
+    letter-spacing:-1.7px;
+    color:#fff;
+    line-height:1.15;
+}
+
+.balance small{
+    font-size:clamp(22px,3vw,36px);
+    font-weight:800;
+    color:#20aaff;
+}
+
+.balance-decoration{
+    width:180px;
+    min-width:120px;
+    padding-left:20px;
+    border-left:1px solid rgba(60,135,255,.28);
+    z-index:2;
+}
+
+.balance-decoration svg{
     width:100%;
-    padding:14px 15px;
-    background:#06142e;
+    height:auto;
+    display:block;
+}
+
+/* =====================================
+   TOP-UP FORM CARD
+===================================== */
+
+.form-card{
+    position:relative;
+    overflow:hidden;
+    padding:30px;
+    border-radius:27px;
+    background:
+        linear-gradient(145deg,rgba(8,25,58,.98),rgba(4,13,34,.98));
+    border:1px solid rgba(60,130,255,.3);
+    box-shadow:
+        0 0 20px rgba(0,85,255,.12),
+        0 15px 35px rgba(0,0,0,.25);
+}
+
+.form-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:1px;
+    background:linear-gradient(90deg,transparent,rgba(40,160,255,.7),transparent);
+}
+
+/* =====================================
+   FORM LABELS
+===================================== */
+
+.field{
+    margin-bottom:25px;
+}
+
+.field-label{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:12px;
+    font-size:17px;
+    font-weight:700;
+    color:#eaf4ff;
+}
+
+.label-icon{
+    width:35px;
+    height:35px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#1687ff;
+    background:rgba(0,105,255,.13);
+    flex-shrink:0;
+}
+
+.label-icon svg{
+    width:22px;
+    height:22px;
+}
+
+/* =====================================
+   INPUTS
+===================================== */
+
+.input-wrap{
+    position:relative;
+    display:flex;
+    align-items:center;
+}
+
+.input-prefix{
+    position:absolute;
+    left:17px;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:linear-gradient(145deg,#087bff,#1745dc);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-size:12px;
+    font-weight:800;
+    z-index:2;
+}
+
+.input-wrap input{
+    width:100%;
+    height:68px;
+    padding:15px 20px 15px 64px;
+    border-radius:18px;
+    border:1px solid rgba(90,145,230,.35);
+    background:rgba(3,14,36,.7);
     color:#f5f9ff;
-    border:1px solid rgba(88,145,230,.3);
-    border-radius:15px;
-    font-size:15px;
+    font-size:17px;
     outline:none;
     transition:.25s;
+    box-shadow:inset 0 1px 4px rgba(0,0,0,.15);
 }
 
-input::placeholder{
-    color:#7f98bc;
+.input-wrap input::placeholder{
+    color:#8198b8;
 }
 
-input:focus{
+.input-wrap input:focus{
     border-color:#1598ff;
-    box-shadow:0 0 0 3px rgba(21,152,255,.14);
+    box-shadow:
+        0 0 0 3px rgba(21,152,255,.13),
+        0 0 18px rgba(0,110,255,.1);
 }
 
-/* RECEIVE SUMMARY */
+/* =====================================
+   RECEIVE SUMMARY
+===================================== */
 
 .summary{
-    margin-top:17px;
-    padding:15px 16px;
-    background:linear-gradient(110deg,rgba(0,120,160,.16),rgba(0,200,130,.13));
-    border:1px solid rgba(0,210,170,.25);
-    border-radius:16px;
     display:flex;
-    justify-content:space-between;
     align-items:center;
-    gap:10px;
+    justify-content:space-between;
+    gap:15px;
+    min-height:95px;
+    padding:20px 24px;
+    margin-top:5px;
+    border-radius:20px;
+    background:linear-gradient(100deg,rgba(0,100,140,.17),rgba(0,180,110,.15));
+    border:1px solid rgba(0,205,160,.32);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
 }
 
-.summary span:first-child{
-    color:#c0d4ee;
-    font-size:14px;
+.summary-left{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.summary-icon{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:linear-gradient(145deg,#00e17a,#00a96c);
+    color:#052c20;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    box-shadow:0 5px 15px rgba(0,210,120,.15);
+}
+
+.summary-icon svg{
+    width:25px;
+    height:25px;
+}
+
+.summary-label{
+    color:#d6e8f9;
+    font-size:17px;
     font-weight:600;
 }
 
 .summary strong{
-    font-size:20px;
+    color:#00d879;
+    font-size:30px;
     font-weight:800;
-    color:var(--green);
     white-space:nowrap;
+    letter-spacing:-.5px;
 }
 
-/* TOP UP BUTTON */
+/* =====================================
+   TOP-UP BUTTON
+===================================== */
 
 #topupBtn{
     width:100%;
-    margin-top:20px;
-    padding:16px;
+    min-height:88px;
+    margin-top:27px;
     border:none;
-    border-radius:16px;
-    background:linear-gradient(100deg,#087bff 0%,#2455ff 48%,#7900ff 100%);
+    border-radius:24px;
+    background:linear-gradient(105deg,#087bff 0%,#1554ff 45%,#7800ff 100%);
     color:#fff;
-    font-size:16px;
+    font-size:22px;
     font-weight:800;
     cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:15px;
     box-shadow:
-        0 7px 20px rgba(0,85,255,.22),
-        inset 0 1px 0 rgba(255,255,255,.2);
+        0 8px 24px rgba(0,70,255,.24),
+        inset 0 1px 0 rgba(255,255,255,.22);
     transition:.25s;
+}
+
+#topupBtn svg{
+    width:28px;
+    height:28px;
 }
 
 #topupBtn:hover{
     transform:translateY(-2px);
     filter:brightness(1.08);
+    box-shadow:0 12px 30px rgba(0,75,255,.32);
+}
+
+#topupBtn:active{
+    transform:scale(.99);
 }
 
 #topupBtn:disabled{
@@ -219,21 +538,58 @@ input:focus{
     transform:none;
 }
 
-/* SECURITY NOTE */
+/* =====================================
+   SECURITY FOOTER
+===================================== */
 
-.note{
-    margin-top:16px;
+.security-footer{
+    margin-top:27px;
     display:flex;
     align-items:center;
     justify-content:center;
-    gap:8px;
-    font-size:13px;
+    gap:16px;
+    color:#a8bedb;
+    font-size:15px;
     font-weight:600;
-    color:#9db5d5;
-    text-align:center;
 }
 
-/* LOADER */
+.security-line{
+    height:1px;
+    flex:1;
+    max-width:180px;
+    background:linear-gradient(90deg,transparent,rgba(90,130,220,.3));
+}
+
+.security-line:last-child{
+    background:linear-gradient(90deg,rgba(90,130,220,.3),transparent);
+}
+
+.security-content{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    white-space:nowrap;
+}
+
+.security-icon{
+    width:35px;
+    height:35px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(0,100,255,.14);
+    color:#4ba5ff;
+}
+
+.security-icon svg{
+    width:21px;
+    height:21px;
+}
+
+/* =====================================
+   LOADER
+===================================== */
 
 .loader{
     position:fixed;
@@ -249,13 +605,13 @@ input:focus{
 }
 
 .spinner{
-    width:52px;
-    height:52px;
+    width:55px;
+    height:55px;
     border:5px solid rgba(0,125,255,.18);
     border-top:5px solid #20c8ff;
     border-radius:50%;
     animation:spin 1s linear infinite;
-    margin-bottom:17px;
+    margin-bottom:18px;
 }
 
 @keyframes spin{
@@ -267,21 +623,23 @@ input:focus{
     font-weight:700;
 }
 
-/* POPUP */
+/* =====================================
+   POPUP
+===================================== */
 
 .popup{
     position:fixed;
     left:50%;
-    bottom:22px;
+    bottom:25px;
     transform:translateX(-50%);
     background:linear-gradient(145deg,#0c2040,#07152c);
     color:#fff;
     width:90%;
-    max-width:370px;
-    padding:20px;
-    border-radius:19px;
-    border:1px solid rgba(65,140,255,.25);
-    box-shadow:0 15px 45px rgba(0,0,0,.4);
+    max-width:380px;
+    padding:22px;
+    border-radius:20px;
+    border:1px solid rgba(65,140,255,.3);
+    box-shadow:0 15px 45px rgba(0,0,0,.45);
     display:none;
     z-index:10000;
     animation:popup .25s ease;
@@ -299,7 +657,7 @@ input:focus{
 }
 
 .popupTitle{
-    font-size:18px;
+    font-size:19px;
     font-weight:800;
     margin-bottom:10px;
     color:#28baff;
@@ -307,16 +665,16 @@ input:focus{
 
 #popupMessage{
     font-size:14px;
-    line-height:1.6;
+    line-height:1.65;
     color:#c0d2eb;
 }
 
 .popup button{
     width:100%;
-    margin-top:17px;
-    padding:13px;
+    margin-top:18px;
+    padding:14px;
     border:none;
-    border-radius:12px;
+    border-radius:13px;
     background:linear-gradient(100deg,#087bff,#6500ff);
     color:#fff;
     font-size:15px;
@@ -327,18 +685,18 @@ input:focus{
 /* CONFIRMATION DETAILS */
 
 .popup-details{
-    margin:16px 0;
-    padding:15px;
+    margin:18px 0;
+    padding:16px;
     background:#06142b;
     border:1px solid rgba(70,145,255,.22);
-    border-radius:14px;
+    border-radius:15px;
 }
 
 .popup-details p{
     display:flex;
     justify-content:space-between;
     gap:10px;
-    padding:10px 0;
+    padding:11px 0;
     font-size:14px;
     color:#fff;
 }
@@ -368,11 +726,13 @@ input:focus{
     color:#fff;
 }
 
-/* LIGHT MODE */
+/* =====================================
+   LIGHT MODE
+===================================== */
 
 body.light{
     --bg:#eaf3ff;
-    --surface:#ffffff;
+    --surface:#fff;
     --surface2:#f5f9ff;
     --surface3:#e6f1ff;
     --border:rgba(30,100,200,.14);
@@ -386,33 +746,43 @@ body.light{
     color:#173453;
 }
 
-/* Light header */
-
-body.light .header{
+body.light .main-header{
     background:linear-gradient(100deg,#f5faff,#e8f2ff);
-    color:#153b65;
     border-bottom:1px solid #d5e5f7;
     box-shadow:0 3px 12px rgba(30,80,140,.06);
 }
 
-body.light .header a{
+body.light .menu-btn{
     background:linear-gradient(145deg,#fff,#e7f1ff);
-    border:1px solid #d4e4f5;
+    border-color:#d4e4f5;
     color:#174d80;
-    box-shadow:0 3px 10px rgba(30,90,150,.08);
 }
 
-/* Light cards */
+body.light .brand-name{
+    color:#173453;
+}
 
-body.light .card{
-    background:linear-gradient(145deg,#ffffff,#f4f9ff);
-    border:1px solid #d6e6f7;
+body.light .profile-btn{
+    background:linear-gradient(145deg,#fff,#e7f1ff);
+    color:#174d80;
+}
+
+body.light .online-dot{
+    border-color:#e8f2ff;
+}
+
+body.light .page-banner{
+    background:linear-gradient(110deg,#0755e8,#1543cb,#3920a0);
+    box-shadow:0 10px 28px rgba(20,80,200,.16);
+}
+
+body.light .balance-card{
+    background:linear-gradient(145deg,#fff,#f1f7ff);
+    border-color:#c6ddfa;
     box-shadow:
-        0 8px 25px rgba(45,95,150,.07),
-        inset 0 1px 0 #fff;
+        0 8px 25px rgba(45,95,150,.09),
+        0 0 14px rgba(30,120,255,.05);
 }
-
-/* Light balance */
 
 body.light .balanceTitle{
     color:#526f8d;
@@ -426,38 +796,50 @@ body.light .balance small{
     color:#087bff;
 }
 
-/* Light labels */
-
-body.light label{
-    color:#385a7b;
+body.light .form-card{
+    background:linear-gradient(145deg,#fff,#f4f9ff);
+    border-color:#d1e4f8;
+    box-shadow:
+        0 8px 25px rgba(45,95,150,.08),
+        inset 0 1px 0 #fff;
 }
 
-/* Light inputs */
+body.light .field-label{
+    color:#294d70;
+}
 
-body.light input{
+body.light .label-icon{
+    background:#e7f2ff;
+    color:#087bff;
+}
+
+body.light .input-prefix{
+    background:linear-gradient(145deg,#087bff,#1745dc);
+    color:#fff;
+}
+
+body.light .input-wrap input{
     background:#f8fbff;
     color:#173453;
-    border:1px solid #d4e2f2;
+    border-color:#d4e2f2;
     box-shadow:inset 0 1px 3px rgba(30,80,130,.03);
 }
 
-body.light input::placeholder{
+body.light .input-wrap input::placeholder{
     color:#91a6bd;
 }
 
-body.light input:focus{
+body.light .input-wrap input:focus{
     border-color:#2585ff;
     box-shadow:0 0 0 3px rgba(37,133,255,.12);
 }
 
-/* Light summary */
-
 body.light .summary{
     background:linear-gradient(110deg,#e6f5ff,#e9fff7);
-    border:1px solid #c5e8e6;
+    border-color:#c5e8e6;
 }
 
-body.light .summary span:first-child{
+body.light .summary-label{
     color:#58748f;
 }
 
@@ -465,18 +847,27 @@ body.light .summary strong{
     color:#00a978;
 }
 
-/* Light note */
-
-body.light .note{
+body.light .security-footer{
     color:#647d99;
 }
 
-/* Light popup */
+body.light .security-icon{
+    background:#e7f2ff;
+    color:#087bff;
+}
+
+body.light .security-line{
+    background:linear-gradient(90deg,transparent,rgba(30,100,200,.18));
+}
+
+body.light .security-line:last-child{
+    background:linear-gradient(90deg,rgba(30,100,200,.18),transparent);
+}
 
 body.light .popup{
-    background:linear-gradient(145deg,#ffffff,#f3f8ff);
+    background:linear-gradient(145deg,#fff,#f3f8ff);
     color:#173453;
-    border:1px solid #d7e6f5;
+    border-color:#d7e6f5;
     box-shadow:0 15px 40px rgba(30,80,130,.18);
 }
 
@@ -498,843 +889,1183 @@ body.light .popup-details p{
     border-color:#e0eaf5;
 }
 
-/* Light loader */
-
 body.light .loader{
     background:rgba(240,247,255,.94);
     color:#173453;
 }
 
-/* DARK MODE */
+/* =====================================
+   MOBILE
+===================================== */
 
-body.dark{
-    background:
-        radial-gradient(circle at 5% 0%,rgba(0,105,255,.15),transparent 32%),
-        radial-gradient(circle at 100% 100%,rgba(112,0,255,.13),transparent 35%),
-        #020b19;
-    color:#f5f9ff;
-}
+@media(max-width:600px){
 
-body.dark .card{
-    background:linear-gradient(145deg,rgba(8,28,62,.98),rgba(5,16,39,.98));
-    color:#f5f9ff;
-}
-
-body.dark .balance{
-    color:#fff;
-}
-
-body.dark .balanceTitle{
-    color:#a9c2e6;
-}
-
-body.dark label{
-    color:#c4d8f5;
-}
-
-body.dark input{
-    background:#06142e;
-    border-color:rgba(88,145,230,.3);
-    color:#f5f9ff;
-}
-
-body.dark input::placeholder{
-    color:#7f98bc;
-}
-
-body.dark .summary{
-    background:linear-gradient(110deg,rgba(0,120,160,.16),rgba(0,200,130,.13));
-    border-color:rgba(0,210,170,.25);
-}
-
-body.dark .summary span:first-child{
-    color:#c0d4ee;
-}
-
-body.dark .summary strong{
-    color:#00d879;
-}
-
-body.dark .note{
-    color:#9db5d5;
-}
-
-body.dark .popup{
-    background:linear-gradient(145deg,#0c2040,#07152c);
-    color:#fff;
-}
-
-body.dark #popupMessage{
-    color:#c0d2eb;
-}
-
-body.dark .popup-details{
-    background:#06142b;
-    border-color:rgba(70,145,255,.22);
-}
-
-body.dark .popup-details p{
-    color:#fff;
-    border-color:rgba(100,150,220,.15);
-}
-
-/* MOBILE COMPACT */
-
-@media(max-width:480px){
-
-    .header{
-        height:58px;
-        padding:0 15px;
-        font-size:18px;
+    .main-header{
+        height:62px;
+        padding:0 14px;
     }
 
-    .header a{
-        width:38px;
-        height:38px;
-        font-size:20px;
-        margin-right:12px;
+    .menu-btn,
+    .profile-btn{
+        width:42px;
+        height:42px;
+    }
+
+    .brand-bolt{
+        font-size:34px;
+    }
+
+    .brand-name{
+        font-size:21px;
     }
 
     .container{
-        padding:15px 12px 28px;
+        padding:14px 12px 30px;
     }
 
-    .card{
-        padding:18px;
+    .page-banner{
+        min-height:80px;
+        padding:14px 17px;
+        gap:12px;
+        margin-bottom:19px;
         border-radius:20px;
-        margin-bottom:14px;
+    }
+
+    .back-btn{
+        width:44px;
+        height:44px;
+        font-size:25px;
+    }
+
+    .page-title{
+        font-size:22px;
+    }
+
+    .balance-card{
+        min-height:145px;
+        padding:20px;
+        gap:10px;
+        margin-bottom:19px;
+        border-radius:22px;
+    }
+
+    .balance-left{
+        gap:14px;
+    }
+
+    .wallet-icon-box{
+        width:65px;
+        height:65px;
+        border-radius:18px;
+    }
+
+    .wallet-icon-box svg{
+        width:38px;
+        height:38px;
     }
 
     .balanceTitle{
-        font-size:14px;
+        font-size:13px;
         margin-bottom:8px;
     }
 
     .balance{
+        font-size:clamp(24px,7vw,34px);
+        letter-spacing:-1px;
+        gap:4px;
+    }
+
+    .balance small{
+        font-size:20px;
+    }
+
+    .balance-decoration{
+        width:90px;
+        min-width:70px;
+        padding-left:10px;
+    }
+
+    .form-card{
+        padding:19px;
+        border-radius:22px;
+    }
+
+    .field{
+        margin-bottom:20px;
+    }
+
+    .field-label{
+        gap:9px;
+        font-size:15px;
+        margin-bottom:9px;
+    }
+
+    .label-icon{
+        width:30px;
+        height:30px;
+        border-radius:9px;
+    }
+
+    .label-icon svg{
+        width:19px;
+        height:19px;
+    }
+
+    .input-wrap input{
+        height:58px;
+        padding:13px 15px 13px 57px;
+        font-size:15px;
+        border-radius:15px;
+    }
+
+    .input-prefix{
+        left:13px;
+        width:32px;
+        height:32px;
+        font-size:11px;
+    }
+
+    .summary{
+        min-height:70px;
+        padding:13px;
+        border-radius:16px;
+        gap:8px;
+    }
+
+    .summary-left{
+        gap:10px;
+    }
+
+    .summary-icon{
+        width:37px;
+        height:37px;
+    }
+
+    .summary-icon svg{
+        width:20px;
+        height:20px;
+    }
+
+    .summary-label{
+        font-size:14px;
+    }
+
+    .summary strong{
+        font-size:21px;
+    }
+
+    #topupBtn{
+        min-height:66px;
+        margin-top:19px;
+        border-radius:17px;
+        font-size:17px;
+        gap:10px;
+    }
+
+    #topupBtn svg{
+        width:23px;
+        height:23px;
+    }
+
+    .security-footer{
+        margin-top:19px;
+        gap:9px;
+        font-size:12px;
+    }
+
+    .security-icon{
+        width:29px;
+        height:29px;
+        border-radius:8px;
+    }
+
+    .security-icon svg{
+        width:17px;
+        height:17px;
+    }
+
+    .security-line{
+        max-width:65px;
+    }
+
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media(max-width:380px){
+
+    .brand-name{
+        font-size:18px;
+    }
+
+    .brand-bolt{
         font-size:30px;
+    }
+
+    .page-title{
+        font-size:20px;
+    }
+
+    .balance-card{
+        padding:16px;
+    }
+
+    .wallet-icon-box{
+        width:55px;
+        height:55px;
+    }
+
+    .balance-left{
+        gap:10px;
+    }
+
+    .balance-decoration{
+        width:65px;
+        min-width:60px;
+        padding-left:8px;
+    }
+
+    .balance{
+        font-size:24px;
     }
 
     .balance small{
         font-size:17px;
     }
 
-    label{
-        margin-top:15px;
-        margin-bottom:7px;
-        font-size:13px;
-    }
-
-    input{
-        padding:13px;
-        border-radius:13px;
-        font-size:15px;
-    }
-
-    .summary{
-        margin-top:15px;
-        padding:13px;
-        border-radius:14px;
-    }
-
-    .summary span:first-child{
-        font-size:13px;
+    .form-card{
+        padding:15px;
     }
 
     .summary strong{
         font-size:18px;
     }
 
-    #topupBtn{
-        margin-top:17px;
-        padding:15px;
-        border-radius:14px;
-        font-size:15px;
-    }
-
-    .note{
-        margin-top:14px;
-        font-size:12px;
+    .security-line{
+        max-width:40px;
     }
 
 }
 
-/* TABLET */
+/* =====================================
+   TABLET
+===================================== */
 
 @media(min-width:768px){
 
-    .header{
-        height:70px;
-        padding:0 30px;
-        font-size:22px;
-    }
-
     .container{
-        max-width:650px;
-        padding:25px 20px 45px;
+        padding:25px 25px 50px;
     }
 
-    .card{
-        padding:25px;
-        border-radius:23px;
+    .page-banner{
+        min-height:110px;
     }
 
-    .balance{
-        font-size:40px;
+    .balance-card{
+        min-height:210px;
     }
 
-    input{
-        padding:16px;
-        font-size:16px;
-    }
-
-    #topupBtn{
-        padding:18px;
-        font-size:17px;
+    .form-card{
+        padding:32px;
     }
 
 }
 
-/* DESKTOP */
+/* =====================================
+   LARGE DESKTOP
+===================================== */
 
 @media(min-width:1200px){
 
     .container{
-        max-width:700px;
-        padding-top:35px;
+        padding-top:30px;
+        padding-bottom:60px;
     }
 
-    .card{
-        padding:30px;
+    .page-banner{
+        min-height:115px;
     }
 
-    .balance{
-        font-size:44px;
+    .balance-card{
+        min-height:225px;
+        padding:35px;
+    }
+
+    .form-card{
+        padding:35px;
     }
 
 }
-  </style>
-</head> 
-<body>  <div class="header">  
-<a href="dashboard.html">&#8592;</a>  
-Top Up Wallet  
-</div>  <div class="container">  <div class="card">  <div class="balanceTitle">  
-Current Wallet Balance  
-</div>  <div class="balance">  
-<small>KSh</small>  
-<span id="walletBalance">0.00</span>  
-</div>  </div>  <div class="card">  <label>  
-M-Pesa Number  
-</label>  <input  
-type="tel"  
-id="phone"  
-placeholder="254712345678">
 
-<label>  
-Amount (KES)  
-</label>  <input  
-type="number"  
-id="amount"  
-placeholder="Enter amount">
+/* Accessibility */
 
-<div class="summary">  <span>  
-You'll Receive  
-</span>  <strong>  
-KSh <span id="receiveAmount">0</span>  
-</strong>  </div>  <button  
-class="btn"  
-id="topupBtn">
+button,
+a,
+input{
+    -webkit-tap-highlight-color:transparent;
+}
 
-Top Up Wallet
+button:focus-visible,
+a:focus-visible,
+input:focus-visible{
+    outline:2px solid #20c8ff;
+    outline-offset:3px;
+}
+</style>
+</head>
 
-</button>  <div class="note">  ðŸ”’ Secure payment via M-Pesa
+<body>
 
-</div>  </div>  </div>  <div class="loader" id="loader">  <div class="spinner"></div>  <p id="loaderText">  
-Sending STK Push...  
-</p>  </div>  <div class="popup" id="popup">  <div class="popupTitle" id="popupTitle">  Success
+<!-- =====================================
+     BRAND HEADER
+===================================== -->
 
-</div>  <div id="popupMessage">  Message
+<header class="main-header">
 
-</div>  <button onclick="closePopup()">  OK
+    <a href="dashboard.html" class="menu-btn" aria-label="Back to dashboard">
+        &#9776;
+    </a>
 
-</button>  </div>  <script type="module">  
-  
-import { auth, db } from "./firebase.js";  
-  
-import {  
-    onAuthStateChanged  
-} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";  
-  
-import {  
-    doc,  
-    getDoc  
-} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";  
-  
-/*  
-=========================================  
-BACKEND URL  
-=========================================  
-*/  
-  
-const API_BASE = "https://api.bossxpay.co.ke";  
-  
-/*  
-=========================================  
-CURRENT USER  
-=========================================  
-*/  
-  
-let currentUser = null;  
-  
-let paymentTimer = null;  
-  
-// Theme  
-const theme = localStorage.getItem("theme");  
-  
-if(theme === "dark"){  
-    document.body.classList.add("dark");  
-}else{  
-    document.body.classList.add("light");  
-}  
-  
-/*  
-=========================================  
-AUTH  
-=========================================  
-*/  
-  
-onAuthStateChanged(auth, async (user) => {  
-  
-    if (!user) {  
-        window.location.href = "login.html";  
-        return;  
-    }  
-  
-    currentUser = user;  
-  
-    // Load cached merchant immediately  
-    const cached = JSON.parse(localStorage.getItem("merchant"));  
-  
-    if(cached){  
-  
-        document.getElementById("walletBalance").textContent =  
-        Number(cached.walletBalance || 0).toLocaleString(undefined,{  
-            minimumFractionDigits:2,  
-            maximumFractionDigits:2  
-        });  
-  
-        document.getElementById("phone").value =  
-        cached.phone || "";  
-  
-    }  
-  
-    // Refresh from backend  
-    loadMerchant();  
-  
-});  
-  
-/*  
-=========================================  
-LOAD MERCHANT  
-=========================================  
-*/  
-  
-async function loadMerchant() {  
-  
-    try {  
-  
-        const token = await currentUser.getIdToken();  
-  
-        const response = await fetch(  
-    `${API_BASE}/api/merchant/${currentUser.uid}`,  
-            {  
-                headers: {  
-                    Authorization: `Bearer ${token}`  
-                }  
-            }  
-        );  
-  
-        const result = await response.json();  
-  
-        if (!result.success) {  
-  
-            showPopup(  
-                "Error",  
-                result.message  
-            );  
-  
-            return;  
-  
-        }  
-  
-        const merchant = result.merchant;  
-  
-        // Update local cache  
-localStorage.setItem(  
-    "merchant",  
-    JSON.stringify(merchant)  
-);  
-  
-        document.getElementById("walletBalance").textContent =  
-            Number(  
-                merchant.walletBalance || 0  
-            ).toLocaleString(undefined,{  
-                minimumFractionDigits:2,  
-                maximumFractionDigits:2  
-            });  
-  
-        document.getElementById("phone").value =  
-            merchant.phone || "";  
-  
-    } catch(err){  
-  
-    console.error("LOAD MERCHANT ERROR:", err);  
-  
-    showPopup(  
-        "Error",  
-        err.message  
-    );  
-  
-  }  
-  
-}  
-  
-/*  
-=========================================  
-LIVE AMOUNT  
-=========================================  
-*/  
-  
-const amountInput =  
-document.getElementById("amount");  
-  
-amountInput.addEventListener("input", () => {  
-  
-    const amount =  
-        Number(amountInput.value) || 0;  
-  
-    document.getElementById("receiveAmount")  
-        .textContent =  
-        amount.toLocaleString();  
-  
-});  
-  
-/*  
-=========================================  
-POPUP  
-=========================================  
-*/  
-  
-window.showPopup = function(title, message) {  
-  
-    document.getElementById("popupTitle").innerHTML =  
-        title;  
-  
-    document.getElementById("popupMessage").innerHTML =  
-        message;  
-  
-    document.getElementById("popup").style.display =  
-        "block";  
-  
-}  
-  
-window.closePopup = function() {  
-  
-    document.getElementById("popup").style.display =  
-        "none";  
-  
-}  
-  
-/*  
-=========================================  
-TOP UP WALLET  
-=========================================  
-*/  
-  
-document.getElementById("topupBtn")  
-.addEventListener("click", topupWallet);  
-  
-async function topupWallet() {  
-  
-    if(document.getElementById("topupBtn").disabled){  
-    return;  
-    }  
-  
-    const phone =  
-        document.getElementById("phone").value.trim();  
-  
-    const amount =  
-        Number(document.getElementById("amount").value);  
-  
-    if(!/^254(7|1)\d{8}$/.test(phone)){  
-  
-    showPopup(  
-        "Invalid Number",  
-        "Enter a valid M-Pesa number in the format 254712345678."  
-    );  
-  
-    return;  
-  
-        }  
-  
-    if(!amount){  
-  
-    showPopup(  
-        "Invalid Amount",  
-        "Enter a valid amount."  
-    );  
-  
-    return;  
-  
-}  
-  
-if(amount < 10){  
-  
-    showPopup(  
-        "Minimum Amount",  
-        "Minimum wallet top up is KES 10."  
-    );  
-  
-    return;  
-  
-}  
-  
-if(amount > 300000){  
-  
-    showPopup(  
-        "Maximum Amount",  
-        "Maximum wallet top up is KES 300,000."  
-    );  
-  
-    return;  
-  
-    }  
-  
-    try {  
-  
-        document.getElementById("loader").style.display =  
-            "flex";  
-  
-        document.getElementById("topupBtn").disabled = true;  
-  
-document.getElementById("topupBtn").innerHTML =  
-"Processing...";  
-  
-        const token =  
-            await currentUser.getIdToken();  
-  
-        const response =  
-            await fetch(  
-                `${API_BASE}/api/stk-push`,  
-                {  
-                    method: "POST",  
-  
-                    headers: {  
-  
-                        "Content-Type":  
-                        "application/json",  
-  
-                        "Authorization":  
-                        `Bearer ${token}`  
-  
-                    },  
-  
-                    body: JSON.stringify({  
-  
-                        uid: currentUser.uid,  
-  
-                        phone,  
-  
-                        amount,  
-  
-                        balanceType: "wallet"  
-  
-                    })  
-  
-                }  
-            );  
-  
-        const text = await response.text();
+    <div class="brand">
+        <span class="brand-bolt">ϟ</span>
+        <div class="brand-name">Boss<span>Xpay</span></div>
+    </div>
 
-console.log("STK HTTP STATUS:", response.status);
-console.log("STK RESPONSE:", text);
+    <div class="profile-btn" aria-label="Profile">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+            <path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4.2 0-7.5 2.1-7.5 4.8V21h15v-2.2c0-2.7-3.3-4.8-7.5-4.8Z"/>
+        </svg>
+        <span class="online-dot"></span>
+    </div>
 
-let result;
+</header>
 
-try {
+<main class="container">
 
-    result = JSON.parse(text);
+    <!-- PAGE TITLE -->
 
-} catch (e) {
+    <section class="page-banner">
 
-    document.getElementById("loader").style.display = "none";
+        <a href="dashboard.html" class="back-btn" aria-label="Go back">
+            &#8592;
+        </a>
 
-    document.getElementById("topupBtn").disabled = false;
+        <h1 class="page-title">Top Up Wallet</h1>
 
-    document.getElementById("topupBtn").innerHTML =
-        "Top Up Wallet";
+    </section>
 
-    showPopup(
-        "Server Error",
-        `The payment server returned an invalid response.<br><br>
-         HTTP Status: ${response.status}`
+    <!-- WALLET BALANCE -->
+
+    <section class="balance-card">
+
+        <div class="balance-left">
+
+            <div class="wallet-icon-box">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20 6H5a2 2 0 0 1 0-4h14a1 1 0 0 1 1 1v3ZM3 5.5A3.5 3.5 0 0 1 6.5 2H19v2H6.5a1.5 1.5 0 0 0 0 3H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a3 3 0 0 1-3-3V5.5ZM16 12a2 2 0 0 0 0 4h4v-4h-4Zm1 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/>
+                </svg>
+            </div>
+
+            <div class="balance-info">
+
+                <div class="balanceTitle">
+                    Current Wallet Balance
+                </div>
+
+                <div class="balance">
+                    <small>Ksh</small>
+                    <span id="walletBalance">0.00</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="balance-decoration">
+
+            <svg viewBox="0 0 180 115" fill="none">
+
+                <path d="M7 102L38 75L62 60L88 42L112 31L145 15L169 5"
+                      stroke="#087BFF"
+                      stroke-width="5"
+                      stroke-linecap="round"/>
+
+                <path d="M145 5L169 5L169 29"
+                      stroke="#20C8FF"
+                      stroke-width="5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+
+                <rect x="40" y="82" width="18" height="28" rx="5" fill="#087BFF"/>
+                <rect x="68" y="65" width="18" height="45" rx="5" fill="#0B91FF"/>
+                <rect x="96" y="47" width="18" height="63" rx="5" fill="#14A9FF"/>
+                <rect x="124" y="30" width="18" height="80" rx="5" fill="#20C8FF"/>
+
+            </svg>
+
+        </div>
+
+    </section>
+
+    <!-- TOP-UP FORM -->
+
+    <section class="form-card">
+
+        <!-- PHONE -->
+
+        <div class="field">
+
+            <label class="field-label" for="phone">
+
+                <span class="label-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5Zm4 3v2h10V8H7Zm0 5v2h5v-2H7Z"/>
+                    </svg>
+                </span>
+
+                M-Pesa Number
+
+            </label>
+
+            <div class="input-wrap">
+
+                <span class="input-prefix">
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor">
+                        <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.5 0-8 2.2-8 5v1h16v-1c0-2.8-3.5-5-8-5Z"/>
+                    </svg>
+                </span>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    placeholder="254712345678"
+                    autocomplete="tel"
+                >
+
+            </div>
+
+        </div>
+
+        <!-- AMOUNT -->
+
+        <div class="field">
+
+            <label class="field-label" for="amount">
+
+                <span class="label-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C8.8 2 6.5 4.4 6.5 7.5c0 2.5 1.4 4.2 3.1 5.3L5 20h14l-4.6-7.2c1.7-1.1 3.1-2.8 3.1-5.3C17.5 4.4 15.2 2 12 2Zm0 3a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/>
+                    </svg>
+                </span>
+
+                Amount (KES)
+
+            </label>
+
+            <div class="input-wrap">
+
+                <span class="input-prefix">
+                    KSh
+                </span>
+
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Enter amount"
+                    min="10"
+                    max="300000"
+                    inputmode="decimal"
+                >
+
+            </div>
+
+        </div>
+
+        <!-- RECEIVE SUMMARY -->
+
+        <div class="summary">
+
+            <div class="summary-left">
+
+                <div class="summary-icon">
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 6 9 17l-5-5"/>
+                    </svg>
+
+                </div>
+
+                <span class="summary-label">
+                    You'll Receive
+                </span>
+
+            </div>
+
+            <strong>
+                KSh <span id="receiveAmount">0</span>
+            </strong>
+
+        </div>
+
+        <!-- TOP-UP BUTTON -->
+
+        <button id="topupBtn" type="button">
+
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M22 3 2.5 11.2c-1.2.5-1.1 1.2.1 1.6l5 1.6 1.9 5.2c.4 1.1 1 1.1 1.6.2l3-4.1 4.9 3.5c.9.6 1.4.2 1.6-.8L23 4.4c.3-1.1-.2-1.6-1-1.4ZM9 13.8l8.6-7.1-6.8 8.6-.8 2.5-1-3.3Z"/>
+            </svg>
+
+            Top Up Wallet
+
+        </button>
+
+        <!-- SECURITY FOOTER -->
+
+        <div class="security-footer">
+
+            <span class="security-line"></span>
+
+            <div class="security-content">
+
+                <span class="security-icon">
+
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2 4 5v6c0 5.2 3.5 9 8 11 4.5-2 8-5.8 8-11V5l-8-3Zm0 4a3 3 0 0 1 3 3v2h1v5H8v-5h1V9a3 3 0 0 1 3-3Zm-1 5h2V9a1 1 0 0 0-2 0v2Z"/>
+                    </svg>
+
+                </span>
+
+                Secure payment via M-Pesa
+
+            </div>
+
+            <span class="security-line"></span>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- LOADER -->
+
+<div class="loader" id="loader">
+
+    <div class="spinner"></div>
+
+    <p id="loaderText">
+        Sending STK Push...
+    </p>
+
+</div>
+
+<!-- POPUP -->
+
+<div class="popup" id="popup">
+
+    <div class="popupTitle" id="popupTitle">
+        Success
+    </div>
+
+    <div id="popupMessage">
+        Message
+    </div>
+
+    <button onclick="closePopup()">
+        OK
+    </button>
+
+  </div>
+  <script type="module">
+
+import { auth, db } from "./firebase.js";
+
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
+
+import {
+    doc,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+
+/* =====================================
+   BACKEND URL
+===================================== */
+
+const API_BASE = "https://api.bossxpay.co.ke";
+
+/* =====================================
+   CURRENT USER
+===================================== */
+
+let currentUser = null;
+let paymentTimer = null;
+
+/* =====================================
+   THEME
+===================================== */
+
+const theme = localStorage.getItem("theme");
+
+if(theme === "dark"){
+    document.body.classList.add("dark");
+}else{
+    document.body.classList.add("light");
+}
+
+/* =====================================
+   AUTH
+===================================== */
+
+onAuthStateChanged(auth, async (user) => {
+
+    if(!user){
+        window.location.href = "login.html";
+        return;
+    }
+
+    currentUser = user;
+
+    // Load cached merchant immediately
+    const cached = JSON.parse(
+        localStorage.getItem("merchant")
     );
 
-    return;
-  }
-      
-        if (!response.ok || !result.success) {  
-  
-            document.getElementById("loader").style.display =  
-                "none";  
-  
-            document.getElementById("topupBtn").disabled = false;  
-  
-document.getElementById("topupBtn").innerHTML =  
-"Top Up Wallet";  
-  
-            showPopup(  
-                "Payment Failed",  
-                result.message ||  
-                "Unable to initiate payment."  
-            );  
-  
-            return;  
-  
-        }  
-  
-        const checkoutRequestId =  
-            result.checkout_request_id ||  
-            result.data?.checkout_request_id ||  
-            result.data?.CheckoutRequestID;  
-  
-        if (!checkoutRequestId) {  
-  
-    document.getElementById("loader").style.display = "none";  
-  
-    document.getElementById("topupBtn").disabled = false;  
-  
-    document.getElementById("topupBtn").innerHTML =  
-    "Top Up Wallet";  
-  
-    showPopup(  
-        "Error",  
-        "Checkout Request ID not returned by the server."  
-    );  
-  
-    return;  
-  
-    }  
-  
-        document.getElementById("loaderText").innerHTML =  
-"Waiting for M-Pesa confirmation...";  
-  
-checkPaymentStatus(checkoutRequestId);  
-  
-    } catch (err) {  
-  
-        console.error(err);  
-  
-        document.getElementById("loader").style.display = "none";  
-  
-        document.getElementById("topupBtn").disabled = false;  
-  
-        document.getElementById("topupBtn").innerHTML =  
-        "Top Up Wallet";  
-  
-        showPopup(  
-            "Connection Error",  
-            "Unable to connect to the server."  
-        );  
-  
-    }  
-  
-}  
-  
-/*  
-=========================================  
-CHECK PAYMENT STATUS  
-=========================================  
-*/  
-  
-async function checkPaymentStatus(checkoutRequestId) {  
-  
-    if (paymentTimer) {  
-        clearInterval(paymentTimer);  
-        paymentTimer = null;  
-    }  
-  
-    let attempts = 0;  
-  
-    paymentTimer = setInterval(async () => {  
-  
-        attempts++;  
-  
-        try {  
-  
-            const token =  
-                await currentUser.getIdToken();  
-  
-            const response =  
-                await fetch(  
-                    `${API_BASE}/api/check-status`,  
-                    {  
-                        method: "POST",  
-  
-                        headers: {  
-  
-                            "Content-Type":  
-                            "application/json",  
-  
-                            "Authorization":  
-                            `Bearer ${token}`  
-  
-                        },  
-  
-                        body: JSON.stringify({  
-  
-                            uid: currentUser.uid,  
-  
-                            checkout_request_id:  
-                            checkoutRequestId,  
-  
-                            balanceType:  
-                            "wallet"  
-  
-                        })  
-  
-                    }  
-                );  
-  
-            let result;  
-  
-try {  
-    result = await response.json();  
-} catch (e) {  
-    throw new Error("Server returned an invalid response.");  
-    }  
-  
-            if (!response.ok) {  
-  
-    clearInterval(paymentTimer);  
-paymentTimer = null;  
-  
-    document.getElementById("loader").style.display = "none";  
-  
-    document.getElementById("topupBtn").disabled = false;  
-    document.getElementById("topupBtn").innerHTML = "Top Up Wallet";  
-  
-    showPopup(  
-        "Error",  
-        result.message || "Unable to check payment status."  
-    );  
-  
-    return;  
-  
-            }  
-  
-            if (  
-    result.status === "completed" ||  
-    result.data?.status === "completed"  
-) {  
-  
-    clearInterval(paymentTimer);  
-    paymentTimer = null;  
-  
-    document.getElementById("loader").style.display =  
-        "none";  
-  
-    document.getElementById("loaderText").innerHTML =  
-    "Sending STK Push...";  
-  
-                await loadMerchant();  
-  
-document.getElementById("amount").value = "";  
-  
-document.getElementById("receiveAmount").textContent = "0";  
-  
-document.getElementById("topupBtn").disabled = false;  
-document.getElementById("topupBtn").innerHTML = "Top Up Wallet";  
-  
-showPopup(  
-    "Payment Successful",  
-    "Your wallet has been credited successfully."  
-);  
-  
-            }  
-  
-            if (  
-    result.status === "failed" ||  
-    result.status === "cancelled" ||  
-    result.data?.status === "failed" ||  
-    result.data?.status === "cancelled"  
-) {  
-  
-    clearInterval(paymentTimer);  
-    paymentTimer = null;  
-  
-    document.getElementById("loader").style.display =  
-        "none";  
-  
-    document.getElementById("loaderText").innerHTML =  
-    "Sending STK Push...";  
-  
-                document.getElementById("topupBtn").disabled = false;  
-document.getElementById("topupBtn").innerHTML = "Top Up Wallet";  
-  
-showPopup(  
-    "Payment Failed",  
-    "The transaction was not completed."  
-);  
-  
-            }  
-  
-            if (attempts >= 24) {  
-  
-    clearInterval(paymentTimer);  
-    paymentTimer = null;  
-  
-    document.getElementById("loader").style.display =  
-        "none";  
-  
-    document.getElementById("loaderText").innerHTML =  
-    "Sending STK Push...";  
-                document.getElementById("topupBtn").disabled = false;  
-document.getElementById("topupBtn").innerHTML = "Top Up Wallet";  
-  
-showPopup(  
-    "Timed Out",  
-    "The payment is taking longer than expected. Please check your transaction history later."  
-);  
-  
-            }  
-  
-        } catch (err) {  
-  
-    console.error(err);  
-  
-    clearInterval(paymentTimer);  
-    paymentTimer = null;  
-  
-    document.getElementById("loader").style.display = "none";  
-  
-    document.getElementById("loaderText").innerHTML =  
-    "Sending STK Push...";  
-  
-    document.getElementById("topupBtn").disabled = false;  
-  
-    document.getElementById("topupBtn").innerHTML =  
-    "Top Up Wallet";  
-  
-    showPopup(  
-        "Connection Error",  
-        "Unable to verify payment status. Please try again."  
-    );  
-  
-    }  
-  
-    }, 3000);  
-  
-}  
+    if(cached){
+
+        document.getElementById("walletBalance").textContent =
+            Number(cached.walletBalance || 0).toLocaleString(undefined,{
+                minimumFractionDigits:2,
+                maximumFractionDigits:2
+            });
+
+        document.getElementById("phone").value =
+            cached.phone || "";
+
+    }
+
+    // Refresh from backend
+    loadMerchant();
+
+});
+
+/* =====================================
+   LOAD MERCHANT
+===================================== */
+
+async function loadMerchant(){
+
+    try{
+
+        const token = await currentUser.getIdToken();
+
+        const response = await fetch(
+            `${API_BASE}/api/merchant/${currentUser.uid}`,
+            {
+                headers:{
+                    Authorization:`Bearer ${token}`
+                }
+            }
+        );
+
+        const result = await response.json();
+
+        if(!result.success){
+
+            showPopup(
+                "Error",
+                result.message
+            );
+
+            return;
+
+        }
+
+        const merchant = result.merchant;
+
+        // Update local cache
+        localStorage.setItem(
+            "merchant",
+            JSON.stringify(merchant)
+        );
+
+        document.getElementById("walletBalance").textContent =
+            Number(merchant.walletBalance || 0).toLocaleString(undefined,{
+                minimumFractionDigits:2,
+                maximumFractionDigits:2
+            });
+
+        document.getElementById("phone").value =
+            merchant.phone || "";
+
+    }catch(err){
+
+        console.error("LOAD MERCHANT ERROR:",err);
+
+        showPopup(
+            "Error",
+            err.message
+        );
+
+    }
+
+}
+
+/* =====================================
+   LIVE AMOUNT
+===================================== */
+
+const amountInput = document.getElementById("amount");
+
+amountInput.addEventListener("input",()=>{
+
+    const amount = Number(amountInput.value) || 0;
+
+    document.getElementById("receiveAmount").textContent =
+        amount.toLocaleString();
+
+});
+
+/* =====================================
+   POPUP
+===================================== */
+
+window.showPopup = function(title,message){
+
+    document.getElementById("popupTitle").innerHTML =
+        title;
+
+    document.getElementById("popupMessage").innerHTML =
+        message;
+
+    document.getElementById("popup").style.display =
+        "block";
+
+};
+
+window.closePopup = function(){
+
+    document.getElementById("popup").style.display =
+        "none";
+
+};
+
+/* =====================================
+   TOP UP WALLET
+===================================== */
+
+document.getElementById("topupBtn")
+.addEventListener("click",topupWallet);
+
+async function topupWallet(){
+
+    if(document.getElementById("topupBtn").disabled){
+        return;
+    }
+
+    const phone =
+        document.getElementById("phone").value.trim();
+
+    const amount =
+        Number(document.getElementById("amount").value);
+
+    /* PHONE VALIDATION */
+
+    if(!/^254(7|1)\d{8}$/.test(phone)){
+
+        showPopup(
+            "Invalid Number",
+            "Enter a valid M-Pesa number in the format 254712345678."
+        );
+
+        return;
+
+    }
+
+    /* AMOUNT VALIDATION */
+
+    if(!amount){
+
+        showPopup(
+            "Invalid Amount",
+            "Enter a valid amount."
+        );
+
+        return;
+
+    }
+
+    if(amount < 10){
+
+        showPopup(
+            "Minimum Amount",
+            "Minimum wallet top up is KES 10."
+        );
+
+        return;
+
+    }
+
+    if(amount > 300000){
+
+        showPopup(
+            "Maximum Amount",
+            "Maximum wallet top up is KES 300,000."
+        );
+
+        return;
+
+    }
+
+    try{
+
+        document.getElementById("loader").style.display =
+            "flex";
+
+        document.getElementById("topupBtn").disabled = true;
+
+        document.getElementById("topupBtn").innerHTML =
+            "Processing...";
+
+        const token = await currentUser.getIdToken();
+
+        const response = await fetch(
+            `${API_BASE}/api/stk-push`,
+            {
+                method:"POST",
+
+                headers:{
+                    "Content-Type":"application/json",
+                    "Authorization":`Bearer ${token}`
+                },
+
+                body:JSON.stringify({
+
+                    uid:currentUser.uid,
+                    phone,
+                    amount,
+                    balanceType:"wallet"
+
+                })
+            }
+        );
+
+        const text = await response.text();
+
+        console.log("STK HTTP STATUS:",response.status);
+        console.log("STK RESPONSE:",text);
+
+        let result;
+
+        try{
+
+            result = JSON.parse(text);
+
+        }catch(e){
+
+            document.getElementById("loader").style.display =
+                "none";
+
+            document.getElementById("topupBtn").disabled =
+                false;
+
+            document.getElementById("topupBtn").innerHTML =
+                "Top Up Wallet";
+
+            showPopup(
+                "Server Error",
+                `The payment server returned an invalid response.<br><br>
+                HTTP Status: ${response.status}`
+            );
+
+            return;
+
+        }
+
+        if(!response.ok || !result.success){
+
+            document.getElementById("loader").style.display =
+                "none";
+
+            document.getElementById("topupBtn").disabled =
+                false;
+
+            document.getElementById("topupBtn").innerHTML =
+                "Top Up Wallet";
+
+            showPopup(
+                "Payment Failed",
+                result.message || "Unable to initiate payment."
+            );
+
+            return;
+
+        }
+
+        const checkoutRequestId =
+            result.checkout_request_id ||
+            result.data?.checkout_request_id ||
+            result.data?.CheckoutRequestID;
+
+        if(!checkoutRequestId){
+
+            document.getElementById("loader").style.display =
+                "none";
+
+            document.getElementById("topupBtn").disabled =
+                false;
+
+            document.getElementById("topupBtn").innerHTML =
+                "Top Up Wallet";
+
+            showPopup(
+                "Error",
+                "Checkout Request ID not returned by the server."
+            );
+
+            return;
+
+        }
+
+        document.getElementById("loaderText").innerHTML =
+            "Waiting for M-Pesa confirmation...";
+
+        checkPaymentStatus(checkoutRequestId);
+
+    }catch(err){
+
+        console.error(err);
+
+        document.getElementById("loader").style.display =
+            "none";
+
+        document.getElementById("topupBtn").disabled =
+            false;
+
+        document.getElementById("topupBtn").innerHTML =
+            "Top Up Wallet";
+
+        showPopup(
+            "Connection Error",
+            "Unable to connect to the server."
+        );
+
+    }
+
+}
+
+/* =====================================
+   CHECK PAYMENT STATUS
+===================================== */
+
+async function checkPaymentStatus(checkoutRequestId){
+
+    if(paymentTimer){
+
+        clearInterval(paymentTimer);
+        paymentTimer = null;
+
+    }
+
+    let attempts = 0;
+
+    paymentTimer = setInterval(async()=>{
+
+        attempts++;
+
+        try{
+
+            const token = await currentUser.getIdToken();
+
+            const response = await fetch(
+                `${API_BASE}/api/check-status`,
+                {
+                    method:"POST",
+
+                    headers:{
+                        "Content-Type":"application/json",
+                        "Authorization":`Bearer ${token}`
+                    },
+
+                    body:JSON.stringify({
+
+                        uid:currentUser.uid,
+
+                        checkout_request_id:
+                            checkoutRequestId,
+
+                        balanceType:"wallet"
+
+                    })
+                }
+            );
+
+            let result;
+
+            try{
+
+                result = await response.json();
+
+            }catch(e){
+
+                throw new Error(
+                    "Server returned an invalid response."
+                );
+
+            }
+
+            /* HTTP ERROR */
+
+            if(!response.ok){
+
+                clearInterval(paymentTimer);
+                paymentTimer = null;
+
+                document.getElementById("loader").style.display =
+                    "none";
+
+                document.getElementById("topupBtn").disabled =
+                    false;
+
+                document.getElementById("topupBtn").innerHTML =
+                    "Top Up Wallet";
+
+                showPopup(
+                    "Error",
+                    result.message || "Unable to check payment status."
+                );
+
+                return;
+
+            }
+
+            /* PAYMENT COMPLETED */
+
+            if(
+                result.status === "completed" ||
+                result.data?.status === "completed"
+            ){
+
+                clearInterval(paymentTimer);
+                paymentTimer = null;
+
+                document.getElementById("loader").style.display =
+                    "none";
+
+                document.getElementById("loaderText").innerHTML =
+                    "Sending STK Push...";
+
+                await loadMerchant();
+
+                document.getElementById("amount").value = "";
+
+                document.getElementById("receiveAmount").textContent =
+                    "0";
+
+                document.getElementById("topupBtn").disabled =
+                    false;
+
+                document.getElementById("topupBtn").innerHTML =
+                    "Top Up Wallet";
+
+                showPopup(
+                    "Payment Successful",
+                    "Your wallet has been credited successfully."
+                );
+
+            }
+
+            /* PAYMENT FAILED */
+
+            if(
+                result.status === "failed" ||
+                result.status === "cancelled" ||
+                result.data?.status === "failed" ||
+                result.data?.status === "cancelled"
+            ){
+
+                clearInterval(paymentTimer);
+                paymentTimer = null;
+
+                document.getElementById("loader").style.display =
+                    "none";
+
+                document.getElementById("loaderText").innerHTML =
+                    "Sending STK Push...";
+
+                document.getElementById("topupBtn").disabled =
+                    false;
+
+                document.getElementById("topupBtn").innerHTML =
+                    "Top Up Wallet";
+
+                showPopup(
+                    "Payment Failed",
+                    "The transaction was not completed."
+                );
+
+            }
+
+            /* TIMEOUT */
+
+            if(attempts >= 24){
+
+                clearInterval(paymentTimer);
+                paymentTimer = null;
+
+                document.getElementById("loader").style.display =
+                    "none";
+
+                document.getElementById("loaderText").innerHTML =
+                    "Sending STK Push...";
+
+                document.getElementById("topupBtn").disabled =
+                    false;
+
+                document.getElementById("topupBtn").innerHTML =
+                    "Top Up Wallet";
+
+                showPopup(
+                    "Timed Out",
+                    "The payment is taking longer than expected. Please check your transaction history later."
+                );
+
+            }
+
+        }catch(err){
+
+            console.error(err);
+
+            clearInterval(paymentTimer);
+            paymentTimer = null;
+
+            document.getElementById("loader").style.display =
+                "none";
+
+            document.getElementById("loaderText").innerHTML =
+                "Sending STK Push...";
+
+            document.getElementById("topupBtn").disabled =
+                false;
+
+            document.getElementById("topupBtn").innerHTML =
+                "Top Up Wallet";
+
+            showPopup(
+                "Connection Error",
+                "Unable to verify payment status. Please try again."
+            );
+
+        }
+
+    },3000);
+
+}
+
 </script>
-</body>  
+
+</body>
 </html>
