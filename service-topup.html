@@ -8,7 +8,6 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
-
 *{
     margin:0;
     padding:0;
@@ -17,27 +16,27 @@
 }
 
 :root{
-    --bg:#020b19;
+    --bg:#020817;
     --bg-soft:#061329;
     --surface:#071a35;
     --surface-2:#0a2041;
     --surface-3:#102b50;
-    --border:rgba(69,145,255,.22);
+    --border:rgba(69,145,255,.28);
     --blue:#087bff;
     --blue2:#20c8ff;
     --green:#00d879;
     --red:#ff5268;
     --text:#f5f9ff;
     --muted:#a4b8d4;
-    --radius:17px;
 }
 
+/* BODY */
 body{
     min-height:100vh;
     background:
-        radial-gradient(circle at 8% 0%,rgba(0,113,255,.18),transparent 32%),
-        radial-gradient(circle at 100% 25%,rgba(0,216,120,.06),transparent 30%),
-        var(--bg);
+        radial-gradient(circle at 5% 0%,rgba(0,85,255,.18),transparent 35%),
+        radial-gradient(circle at 100% 20%,rgba(0,145,255,.08),transparent 30%),
+        #020817;
     color:var(--text);
     transition:.3s;
 }
@@ -46,7 +45,7 @@ body{
     max-width:480px;
     margin:auto;
     padding:14px;
-    padding-bottom:35px;
+    padding-bottom:30px;
 }
 
 /* HEADER */
@@ -54,7 +53,7 @@ body{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    margin-bottom:22px;
+    margin-bottom:20px;
     padding:5px 0;
 }
 
@@ -69,18 +68,11 @@ body{
     align-items:center;
     justify-content:center;
     cursor:pointer;
-    transition:.25s;
-    box-shadow:0 5px 15px rgba(0,0,0,.15);
-}
-
-.back-btn:hover,
-.profile:hover{
-    transform:translateY(-2px);
-    border-color:rgba(32,200,255,.45);
+    box-shadow:0 5px 15px rgba(0,0,0,.18);
 }
 
 .back-btn{
-    color:var(--text);
+    color:#fff;
     font-size:17px;
 }
 
@@ -92,9 +84,9 @@ body{
 
 .title{
     font-size:23px;
-    font-weight:800;
+    font-weight:900;
     letter-spacing:-.5px;
-    color:var(--blue2);
+    color:#20c8ff;
 }
 
 .title i{
@@ -107,51 +99,51 @@ body{
     position:relative;
     overflow:hidden;
     background:
-        radial-gradient(circle at 90% 10%,rgba(20,120,255,.35),transparent 45%),
-        linear-gradient(135deg,#073b9b 0%,#0648b8 45%,#082c76 100%);
-    border:1px solid rgba(63,140,255,.55);
-    border-radius:23px;
-    padding:24px 20px;
-    margin-bottom:25px;
+        radial-gradient(circle at 90% 10%,rgba(20,120,255,.45),transparent 45%),
+        linear-gradient(135deg,#073b9b,#0648b8 48%,#082c76);
+    border:1px solid rgba(63,140,255,.6);
+    border-radius:24px;
+    padding:23px 20px;
+    margin-bottom:24px;
     box-shadow:
-        0 12px 35px rgba(0,64,180,.18),
+        0 12px 35px rgba(0,64,180,.2),
         inset 0 1px 0 rgba(255,255,255,.08);
 }
 
 .balance-card::before{
     content:"";
     position:absolute;
-    width:240px;
-    height:240px;
+    width:230px;
+    height:230px;
     border-radius:50%;
-    right:-100px;
+    right:-110px;
     top:-90px;
-    border:1px solid rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.08);
 }
 
 .balance-card::after{
     content:"";
     position:absolute;
-    width:180px;
-    height:180px;
+    width:170px;
+    height:170px;
     border-radius:50%;
     right:-60px;
     bottom:-110px;
-    background:rgba(0,110,255,.12);
+    background:rgba(0,110,255,.14);
 }
 
 .balance-title{
     position:relative;
     z-index:1;
-    font-size:14px;
-    font-weight:700;
+    font-size:15px;
+    font-weight:800;
     color:#d6e8ff;
 }
 
 .balance-amount{
     position:relative;
     z-index:1;
-    font-size:clamp(27px,7vw,36px);
+    font-size:clamp(28px,7vw,36px);
     font-weight:900;
     letter-spacing:-1px;
     margin:12px 0;
@@ -172,15 +164,14 @@ body{
     display:flex;
     align-items:center;
     gap:9px;
-    font-size:16px;
-    font-weight:800;
+    font-size:17px;
+    font-weight:900;
     margin-bottom:13px;
 }
 
 .section-title::before{
     content:"⚡";
-    font-size:20px;
-    color:#20c8ff;
+    font-size:21px;
 }
 
 .quick-grid{
@@ -191,14 +182,13 @@ body{
 }
 
 .quick-btn{
-    position:relative;
-    padding:16px 10px;
-    min-height:65px;
-    border:1px solid rgba(69,145,255,.22);
+    min-height:64px;
+    padding:15px 10px;
+    border:1px solid rgba(69,145,255,.28);
     border-radius:17px;
     background:linear-gradient(145deg,#0a2041,#06152c);
     color:#f5f9ff;
-    font-weight:800;
+    font-weight:900;
     font-size:16px;
     cursor:pointer;
     transition:.2s;
@@ -206,7 +196,7 @@ body{
 }
 
 .quick-btn:hover{
-    border-color:rgba(32,200,255,.5);
+    border-color:rgba(32,200,255,.6);
     transform:translateY(-2px);
 }
 
@@ -216,27 +206,27 @@ body{
     box-shadow:0 0 18px rgba(8,123,255,.25);
 }
 
-/* TOPUP FORM */
+/* FORM */
 .form-card{
     background:
-        radial-gradient(circle at 100% 0%,rgba(8,123,255,.08),transparent 35%),
+        radial-gradient(circle at 100% 0%,rgba(8,123,255,.1),transparent 35%),
         linear-gradient(145deg,#081d3a,#06152c);
-    border:1px solid rgba(69,145,255,.25);
-    border-radius:22px;
+    border:1px solid rgba(69,145,255,.28);
+    border-radius:23px;
     padding:18px;
     margin-bottom:22px;
     box-shadow:0 10px 30px rgba(0,0,0,.15);
 }
 
 .input-group{
-    margin-bottom:18px;
+    margin-bottom:17px;
 }
 
 .input-group label{
     display:block;
     margin-bottom:9px;
     font-size:14px;
-    font-weight:700;
+    font-weight:800;
     color:#b7cce7;
 }
 
@@ -245,16 +235,16 @@ body{
     align-items:center;
     gap:12px;
     background:#020e23;
-    border:1px solid rgba(69,145,255,.28);
+    border:1px solid rgba(69,145,255,.3);
     border-radius:16px;
-    padding:12px;
+    padding:11px;
     min-height:58px;
     transition:.2s;
 }
 
 .input-box:focus-within{
     border-color:#1687ff;
-    box-shadow:0 0 0 3px rgba(8,123,255,.1);
+    box-shadow:0 0 0 3px rgba(8,123,255,.12);
 }
 
 .input-box i{
@@ -263,7 +253,7 @@ body{
 }
 
 .input-box span{
-    font-weight:800;
+    font-weight:900;
     background:#0a2041;
     padding:12px 14px;
     border-radius:12px;
@@ -285,17 +275,16 @@ body{
     color:#7186a5;
 }
 
-/* MPESA PAYMENT */
+/* M-PESA */
 .payment-box{
     display:flex;
     justify-content:space-between;
     align-items:center;
     background:rgba(0,216,120,.07);
-    border:1px solid rgba(0,216,120,.35);
-    border-radius:17px;
-    padding:14px;
-    margin:20px 0;
-    box-shadow:inset 0 0 15px rgba(0,216,120,.025);
+    border:1px solid rgba(0,216,120,.4);
+    border-radius:18px;
+    padding:15px;
+    margin:19px 0;
 }
 
 .payment-left{
@@ -305,14 +294,14 @@ body{
 }
 
 .payment-left i{
-    font-size:25px;
+    font-size:26px;
     color:#00d879;
 }
 
 .payment-left h4{
     margin-bottom:4px;
     font-size:15px;
-    font-weight:800;
+    font-weight:900;
 }
 
 .payment-left small{
@@ -325,7 +314,7 @@ body{
     font-size:22px;
 }
 
-/* PRIMARY BUTTON */
+/* TOPUP BUTTON */
 .topup-btn{
     width:100%;
     padding:16px;
@@ -334,35 +323,35 @@ body{
     background:linear-gradient(135deg,#087bff,#0756dc);
     color:#fff;
     font-size:16px;
-    font-weight:800;
+    font-weight:900;
     cursor:pointer;
     transition:.25s;
     box-shadow:
-        0 8px 20px rgba(0,88,255,.22),
+        0 8px 20px rgba(0,88,255,.25),
         inset 0 1px 0 rgba(255,255,255,.15);
 }
 
 .topup-btn:hover{
     transform:translateY(-2px);
-    box-shadow:0 10px 25px rgba(0,88,255,.3);
+    box-shadow:0 10px 25px rgba(0,88,255,.32);
 }
 
 .topup-btn:active{
     transform:scale(.98);
 }
 
-/* INFORMATION CARD */
+/* INFORMATION */
 .info-card{
     background:linear-gradient(145deg,#081d3a,#06152c);
-    border:1px solid rgba(69,145,255,.2);
-    border-radius:19px;
+    border:1px solid rgba(69,145,255,.23);
+    border-radius:20px;
     padding:18px;
 }
 
 .info-card h3{
     margin-bottom:13px;
     font-size:16px;
-    font-weight:800;
+    font-weight:900;
 }
 
 .info-card ul{
@@ -376,17 +365,17 @@ body{
     line-height:1.5;
 }
 
-/* LOADING SCREEN */
+/* LOADING */
 .loading{
     position:fixed;
     inset:0;
-    background:rgba(2,8,20,.82);
-    backdrop-filter:blur(8px);
+    background:rgba(2,8,20,.85);
+    backdrop-filter:blur(10px);
     display:none;
     align-items:center;
     justify-content:center;
     flex-direction:column;
-    z-index:999;
+    z-index:9999;
     padding:20px;
     text-align:center;
 }
@@ -403,7 +392,7 @@ body{
 }
 
 .loading p{
-    font-weight:700;
+    font-weight:800;
     color:#eaf4ff;
     font-size:15px;
 }
@@ -418,12 +407,12 @@ body{
 .popup{
     position:fixed;
     inset:0;
-    background:rgba(0,5,15,.78);
-    backdrop-filter:blur(8px);
+    background:rgba(0,5,15,.8);
+    backdrop-filter:blur(9px);
     display:none;
     align-items:center;
     justify-content:center;
-    z-index:1000;
+    z-index:10000;
     padding:20px;
 }
 
@@ -432,13 +421,13 @@ body{
     width:100%;
     max-width:340px;
     background:
-        radial-gradient(circle at 50% 0%,rgba(8,123,255,.15),transparent 45%),
+        radial-gradient(circle at 50% 0%,rgba(8,123,255,.16),transparent 45%),
         linear-gradient(145deg,#0b2040,#06152c);
-    border:1px solid rgba(69,145,255,.3);
-    border-radius:23px;
-    padding:26px 22px;
+    border:1px solid rgba(69,145,255,.32);
+    border-radius:24px;
+    padding:27px 22px;
     text-align:center;
-    box-shadow:0 20px 60px rgba(0,0,0,.45);
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
     animation:popupIn .25s ease;
 }
 
@@ -489,26 +478,13 @@ body{
     background:linear-gradient(135deg,#087bff,#0756dc);
     color:#fff;
     font-size:15px;
-    font-weight:800;
+    font-weight:900;
     cursor:pointer;
-    box-shadow:0 8px 20px rgba(0,88,255,.2);
+    box-shadow:0 8px 20px rgba(0,88,255,.22);
 }
 
 /* LIGHT MODE */
 body.light{
-    --bg:#eef5ff;
-    --bg-soft:#f8fbff;
-    --surface:#ffffff;
-    --surface-2:#eaf3ff;
-    --surface-3:#dcecff;
-    --border:rgba(20,80,160,.14);
-    --blue:#0867e8;
-    --blue2:#20aaff;
-    --green:#00b879;
-    --red:#e8475b;
-    --text:#102746;
-    --muted:#607895;
-
     background:
         radial-gradient(circle at 5% 0%,rgba(22,135,255,.10),transparent 35%),
         #eef5ff;
@@ -638,7 +614,7 @@ body.light .popup-card p{
         font-size:15px;
     }
 }
-
+    
 </style>
 
 </head>
