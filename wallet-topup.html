@@ -2,664 +2,792 @@
 <head>  
 <meta charset="UTF-8">  
 <meta name="viewport" content="width=device-width, initial-scale=1.0">  
-<title>Top Up Wallet | BossXpay</title>  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">  <style>  
-/* Information Card */  
-*{  
-margin:0;  
-padding:0;  
-box-sizing:border-box;  
-font-family:'Inter',sans-serif;  
-}  
-  
-body{  
-min-height:100vh;  
-transition:background .3s,color .3s;  
-}  
-  
-/* Header */  
-  
-.header{  
-height:65px;  
-background:#2563eb;  
-color:#fff;  
-display:flex;  
-align-items:center;  
-padding:0 18px;  
-font-size:20px;  
-font-weight:700;  
-box-shadow:0 2px 12px rgba(0,0,0,.08);  
-}  
-  
-.header a{  
-color:#fff;  
-text-decoration:none;  
-font-size:24px;  
-margin-right:16px;  
-}  
-  
-/* Container */  
-  
-.container{  
-width:100%;  
-max-width:550px;  
-margin:25px auto;  
-padding:15px;  
-transition:.3s;  
-}  
-  
-/* Cards */  
-  
-.card{  
-background:#fff;  
-border-radius:18px;  
-padding:22px;  
-margin-bottom:20px;  
-box-shadow:0 8px 25px rgba(0,0,0,.06);  
-}  
-  
-.balanceTitle{  
-font-size:14px;  
-color:#64748b;  
-margin-bottom:10px;  
-}  
-  
-.balance{  
-font-size:34px;  
-font-weight:700;  
-color:#2563eb;  
-}  
-  
-.balance small{  
-font-size:16px;  
-}  
-  
-/* Form */  
-  
-label{  
-display:block;  
-margin-top:18px;  
-margin-bottom:8px;  
-font-size:14px;  
-font-weight:600;  
-color:#334155;  
-}  
-  
-input{  
-width:100%;  
-padding:15px;  
-border:1px solid #dbe2ea;  
-border-radius:14px;  
-font-size:15px;  
-outline:none;  
-transition:.25s;  
-background:#fff;  
-}  
-  
-input:focus{  
-border-color:#2563eb;  
-box-shadow:0 0 0 3px rgba(37,99,235,.15);  
-}  
-  
-/* Summary */  
-  
-.summary{  
-margin-top:20px;  
-padding:18px;  
-background:#eff6ff;  
-border-radius:14px;  
-display:flex;  
-justify-content:space-between;  
-align-items:center;  
-}  
-  
-.summary span:first-child{  
-color:#64748b;  
-font-size:15px;  
-}  
-  
-.summary strong{  
-font-size:22px;  
-color:#2563eb;  
-}  
-  
-/* Information Card */  
-  
-.info-card{  
-display:flex;  
-gap:15px;  
-align-items:flex-start;  
-margin-top:22px;  
-padding:18px;  
-background:#111827;  
-border:1px solid #2b3750;  
-border-radius:16px;  
-}  
-  
-.info-icon{  
-width:48px;  
-height:48px;  
-background:#2563eb;  
-border-radius:14px;  
-display:flex;  
-align-items:center;  
-justify-content:center;  
-font-size:22px;  
-color:#fff;  
-flex-shrink:0;  
-}  
-  
-.info-text h4{  
-font-size:16px;  
-margin-bottom:8px;  
-color:#fff;  
-}  
-  
-.info-text p{  
-font-size:14px;  
-line-height:1.6;  
-color:#94a3b8;  
-}  
-  
-/* Button */  
-  
-#topupBtn{  
-width:100%;  
-margin-top:24px;  
-padding:16px;  
-border:none;  
-border-radius:14px;  
-background:#2563eb;  
-color:#fff;  
-font-size:16px;  
-font-weight:700;  
-cursor:pointer;  
-transition:.3s;  
-}  
-  
-#topupBtn:hover{  
-background:#1d4ed8;  
-transform:translateY(-2px);  
-}  
-  
-#topupBtn:disabled{  
-opacity:.6;  
-cursor:not-allowed;  
-transform:none;  
-}  
-  
-/* Note */  
-  
-.note{  
-margin-top:18px;  
-display:flex;  
-align-items:center;  
-justify-content:center;  
-gap:8px;  
-font-size:14px;  
-color:#64748b;  
-}  
-  
-/* Loader */  
-  
-.loader{  
-position:fixed;  
-top:0;  
-left:0;  
-right:0;  
-bottom:0;  
-display:none;  
-align-items:center;  
-justify-content:center;  
-flex-direction:column;  
-background:rgba(255,255,255,.95);  
-z-index:9999;  
-}  
-  
-.spinner{  
-width:60px;  
-height:60px;  
-border:6px solid #dbeafe;  
-border-top:6px solid #2563eb;  
-border-radius:50%;  
-animation:spin 1s linear infinite;  
-margin-bottom:18px;  
-}  
-  
-@keyframes spin{  
-100%{  
-transform:rotate(360deg);  
-}  
-}  
-  
-.loader p{  
-font-size:16px;  
-font-weight:600;  
-}  
-  
-/* Popup */  
-  
-.popup{  
-position:fixed;  
-left:50%;  
-bottom:25px;  
-transform:translateX(-50%);  
-background:#fff;  
-width:90%;  
-max-width:360px;  
-padding:20px;  
-border-radius:18px;  
-box-shadow:0 10px 35px rgba(0,0,0,.18);  
-display:none;  
-z-index:10000;  
-animation:popup .25s ease;  
-}  
-  
-@keyframes popup{  
-  
-from{  
-opacity:0;  
-transform:translate(-50%,20px);  
-}  
-  
-to{  
-opacity:1;  
-transform:translate(-50%,0);  
-}  
-  
-}  
-  
-.popupTitle{  
-font-size:18px;  
-font-weight:700;  
-margin-bottom:10px;  
-color:#2563eb;  
-}  
-  
-#popupMessage{  
-font-size:15px;  
-line-height:1.6;  
-color:#475569;  
-}  
-  
-.popup button{  
-width:100%;  
-margin-top:18px;  
-padding:14px;  
-border:none;  
-border-radius:12px;  
-background:#2563eb;  
-color:#fff;  
-font-size:15px;  
-font-weight:700;  
-cursor:pointer;  
-}  
-  
-.popup button:hover{  
-background:#1d4ed8;  
-}  
-  
-/* Confirmation Popup */  
-  
-.popup-details{  
-margin:18px 0;  
-padding:18px;  
-background:#111827;  
-border:1px solid #2b3750;  
-border-radius:14px;  
-}  
-  
-.popup-details p{  
-display:flex;  
-justify-content:space-between;  
-padding:12px 0;  
-font-size:15px;  
-color:#fff;  
-}  
-  
-.popup-details p:not(:last-child){  
-border-bottom:1px solid #2b3750;  
-}  
-  
-.popup-buttons{  
-display:flex;  
-gap:12px;  
-margin-top:20px;  
-}  
-  
-.popup-buttons button{  
-flex:1;  
-padding:14px;  
-border:none;  
-border-radius:12px;  
-font-size:15px;  
-font-weight:700;  
-cursor:pointer;  
-}  
-  
-.secondary-btn{  
-background:#64748b;  
-color:#fff;  
-}  
-  
-/* Responsive */  
-  
-@media(max-width:480px){  
-  
-.header{  
-font-size:18px;  
-}  
-  
-.balance{  
-font-size:28px;  
-}  
-  
-.summary strong{  
-font-size:18px;  
-}  
-  
-.container{  
-padding:12px;  
-}  
-  
-.card{  
-padding:18px;  
-}  
-  
-}  
-  
-/* Light Theme */  
-  
-body.light{  
-background:#f5f7fb;  
-color:#1e293b;  
-}  
-  
-body.light .card,  
-body.light .popup{  
-background:#fff;  
-}  
-  
-body.light .info-card,  
-body.light .popup-details{  
-background:#f8fafc;  
-border-color:#dbe2ea;  
-}  
-  
-body.light .info-text h4{  
-color:#1e293b;  
-}  
-  
-body.light .info-text p{  
-color:#64748b;  
-}  
-  
-body.light .popup-details p{  
-color:#1e293b;  
-border-color:#e5e7eb;  
-}  
-/* Dark Theme */  
-  
-body.dark{  
-background:#0f172a;  
-color:#f8fafc;  
-}  
-  
-body.dark .card{  
-background:#1e293b;  
-color:#fff;  
-}  
-  
-body.dark label{  
-color:#cbd5e1;  
-}  
-  
-body.dark input{  
-background:#334155;  
-border-color:#475569;  
-color:#fff;  
-}  
-  
-body.dark input::placeholder{  
-color:#94a3b8;  
-}  
-  
-body.dark .balanceTitle,  
-body.dark .note{  
-color:#94a3b8;  
-}  
-  
-body.dark .summary{  
-background:#1e3a8a;  
-}  
-  
-body.dark .summary span{  
-color:#cbd5e1;  
-}  
-  
-body.dark .loader{  
-background:rgba(15,23,42,.95);  
-color:#fff;  
-}  
-  
-body.dark .popup{  
-background:#1e293b;  
-color:#fff;  
-}  
-  
-body.dark #popupMessage{  
-color:#cbd5e1;  
-}  
-  
-body.dark .popup-details{  
-background:#0f172a;  
-border-color:#334155;  
-}  
-  
-body.dark .popup-details p{  
-color:#fff;  
-border-color:#334155;  
-}  
-  
-body.dark .header{  
-background:#1e293b;  
-}  
-  
-body.dark .balance{  
-color:#60a5fa;  
-}  
-  
-body.dark .summary strong{  
-color:#93c5fd;  
-}  
-  
-body.dark .summary span:first-child{  
-color:#cbd5e1;  
-}  
-  
-body.dark input:focus{  
-border-color:#60a5fa;  
-box-shadow:0 0 0 3px rgba(96,165,250,.2);  
-}  
-  
-/* =========================================================  
-   DESKTOP / FULL SCREEN RESPONSIVE  
-   ========================================================= */  
-  
-@media (min-width:768px){  
-  
-    body{  
-        overflow-x:hidden;  
-    }  
-  
-    /* Header */  
-  
-    .header{  
-        height:72px;  
-        padding:0 30px;  
-        font-size:22px;  
-    }  
-  
-    .header a{  
-        font-size:26px;  
-        margin-right:18px;  
-    }  
-  
-    /* Main content */  
-  
-    .container{  
-        width:100%;  
-        max-width:none;  
-        margin:0;  
-        padding:30px 40px 60px;  
-    }  
-  
-    /* Cards */  
-  
-    .card{  
-        border-radius:20px;  
-        padding:28px;  
-        margin-bottom:22px;  
-    }  
-  
-    /* Balance */  
-  
-    .balanceTitle{  
-        font-size:15px;  
-    }  
-  
-    .balance{  
-        font-size:38px;  
-    }  
-  
-    .balance small{  
-        font-size:17px;  
-    }  
-  
-    /* Form */  
-  
-    label{  
-        font-size:15px;  
-        margin-top:22px;  
-    }  
-  
-    input{  
-        padding:17px;  
-        font-size:16px;  
-    }  
-  
-    /* Summary */  
-  
-    .summary{  
-        padding:20px;  
-        border-radius:16px;  
-    }  
-  
-    .summary span:first-child{  
-        font-size:15px;  
-    }  
-  
-    .summary strong{  
-        font-size:24px;  
-    }  
-  
-    /* Information */  
-  
-    .info-card{  
-        padding:22px;  
-        border-radius:18px;  
-    }  
-  
-    .info-icon{  
-        width:52px;  
-        height:52px;  
-    }  
-  
-    .info-text h4{  
-        font-size:17px;  
-    }  
-  
-    .info-text p{  
-        font-size:15px;  
-    }  
-  
-    /* Button */  
-  
-    #topupBtn{  
-        padding:18px;  
-        font-size:17px;  
-    }  
-  
-}  
-  
-  
-/* =========================================================  
-   LARGE DESKTOP  
-   ========================================================= */  
-  
-@media (min-width:1200px){  
-  
-    .header{  
-        height:76px;  
-        padding:0 40px;  
-    }  
-  
-    .container{  
-        padding:35px 50px 70px;  
-    }  
-  
-    .card{  
-        padding:32px;  
-        border-radius:22px;  
-    }  
-  
-    .balance{  
-        font-size:42px;  
-    }  
-  
-    input{  
-        padding:18px;  
-    }  
-  
-    .summary{  
-        padding:22px;  
-    }  
-  
-    .summary strong{  
-        font-size:26px;  
-    }  
-  
-    .info-card{  
-        padding:25px;  
-    }  
-  
-}  
-  
-  
-/* =========================================================  
-   EXTRA LARGE DESKTOP  
-   ========================================================= */  
-  
-@media (min-width:1600px){  
-  
-    .header{  
-        padding:0 55px;  
-    }  
-  
-    .container{  
-        padding:40px 60px 80px;  
-    }  
-  
-    .card{  
-        padding:36px;  
-        border-radius:24px;  
-    }  
-  
-    .balance{  
-        font-size:46px;  
-    }  
-  
-}  
-</style>  </head>  <body>  <div class="header">  
+<title>Top Up Wallet | BossXpay</title>  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"> 
+  <style>
+/* =====================================================
+   BOSSPAY PREMIUM WALLET TOP-UP
+   CSS ONLY — SCRIPT REMAINS UNCHANGED
+===================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+:root{
+    --bg:#020b19;
+    --surface:#071a35;
+    --surface2:#0b2041;
+    --surface3:#102b50;
+    --border:rgba(55,140,255,.22);
+    --blue:#087bff;
+    --cyan:#20c8ff;
+    --purple:#7800ff;
+    --green:#00d879;
+    --text:#f5f9ff;
+    --muted:#a4b8d4;
+}
+
+/* ================= DARK MODE ================= */
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    background:
+        radial-gradient(circle at 0% 0%,rgba(0,115,255,.14),transparent 35%),
+        radial-gradient(circle at 100% 50%,rgba(100,0,255,.10),transparent 35%),
+        var(--bg);
+    color:var(--text);
+    transition:background .3s,color .3s;
+}
+
+/* HEADER */
+
+.header{
+    height:64px;
+    display:flex;
+    align-items:center;
+    padding:0 16px;
+    gap:12px;
+    background:
+        linear-gradient(110deg,#06142e,#06102a,#080c28);
+    border-bottom:1px solid rgba(50,130,255,.18);
+    color:#fff;
+    font-size:19px;
+    font-weight:800;
+    position:relative;
+}
+
+.header a{
+    width:42px;
+    height:42px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:14px;
+    background:rgba(15,45,100,.55);
+    border:1px solid rgba(50,140,255,.25);
+    color:#fff;
+    text-decoration:none;
+    font-size:25px;
+    margin-right:3px;
+}
+
+/* MAIN CONTAINER */
+
+.container{
+    width:100%;
+    max-width:600px;
+    margin:0 auto;
+    padding:16px 14px 30px;
+}
+
+/* CARDS */
+
+.card{
+    position:relative;
+    overflow:hidden;
+    background:
+        linear-gradient(145deg,rgba(8,30,65,.98),rgba(5,17,42,.98));
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:20px;
+    margin-bottom:16px;
+    box-shadow:
+        0 12px 35px rgba(0,0,0,.18),
+        inset 0 1px 0 rgba(255,255,255,.025);
+}
+
+/* BALANCE CARD */
+
+.balanceTitle{
+    font-size:14px;
+    font-weight:600;
+    color:#a9c2e5;
+    margin-bottom:8px;
+}
+
+.balance{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:5px;
+    font-size:32px;
+    font-weight:800;
+    line-height:1.15;
+    color:#fff;
+    letter-spacing:-1px;
+}
+
+.balance small{
+    font-size:19px;
+    color:var(--cyan);
+    font-weight:700;
+}
+
+/* BALANCE CARD GLOW */
+
+.card:first-child{
+    background:
+        radial-gradient(circle at 0% 100%,rgba(0,130,255,.20),transparent 40%),
+        linear-gradient(120deg,#061a3c,#07132f,#091e4c);
+    border:1px solid rgba(25,135,255,.55);
+    box-shadow:
+        0 0 18px rgba(0,110,255,.13),
+        0 12px 30px rgba(0,0,0,.18);
+}
+
+/* FORM LABELS */
+
+label{
+    display:block;
+    margin-top:17px;
+    margin-bottom:8px;
+    font-size:14px;
+    font-weight:700;
+    color:#c4d7f2;
+}
+
+/* INPUTS */
+
+input{
+    width:100%;
+    min-height:54px;
+    padding:14px 15px;
+    border:1px solid rgba(75,140,220,.28);
+    border-radius:15px;
+    background:#06132e;
+    color:#f4f8ff;
+    font-size:16px;
+    outline:none;
+    transition:.25s;
+}
+
+input::placeholder{
+    color:#8199bb;
+}
+
+input:focus{
+    border-color:#1687ff;
+    box-shadow:0 0 0 3px rgba(22,135,255,.15);
+}
+
+/* SUMMARY */
+
+.summary{
+    margin-top:18px;
+    padding:15px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    border-radius:17px;
+    background:
+        linear-gradient(110deg,rgba(0,105,255,.12),rgba(0,215,150,.12));
+    border:1px solid rgba(0,210,150,.30);
+}
+
+.summary span:first-child{
+    color:#b9cde8;
+    font-size:14px;
+    font-weight:600;
+}
+
+.summary strong{
+    font-size:20px;
+    font-weight:800;
+    color:#00df91;
+    white-space:nowrap;
+}
+
+/* INFORMATION CARD */
+
+.info-card{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    margin-top:18px;
+    padding:15px;
+    background:linear-gradient(135deg,#071b39,#0b1633);
+    border:1px solid rgba(50,130,255,.20);
+    border-radius:17px;
+}
+
+.info-icon{
+    width:42px;
+    height:42px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:13px;
+    background:linear-gradient(135deg,#087bff,#5200ff);
+    color:#fff;
+    font-size:20px;
+    box-shadow:0 5px 15px rgba(0,100,255,.25);
+}
+
+.info-text h4{
+    font-size:15px;
+    font-weight:800;
+    color:#f4f8ff;
+    margin-bottom:6px;
+}
+
+.info-text p{
+    font-size:13px;
+    line-height:1.6;
+    color:#a4b8d4;
+}
+
+/* TOP UP BUTTON */
+
+#topupBtn{
+    width:100%;
+    margin-top:20px;
+    min-height:58px;
+    padding:15px;
+    border:none;
+    border-radius:16px;
+    background:linear-gradient(110deg,#087bff 0%,#2355ff 48%,#7800ff 100%);
+    color:#fff;
+    font-size:16px;
+    font-weight:800;
+    cursor:pointer;
+    box-shadow:
+        0 8px 22px rgba(0,80,255,.25),
+        inset 0 1px 0 rgba(255,255,255,.15);
+    transition:.25s;
+}
+
+#topupBtn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 28px rgba(0,100,255,.32);
+}
+
+#topupBtn:active{
+    transform:scale(.98);
+}
+
+#topupBtn:disabled{
+    opacity:.65;
+    cursor:not-allowed;
+    transform:none;
+}
+
+/* SECURE PAYMENT NOTE */
+
+.note{
+    margin-top:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    text-align:center;
+    font-size:13px;
+    font-weight:600;
+    color:#91a9ca;
+}
+
+/* LOADER */
+
+.loader{
+    position:fixed;
+    inset:0;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    background:rgba(2,11,25,.96);
+    color:#fff;
+    z-index:9999;
+    backdrop-filter:blur(8px);
+}
+
+.spinner{
+    width:52px;
+    height:52px;
+    border:5px solid rgba(30,120,255,.15);
+    border-top:5px solid #1687ff;
+    border-right:5px solid #20c8ff;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+    margin-bottom:16px;
+}
+
+@keyframes spin{
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+.loader p{
+    font-size:15px;
+    font-weight:700;
+    color:#d9e8ff;
+}
+
+/* POPUP */
+
+.popup{
+    position:fixed;
+    left:50%;
+    bottom:20px;
+    transform:translateX(-50%);
+    width:calc(100% - 28px);
+    max-width:380px;
+    padding:20px;
+    border-radius:20px;
+    background:#0b1d3b;
+    border:1px solid rgba(60,140,255,.30);
+    box-shadow:0 20px 50px rgba(0,0,0,.45);
+    display:none;
+    z-index:10000;
+    animation:popup .25s ease;
+}
+
+@keyframes popup{
+    from{
+        opacity:0;
+        transform:translate(-50%,20px);
+    }
+    to{
+        opacity:1;
+        transform:translate(-50%,0);
+    }
+}
+
+.popupTitle{
+    font-size:18px;
+    font-weight:800;
+    margin-bottom:9px;
+    color:#35aaff;
+}
+
+#popupMessage{
+    font-size:14px;
+    line-height:1.6;
+    color:#c2d5f0;
+}
+
+.popup button{
+    width:100%;
+    margin-top:16px;
+    padding:13px;
+    border:none;
+    border-radius:13px;
+    background:linear-gradient(110deg,#087bff,#6200ff);
+    color:#fff;
+    font-size:15px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+/* CONFIRMATION DETAILS */
+
+.popup-details{
+    margin:15px 0;
+    padding:14px;
+    background:#06132b;
+    border:1px solid rgba(70,130,220,.20);
+    border-radius:14px;
+}
+
+.popup-details p{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    padding:11px 0;
+    font-size:14px;
+    color:#f3f8ff;
+}
+
+.popup-details p:not(:last-child){
+    border-bottom:1px solid rgba(70,130,220,.15);
+}
+
+.popup-buttons{
+    display:flex;
+    gap:10px;
+    margin-top:16px;
+}
+
+.popup-buttons button{
+    flex:1;
+    padding:13px;
+    border:none;
+    border-radius:12px;
+    font-size:14px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.secondary-btn{
+    background:#334b70;
+    color:#fff;
+}
+
+/* ================= LIGHT MODE ================= */
+
+body.light{
+    --text:#102746;
+    --muted:#607895;
+
+    background:
+        radial-gradient(circle at 0% 0%,rgba(22,135,255,.12),transparent 35%),
+        radial-gradient(circle at 100% 100%,rgba(120,0,255,.08),transparent 35%),
+        #edf5ff;
+
+    color:#102746;
+}
+
+/* Light header */
+
+body.light .header{
+    background:linear-gradient(110deg,#f4f9ff,#eaf3ff);
+    color:#17385f;
+    border-bottom:1px solid rgba(30,100,200,.12);
+    box-shadow:0 4px 15px rgba(30,100,200,.06);
+}
+
+body.light .header a{
+    background:#ffffff;
+    color:#1768c7;
+    border:1px solid #d7e7f8;
+    box-shadow:0 4px 12px rgba(30,100,200,.08);
+}
+
+/* Light cards */
+
+body.light .card{
+    background:linear-gradient(145deg,#ffffff,#f4f9ff);
+    border:1px solid #d7e6f7;
+    color:#17385f;
+    box-shadow:
+        0 10px 30px rgba(35,90,160,.07),
+        inset 0 1px 0 #fff;
+}
+
+/* Light balance card */
+
+body.light .card:first-child{
+    background:
+        radial-gradient(circle at 0% 100%,rgba(0,130,255,.12),transparent 45%),
+        linear-gradient(110deg,#e7f3ff,#f5faff);
+    border:1px solid #b7dcff;
+    box-shadow:
+        0 0 18px rgba(0,120,255,.10),
+        0 10px 25px rgba(30,100,200,.08);
+}
+
+body.light .balanceTitle{
+    color:#526f91;
+}
+
+body.light .balance{
+    color:#153d70;
+}
+
+body.light .balance small{
+    color:#087bff;
+}
+
+/* Light labels */
+
+body.light label{
+    color:#385879;
+}
+
+/* Light inputs */
+
+body.light input{
+    background:#f8fbff;
+    border:1px solid #d3e2f1;
+    color:#16395f;
+    box-shadow:inset 0 1px 2px rgba(30,80,140,.025);
+}
+
+body.light input::placeholder{
+    color:#8a9db5;
+}
+
+body.light input:focus{
+    border-color:#1687ff;
+    box-shadow:0 0 0 3px rgba(22,135,255,.12);
+}
+
+/* Light summary */
+
+body.light .summary{
+    background:linear-gradient(110deg,#e7f5ff,#e9fff7);
+    border:1px solid #b7e8d5;
+}
+
+body.light .summary span:first-child{
+    color:#526f91;
+}
+
+body.light .summary strong{
+    color:#00a978;
+}
+
+/* Light information card */
+
+body.light .info-card{
+    background:linear-gradient(135deg,#f2f8ff,#ffffff);
+    border:1px solid #d6e5f5;
+}
+
+body.light .info-text h4{
+    color:#183c64;
+}
+
+body.light .info-text p{
+    color:#617995;
+}
+
+/* Light note */
+
+body.light .note{
+    color:#647d99;
+}
+
+/* Light loader */
+
+body.light .loader{
+    background:rgba(241,247,255,.96);
+    color:#183c64;
+}
+
+body.light .loader p{
+    color:#254c78;
+}
+
+body.light .spinner{
+    border-color:#d9eaff;
+    border-top-color:#087bff;
+    border-right-color:#20c8ff;
+}
+
+/* Light popup */
+
+body.light .popup{
+    background:#fff;
+    color:#17385f;
+    border:1px solid #d5e5f5;
+    box-shadow:0 20px 45px rgba(35,90,160,.18);
+}
+
+body.light .popupTitle{
+    color:#087bff;
+}
+
+body.light #popupMessage{
+    color:#526b88;
+}
+
+body.light .popup-details{
+    background:#f4f9ff;
+    border-color:#d8e6f5;
+}
+
+body.light .popup-details p{
+    color:#24496f;
+    border-color:#e0eaf5;
+}
+
+body.light .secondary-btn{
+    background:#e5edf7;
+    color:#294d73;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:480px){
+
+    .header{
+        height:58px;
+        padding:0 13px;
+        font-size:17px;
+    }
+
+    .header a{
+        width:38px;
+        height:38px;
+        font-size:23px;
+    }
+
+    .container{
+        padding:13px 12px 25px;
+    }
+
+    .card{
+        padding:17px;
+        border-radius:19px;
+        margin-bottom:14px;
+    }
+
+    .balance{
+        font-size:29px;
+    }
+
+    .balance small{
+        font-size:17px;
+    }
+
+    .balanceTitle{
+        font-size:13px;
+    }
+
+    label{
+        margin-top:15px;
+        margin-bottom:7px;
+        font-size:13px;
+    }
+
+    input{
+        min-height:51px;
+        padding:13px;
+        font-size:15px;
+        border-radius:14px;
+    }
+
+    .summary{
+        padding:13px;
+        margin-top:16px;
+        border-radius:15px;
+    }
+
+    .summary span:first-child{
+        font-size:13px;
+    }
+
+    .summary strong{
+        font-size:18px;
+    }
+
+    #topupBtn{
+        min-height:55px;
+        padding:14px;
+        font-size:15px;
+        border-radius:15px;
+        margin-top:18px;
+    }
+
+    .note{
+        font-size:12px;
+        margin-top:13px;
+    }
+
+    .info-card{
+        padding:13px;
+        border-radius:15px;
+        gap:11px;
+    }
+
+    .info-icon{
+        width:40px;
+        height:40px;
+        border-radius:12px;
+        font-size:18px;
+    }
+
+    .info-text h4{
+        font-size:14px;
+    }
+
+    .info-text p{
+        font-size:12px;
+    }
+
+    .popup{
+        padding:17px;
+        border-radius:18px;
+    }
+
+    .popupTitle{
+        font-size:17px;
+    }
+
+    #popupMessage{
+        font-size:14px;
+    }
+
+}
+
+/* ================= TABLET ================= */
+
+@media(min-width:768px){
+
+    .header{
+        height:70px;
+        padding:0 25px;
+        font-size:21px;
+    }
+
+    .container{
+        max-width:650px;
+        padding:25px 22px 45px;
+    }
+
+    .card{
+        padding:25px;
+        border-radius:22px;
+    }
+
+    .balance{
+        font-size:38px;
+    }
+
+    input{
+        min-height:58px;
+        font-size:16px;
+    }
+
+    #topupBtn{
+        min-height:62px;
+        font-size:17px;
+    }
+
+}
+
+/* ================= DESKTOP ================= */
+
+@media(min-width:1200px){
+
+    .container{
+        max-width:720px;
+        padding-top:35px;
+    }
+
+    .card{
+        padding:30px;
+    }
+
+    .balance{
+        font-size:42px;
+    }
+
+}
+
+/* ================= ACCESSIBILITY ================= */
+
+button,
+input{
+    -webkit-tap-highlight-color:transparent;
+}
+
+button:focus-visible,
+input:focus-visible{
+    outline:2px solid #20c8ff;
+    outline-offset:2px;
+}
+
+  </style>
+</head> 
+<body>  <div class="header">  
 <a href="dashboard.html">&#8592;</a>  
 Top Up Wallet  
 </div>  <div class="container">  <div class="card">  <div class="balanceTitle">  
