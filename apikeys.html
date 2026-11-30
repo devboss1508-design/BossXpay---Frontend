@@ -645,6 +645,234 @@ body.light .popup-box{
         bottom:14px;
     }
 }
+
+/* =====================================
+   FIX MODALS & POPUP POSITIONING
+   ===================================== */
+
+/* Generate and Delete modal */
+.modal{
+    position:fixed !important;
+    inset:0 !important;
+    width:100%;
+    height:100%;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+    overflow-y:auto;
+    background:rgba(2,6,23,.78);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    z-index:9999;
+}
+
+/* Modal card */
+.modal-card{
+    width:100%;
+    max-width:360px;
+    max-height:90vh;
+    overflow-y:auto;
+    margin:auto;
+    padding:20px;
+    border-radius:20px;
+    background:linear-gradient(145deg,#071c43,#030b22);
+    border:1px solid rgba(45,120,255,.4);
+    box-shadow:0 20px 50px rgba(0,0,0,.55);
+}
+
+/* Modal heading */
+.modal-card h2{
+    font-size:20px;
+    margin-bottom:12px;
+}
+
+/* Modal description */
+.modal-card p{
+    font-size:14px;
+    line-height:1.5;
+    margin-bottom:16px;
+    color:var(--muted);
+}
+
+/* Modal header */
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+/* Close icon */
+#closeModal{
+    cursor:pointer;
+    font-size:20px;
+    padding:8px;
+    border-radius:10px;
+}
+
+/* Modal inputs */
+.input-group{
+    margin-bottom:15px;
+}
+
+.input-group label{
+    font-size:14px;
+    margin-bottom:7px;
+}
+
+.input-group input,
+.input-group select{
+    padding:13px;
+    border-radius:12px;
+    font-size:14px;
+}
+
+/* Modal buttons */
+#createKey,
+#confirmDelete,
+#cancelDelete{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:12px;
+    font-size:14px;
+    font-weight:800;
+    margin-top:8px;
+    cursor:pointer;
+}
+
+#confirmDelete{
+    background:linear-gradient(135deg,#ff5268,#dc263f);
+    color:#fff;
+}
+
+#cancelDelete{
+    background:var(--surface2);
+    color:var(--text);
+    border:1px solid var(--border);
+}
+
+/* =====================================
+   POPUP MESSAGE - CENTERED CORRECTLY
+   ===================================== */
+
+.popup-overlay{
+    position:fixed !important;
+    inset:0 !important;
+    width:100vw;
+    height:100dvh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:rgba(2,6,23,.72);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    z-index:10000;
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .2s ease,visibility .2s ease;
+}
+
+/* Visible popup */
+.popup-overlay.show{
+    opacity:1;
+    visibility:visible;
+}
+
+/* Popup box */
+.popup-box{
+    width:100%;
+    max-width:320px;
+    padding:22px 18px;
+    margin:auto;
+    text-align:center;
+    border-radius:20px;
+    background:linear-gradient(145deg,#071c43,#030b22);
+    border:1px solid rgba(45,120,255,.45);
+    box-shadow:0 20px 50px rgba(0,0,0,.55);
+    transform:scale(.94);
+    transition:transform .2s ease;
+}
+
+/* Popup animation */
+.popup-overlay.show .popup-box{
+    transform:scale(1);
+}
+
+/* Popup icon */
+.popup-icon{
+    width:55px;
+    height:55px;
+    margin:0 auto 12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    color:white;
+    font-size:22px;
+}
+
+/* Popup title */
+.popup-box h3{
+    font-size:19px;
+    font-weight:900;
+    margin-bottom:10px;
+}
+
+/* Popup message */
+.popup-box p{
+    font-size:14px;
+    line-height:1.6;
+    margin-bottom:18px;
+    color:var(--muted);
+}
+
+/* Popup OK button */
+#popupButton{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#087bff,#5135ff);
+    color:#fff;
+    font-size:14px;
+    font-weight:900;
+    cursor:pointer;
+}
+
+/* LIGHT MODE MODALS */
+body.light .modal-card,
+body.light .popup-box{
+    background:linear-gradient(145deg,#ffffff,#f0f6ff);
+    color:#102746;
+    border-color:rgba(20,80,160,.18);
+}
+
+body.light .modal-card p,
+body.light .popup-box p{
+    color:#607895;
+}
+
+/* SMALL SCREEN FIX */
+@media(max-width:400px){
+
+    .modal{
+        padding:12px;
+    }
+
+    .modal-card{
+        padding:17px;
+        max-width:100%;
+        border-radius:17px;
+    }
+
+    .popup-box{
+        padding:19px 15px;
+        max-width:300px;
+    }
+}
 </style>
    
 </head>
