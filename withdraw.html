@@ -1168,6 +1168,60 @@ body.light .loading{
  .balance-item h2{font-size:14px!important}
 }
 
+
+/* ===== FINAL LIGHT MODE CLARITY + COMPACT CARD FIX (CSS ONLY) =====
+body.light{
+  --page:#edf4ff; --page-glow:#f8fbff; --panel:#ffffff; --panel-deep:#f5f9ff;
+  --input:#f8fbff; --line:rgba(25,91,170,.18); --line-soft:rgba(25,91,170,.12);
+  --white:#16365b; --muted:#587492;
+  background:radial-gradient(ellipse at 4% 0%,rgba(0,145,255,.12),transparent 34%),
+             radial-gradient(ellipse at 100% 20%,rgba(125,65,255,.07),transparent 32%),#edf4ff!important;
+  color:#16365b!important;
+}
+body.light .balance-card::before{
+  background:linear-gradient(110deg,#dceeff,#e3eaff 58%,#efe4ff)!important;
+  border:1px solid #c8ddf7!important;color:#16365b!important;text-shadow:none!important;
+  box-shadow:0 5px 14px rgba(36,92,155,.08)!important;
+}
+body.light .balance-card::after{
+  background:linear-gradient(100deg,#123d78,#193a8b 55%,#45218a)!important;
+  border:1px solid rgba(70,120,220,.25)!important;color:#f5f9ff!important;
+}
+body.light .balance-item,
+body.light .balance-item:last-child{
+  background:#fff!important;border:1px solid #d4e3f5!important;
+  border-bottom:3px solid #1687ff!important;box-shadow:0 5px 14px rgba(25,75,140,.07)!important;
+}
+body.light .balance-item:last-child{border-bottom-color:#8a3dff!important;}
+body.light .balance-item span{color:#526d8b!important;font-weight:700!important;}
+body.light .balance-item h2{color:#16365b!important;}
+body.light .form-card{background:#fff!important;border:1px solid #d2e1f3!important;box-shadow:0 7px 20px rgba(20,70,130,.08)!important;}
+body.light .form-card h3{color:#173a63!important;}
+body.light .form-card label{color:#526d8b!important;}
+body.light .form-card input,body.light .form-card select{background:#f8fbff!important;border:1px solid #d5e2f1!important;color:#16365b!important;}
+body.light .form-card input::placeholder{color:#8195ad!important;opacity:1!important;}
+body.light .summary{background:#f8fbff!important;border:1px solid #d6e3f2!important;}
+body.light .summary span{color:#526d8b!important;}
+body.light .summary strong{color:#16365b!important;}
+body.light .history-card{background:#fff!important;border:1px solid #d3e2f3!important;box-shadow:0 7px 20px rgba(20,70,130,.07)!important;}
+body.light .history-item{background:#f8fbff!important;border:1px solid #d9e5f3!important;box-shadow:none!important;}
+body.light .history-left h4,body.light .history-right strong{color:#16365b!important;}
+body.light .history-left span{color:#627d99!important;}
+body.light .security-note{background:#f4f8ff!important;color:#607995!important;border-color:#d6e3f2!important;}
+body.light .popup-card{background:#fff!important;color:#16365b!important;border:1px solid #cddff3!important;}
+body.light .popup-card h2{color:#16365b!important;}body.light .popup-card p{color:#587492!important;}
+body.light .back-btn{background:#fff!important;color:#17436f!important;border:1px solid #d4e2f2!important;box-shadow:0 4px 12px rgba(20,70,130,.07)!important;}
+@media(max-width:480px){
+ .container{padding:10px 12px 22px!important;}
+ .top{margin-bottom:10px!important;}
+ .balance-card{gap:7px!important;margin-bottom:11px!important;}
+ .balance-card::before{min-height:54px!important;padding:10px 12px!important;font-size:17px!important;}
+ .balance-item{min-height:74px!important;padding:8px!important;}
+ .form-card{padding:15px!important;border-radius:19px!important;}
+ .form-card input,.form-card select{min-height:54px!important;padding:12px!important;}
+ .summary{padding:12px!important;}
+ .withdraw-btn{min-height:58px!important;}
+}
 </style>
 
 </head>
