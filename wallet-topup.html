@@ -1215,110 +1215,367 @@ input:focus-visible{
 }
 
 /* =========================================
-   BOSSXPAY COMPACT PREMIUM REDESIGN
+   BOSSXPAY — COMPACT PREMIUM MOBILE DESIGN
 ========================================= */
 
+/* Compact page width */
 .container{
-    max-width:520px;
-    padding:12px 12px 25px;
+    width:100%;
+    max-width:480px;
+    margin:0 auto;
+    padding:10px 10px 20px;
 }
 
-/* Top banner replaces the header */
-.container::before{
-    content:"";
-    display:none;
-}
-
-.card{
-    padding:17px;
-    border-radius:19px;
+/* Compact title banner */
+.page-banner{
+    min-height:64px;
+    padding:11px 14px;
     margin-bottom:12px;
+    border-radius:17px;
+    gap:10px;
 }
 
-.balance{
-    font-size:29px;
+.back-btn{
+    width:38px;
+    height:38px;
+    font-size:22px;
+}
+
+.page-title{
+    font-size:19px;
+    letter-spacing:-.4px;
+}
+
+/* Smaller wallet balance card */
+.balance-card{
+    min-height:115px;
+    padding:14px;
+    margin-bottom:12px;
+    border-radius:18px;
+    gap:8px;
+}
+
+.balance-left{
+    gap:10px;
+}
+
+.wallet-icon-box{
+    width:54px;
+    height:54px;
+    border-radius:15px;
+}
+
+.wallet-icon-box svg{
+    width:30px;
+    height:30px;
 }
 
 .balanceTitle{
-    font-size:13px;
-    margin-bottom:7px;
+    font-size:11px;
+    margin-bottom:5px;
+}
+
+.balance{
+    font-size:clamp(21px,6vw,28px);
+    letter-spacing:-.8px;
+    gap:4px;
 }
 
 .balance small{
-    font-size:16px;
+    font-size:15px;
 }
 
-label{
-    margin-top:13px;
-    margin-bottom:6px;
+.balance-decoration{
+    width:65px;
+    min-width:55px;
+    padding-left:7px;
+}
+
+/* Compact form card */
+.form-card{
+    padding:15px;
+    border-radius:18px;
+}
+
+/* Compact form fields */
+.field{
+    margin-bottom:14px;
+}
+
+.field-label{
+    gap:8px;
+    margin-bottom:7px;
     font-size:13px;
 }
 
-input{
-    padding:12px;
-    border-radius:12px;
-    font-size:14px;
+.label-icon{
+    width:28px;
+    height:28px;
+    border-radius:8px;
 }
 
-.summary{
-    margin-top:13px;
-    padding:12px;
+.label-icon svg{
+    width:17px;
+    height:17px;
+}
+
+/* Smaller inputs */
+.input-wrap input{
+    height:49px;
+    padding:10px 12px 10px 51px;
+    font-size:14px;
     border-radius:13px;
+}
+
+.input-prefix{
+    left:11px;
+    width:29px;
+    height:29px;
+    font-size:10px;
+}
+
+/* Receive amount section */
+.summary{
+    min-height:58px;
+    padding:10px 12px;
+    margin-top:3px;
+    border-radius:13px;
+    gap:8px;
+}
+
+.summary-left{
+    gap:8px;
+}
+
+.summary-icon{
+    width:33px;
+    height:33px;
+}
+
+.summary-icon svg{
+    width:18px;
+    height:18px;
+}
+
+.summary-label{
+    font-size:12px;
 }
 
 .summary strong{
     font-size:17px;
 }
 
+/* Smaller top-up button */
 #topupBtn{
-    margin-top:15px;
-    padding:14px;
+    min-height:53px;
+    margin-top:13px;
+    padding:12px;
     border-radius:13px;
     font-size:15px;
+    gap:9px;
 }
 
-.note{
-    margin-top:12px;
-    font-size:12px;
+#topupBtn svg{
+    width:20px;
+    height:20px;
 }
 
-@media(max-width:480px){
+/* Compact security footer */
+.security-footer{
+    margin-top:13px;
+    gap:8px;
+    font-size:11px;
+}
+
+.security-icon{
+    width:27px;
+    height:27px;
+    border-radius:7px;
+}
+
+.security-icon svg{
+    width:16px;
+    height:16px;
+}
+
+.security-line{
+    max-width:55px;
+}
+
+/* =========================================
+   SMALL PHONE SIZE
+========================================= */
+
+@media(max-width:380px){
 
     .container{
-        padding:10px 11px 22px;
+        padding:8px 8px 18px;
     }
 
-    .card{
-        padding:15px;
-        border-radius:17px;
-        margin-bottom:11px;
+    .page-banner{
+        min-height:58px;
+        padding:9px 11px;
     }
 
-    .balance{
-        font-size:27px;
+    .page-title{
+        font-size:17px;
     }
 
-    .balance small{
-        font-size:15px;
-    }
-
-    label{
-        margin-top:12px;
-    }
-
-    input{
+    .balance-card{
         padding:12px;
     }
 
-    .summary{
-        padding:11px;
+    .wallet-icon-box{
+        width:47px;
+        height:47px;
     }
 
-    #topupBtn{
-        padding:14px;
+    .balance-left{
+        gap:8px;
     }
 
- }
+    .balance{
+        font-size:22px;
+    }
+
+    .balance small{
+        font-size:14px;
+    }
+
+    .balance-decoration{
+        width:55px;
+        min-width:48px;
+    }
+
+    .form-card{
+        padding:12px;
+    }
+
+    .summary strong{
+        font-size:15px;
+    }
+
+}
+
+/* =========================================
+   CENTER SCREEN PAYMENT POPUP
+   M-PESA STYLE
+========================================= */
+
+.popup{
+    position:fixed;
+    top:50%;
+    left:50%;
+    bottom:auto;
+
+    transform:translate(-50%,-50%);
+
+    width:calc(100% - 32px);
+    max-width:330px;
+
+    padding:22px 18px;
+    border-radius:20px;
+
+    text-align:center;
+
+    display:none;
+    z-index:10000;
+
+    background:linear-gradient(145deg,#0c2040,#07152c);
+
+    border:1px solid rgba(65,140,255,.35);
+
+    box-shadow:
+        0 0 0 100vmax rgba(0,0,0,.58),
+        0 20px 55px rgba(0,0,0,.45);
+
+    animation:premiumPopup .22s ease;
+}
+
+/* Popup animation */
+@keyframes premiumPopup{
+
+    from{
+        opacity:0;
+        transform:translate(-50%,-50%) scale(.92);
+    }
+
+    to{
+        opacity:1;
+        transform:translate(-50%,-50%) scale(1);
+    }
+
+}
+
+/* Popup heading */
+.popupTitle{
+    font-size:18px;
+    font-weight:800;
+    margin-bottom:10px;
+    color:#20c8ff;
+}
+
+/* Popup message */
+#popupMessage{
+    font-size:13px;
+    line-height:1.7;
+    color:#c0d2eb;
+    word-wrap:break-word;
+}
+
+/* Popup button */
+.popup button{
+    width:100%;
+    margin-top:17px;
+    padding:12px;
+
+    border:none;
+    border-radius:12px;
+
+    background:linear-gradient(100deg,#087bff,#6500ff);
+
+    color:#fff;
+    font-size:14px;
+    font-weight:800;
+
+    cursor:pointer;
+}
+
+/* Light theme popup */
+body.light .popup{
+    background:linear-gradient(145deg,#ffffff,#f3f8ff);
+
+    border:1px solid #d7e6f5;
+
+    box-shadow:
+        0 0 0 100vmax rgba(10,25,50,.45),
+        0 20px 55px rgba(30,80,130,.20);
+}
+
+body.light .popupTitle{
+    color:#087bff;
+}
+
+body.light #popupMessage{
+    color:#526d88;
+}
+
+/* =========================================
+   FINAL MOBILE SCREEN-FIT ADJUSTMENTS
+========================================= */
+
+@media(max-width:600px){
+
+    .container{
+        max-width:460px;
+    }
+
+    .balance-card,
+    .form-card{
+        width:100%;
+    }
+
+}
 
 /* =========================================
    CENTERED PREMIUM PAYMENT POPUP
